@@ -293,6 +293,7 @@ We obtain it as a subspace of $\Tt_I\mathrm{GL}_+(3)=\mathbb{R}^{3\times 3}$ in 
 	\big\}
 	\ .
 \end{align*}
+This is the vector space of skew-symmetric matrices.
 
 Let $C\in\SO(3)$.
 In matrix space, the derivative of right multiplication $R_C:Q\mapsto QC$ is simply computed as $\Tt R_C|_Q:A_Q\mapsto A_QC$ for $A_Q\in\Tt_Q\SO(3)$.
@@ -605,16 +606,17 @@ for the derivative $\Dt\,\mathrm{inv}|_{g}:\mathfrak{g}\rightarrow\mathfrak{g}$.
 \end{corollary}
 
 \begin{example}
-For a curve $C:\mathbb{R}\rightarrow\SO(3)$, we have
+For a curve $C:\mathbb{R}\rightarrow\SO(n)$, we have
 \begin{align*}
 	\dot{C}\trans &= -C\trans\dot{C}C\trans
 	\ ,
 \end{align*}
-as obtained immediately by differentiating $CC\trans=I$.
+as is obtained directly by differentiating $CC\trans=I$.
 
-Setting $\Omega_\nav=\dot{C}C\trans\in\fso(3)$, we find for $\Omega_\nav'=\dot{C}\trans C$ that
+We set $A=\dot{C}C\trans$ for the time derivative of $C$ expressed in $\fso(n)$, and for the time derivative of the inverse $C\trans$ expressed in $\fso(n)$, we set $A'=\dot{C}\trans C$.
+Eliminating $\dot{C}$ now yields
 \begin{align*}
-	\Omega_\nav' &= -C\trans\Omega_\nav C = -\Ad(C\trans)\cdot \Omega_\nav
+	A' &= -C\trans A C = -\Ad(C\trans)\cdot A
 	\ .
 \end{align*}
 \end{example}

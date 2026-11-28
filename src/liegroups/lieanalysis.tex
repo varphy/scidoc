@@ -294,6 +294,7 @@ Wir erhalten ihn als Unterraum von $\Tt_I\mathrm{GL}_+(3)=\mathbb{R}^{3\times 3}
 	\big\}
 	\ .
 \end{align*}
+Dies ist der Vektorraum der schiefsymmetrischen Matrizen.
 
 Sei $C\in\SO(3)$.
 Die Ableitung der Rechtsmultiplikation $R_C:Q\mapsto QC$ berechnet sich im Matrizenraum einfach zu $\Tt R_C|_Q:A_Q\mapsto A_QC$ für $A_Q\in\Tt_Q\SO(3)$.
@@ -606,17 +607,17 @@ für die Ableitung $\Dt\,\mathrm{inv}|_{g}:\mathfrak{g}\rightarrow\mathfrak{g}$.
 \end{corollary}
 
 \begin{example}
-Für eine Kurve $C:\mathbb{R}\rightarrow\SO(3)$ gilt
+Für eine Kurve $C:\mathbb{R}\rightarrow\SO(n)$ gilt
 \begin{align*}
 	\dot{C}\trans &= -C\trans\dot{C}C\trans
 	\ ,
 \end{align*}
 wie man durch Ableiten aus $CC\trans=I$ unmittelbar erhält.
 
-Setzen wir $\Omega_\nav=\dot{C}C\trans\in\fso(3)$, so finden wir für $\Omega_\nav'=\dot{C}\trans C$
+Wir setzen $A=\dot{C}C\trans$ für die in $\fso(n)$ angegebene Zeitableitung von $C$ und für die in $\fso(n)$ angegebene Zeitableitung der Inversen $C\trans$ setzen wir $A'=\dot{C}\trans C$.
+Eliminierung von $\dot{C}$ liefert nun
 \begin{align*}
-	\Omega_\nav' &= -C\trans\Omega_\nav C = -\Ad(C\trans)\cdot \Omega_\nav
-	\ .
+	A' &= -C\trans A C = -\Ad(C\trans)\cdot A
 \end{align*}
 \end{example}
 
