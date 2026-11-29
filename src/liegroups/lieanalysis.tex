@@ -94,6 +94,7 @@
 \newcommand{\dt}{\mathrm{d}}
 \newcommand{\Dt}{\mathrm{D}}
 \newcommand{\Tt}{\mathrm{T}}
+\newcommand{\Vt}{\mathrm{V}}
 \newcommand{\ad}{\mathrm{ad}}
 \newcommand{\Ad}{\mathrm{Ad}}
 
@@ -2002,12 +2003,18 @@ Dieser Abschnitt widmet sich Zusammenhängen auf einer Lie-Gruppe~$G$,
 wobei der Fokus auf affinen Zusammenhängen, also den linearen Zusammenhängen auf dem Tangentialbündel~$\Tt G$ liegt. 
 Übergeordnete Motivation bleibt dabei die Untersuchung jener Zusammenhänge, die in der Navigation für die Lageschätzung von Bedeutung sind.
 
-\subsection{Parallelisierung von $\Tt G$ und $\Tt\Tt G$}
+\subsection{Parallelisierung von $\Tt G$}
+
+Um Ableitungen von Vektorfeldern auf einer Lie-Gruppe zu untersuchen, werfen wir zunächst einen genaueren Blick in das Tangentialbündel $\Tt\Tt G$ des Tangentialbündels $\Tt G$.
+Auch dieses lässt sich übersichtlich parallelisieren.
 
 \subsubsection{$\Tt G$ als Lie-Gruppe}
 
-Das Tangentialbündel $\Tt G$ einer Lie-Gruppe~$G$ ist vermöge der Multiplikation
-\begin{align}
+Sei $G$ eine Lie-Gruppe.
+Über die in \ref{th:Tmult} und \ref{th:DInv} berechneten Ableitungen von Multiplikation und Inversenbildung auf $G$ wird auch das Tangentialbündel $\Tt G$ zur Lie-Gruppe und ist --- genauso wie schon $G$ --- parallelisierbar.
+\begin{proposition}
+Das Tangentialbündel $\Tt G$ einer Lie-Gruppe~$G$ ist mit der durch
+\begin{align*}
 	\mathrm{mult}_{\Tt G}:
 	\Tt G\times\Tt G 
 	&\rightarrow \Tt G
@@ -2017,9 +2024,9 @@ Das Tangentialbündel $\Tt G$ einer Lie-Gruppe~$G$ ist vermöge der Multiplikati
 	\Tt\,\mathrm{mult}|_{(g,h)}
 	\cdot
 	(\xi_g, \upsilon_h)
-\end{align}
-und Inversenbildung
-\begin{align}
+\end{align*}
+für $\xi_g\in\Tt_gG$ und $\upsilon_h\in\Tt_hG$ definierten Multiplikation und der durch
+\begin{align*}
 	\mathrm{inv}_{\Tt G}:
 	\Tt G
 	&\rightarrow \Tt G
@@ -2029,63 +2036,99 @@ und Inversenbildung
 	\Tt\,\mathrm{inv}|_{g}
 	\cdot
 	\xi_g
-\end{align}
-selbst eine Lie-Gruppe.
-Dabei ist der Nullvektor $0_e=0\in\Tt_eG=\mathfrak{g}$ am neutralen Element von $G$ das neutrale Element von $\Tt G$.
-
-Die Abbildung $\Psi_1^{-1}:\xi_g\mapsto\Tt R_{g^{-1}}|_g\cdot \xi_g$, vgl. Defitinion~\ref{def:Psi1}, definiert den Diffeomorphimus $\Tt G\rightarrow G\times\mathfrak{g}$, den wir zur Parallelisierung von $G$ verwenden.
-Über diesen transportieren wir die Lie-Gruppenstruktur auf $G\times\mathfrak{g}$ und finden mit
-\begin{align*}
-	&\Tt R_{(gh)^{-1}}|_{gh}
-	\cdot
-	\Tt\mathrm{mult}|_{(g,h)}
-	\cdot
-	\begin{pmatrix}
-		\Tt R_g|_e\cdot \xi \\
-		\Tt R_h|_e\cdot \upsilon
-	\end{pmatrix}
-	\nonumber\\
-	&=
-	\Tt(R_{(gh)^{-1}}\circ R_h\circ R_g)|_e\cdot\xi
-	+
-	\Tt(R_{(gh)^{-1}}\circ L_g\circ R_h)|_e\cdot\xi
-	\nonumber\\
-	&= \xi + \Ad(g)\cdot\upsilon 
 \end{align*}
-für die Multiplikation
-\begin{align}
+definierten Inversenbildung eine Lie-Gruppe.
+Sein neutrales Element ist der Nullvektor $0_e=0\in\Tt_eG=\mathfrak{g}$ am neutralen Element von $G$.
+\end{proposition}
+\begin{proof}
+Dass $\Tt\,\mathrm{mult}$ und $\Tt\,\mathrm{inv}$ das Tangentialbündel $\Tt G$ zur Gruppe machen, prüft man unmittelbar nach.
+Da die beteiligten Abbildungen glatt sind, ist $\Tt G$ somit eine Lie-Gruppe.
+\end{proof}
+
+Nach Konstruktion aller beteiligten Objekte ist folgende Aussage klar.
+\begin{proposition}
+Das triviale Bündel $G\times\fg$ ist mit der Multiplikation
+\begin{align*}
 	\mathrm{mult}_{G\ltimes_{\Ad}\mathfrak{g}}:
 	(G\times\mathfrak{g})\times(G\times\mathfrak{g})
 	&\rightarrow G\times\mathfrak{g}
+	\ ,
 	\nonumber\\
 	((g,\xi), (h,\upsilon))
 	&\mapsto
+	(gh, \Dt\,\mathrm{mult}|_{(g, h)} \cdot (\xi, \upsilon))
+	\nonumber\\
+	&\quad=
 	(gh, \xi + \Ad(g)\cdot\upsilon)
 	\ .
-\end{align}
-Die Lie-Gruppenstruktur ist damit jene des semidirekten Produkts
-$G\ltimes_{\Ad}\mathfrak{g}$ mittels des Homomorphismus $\Ad:G\rightarrow\mathrm{GL}(\mathfrak{g})$.
-Ihr neutrales Element ist $(e,0)$, 
-das inverse Element zu $(g,\xi)$ ist offenbar $(g^{-1},-\Ad(g^{-1})\cdot\xi)$.
+\end{align*}
+und Inversion
+\begin{align*}
+	\mathrm{inv}_{G\ltimes_{\Ad}\mathfrak{g}}:
+	G\times\mathfrak{g}
+	&\rightarrow G\times\mathfrak{g}
+	\ ,
+	\nonumber\\	
+	(g, \xi) &\mapsto
+	(g^{-1}, \Dt\,\mathrm{inv}|_{g}\cdot\xi)
+	= (g^{-1}, -\Ad(g^{-1})\cdot\xi)
+\end{align*}
+eine Lie-Gruppe.
+Ihr neutrales Element ist $(e,0)$.
+Die Abbildung $\Psi_1$ ist ein Lie-Gruppenisomorphismus zwischen der mit dieser Gruppenstruktur versehenen Trivialisierung $G\times\fg$ und $\Tt G$.
+\end{proposition}
+Bei der angegebenen Gruppenstruktur auf $G\times\fg$ handelt es sich um jene des semidirekten Produkts $G\ltimes_{\Ad}\mathfrak{g}$ mittels des Homomorphismus $\Ad:G\rightarrow\mathrm{GL}(\mathfrak{g})$.
 
-Die Abbildung~$\Psi_1:G\ltimes_{\Ad}\mathfrak{g}\rightarrow\Tt G$ ist somit nach Konstruktion ein Lie-Gruppen\-isomorphismus.
-
-\subsubsection{Lie-Algebra von $\Tt G$}
-
-Vermöge $\Psi_1$ können wir die Lie-Algebrastruktur von $\Tt G$ statt auf $\Tt G$ im semidirekten Produkt $G\ltimes_{\Ad}\mathfrak{g}$ studieren.
-Dazu führen wir zunächst die Rechtsmultiplikation\footnote{
-	Für die Rechtsmultiplikation auf $G\ltimes_{\Ad}\mathfrak{g}$ und später auch $\Tt G$ verwenden wir ebenfalls das Symbol ``$R$''.
-	Durch das Argument im Index, hier $(g,\xi)$, sollte aber jeweils klar sein, in welchem Raum $R$ operiert.
-}
-ein.
-Sei dazu $(g,\xi)\in G\ltimes_{\Ad}\mathfrak{g}$ und
-\begin{align}
+Zur Definition der Lie-Algebra und zur Parallelisierung von $\Tt G$ verwenden wir wiederum rechtsinvariante Vektorfelder.
+Dazu benötigen wir die entsprechenden Abbildungen für die Rechts- und Linksmultiplikation.
+Wir definieren diese Operationen in der Parallelisierung durch $\Psi_1^{-1}$.
+\begin{definition}
+Sei $(g,\xi)\in G\times\fg$.
+Die durch
+\begin{align*}
 	R_{(g,\xi)}=\mathrm{mult}_{G\ltimes_{\Ad}\mathfrak{g}}
 	(-, (g,\xi)):
-	G\ltimes_{\Ad}\mathfrak{g} &\rightarrow G\ltimes_{\Ad}\mathfrak{g}
+	G\times\fg\rightarrow G\times\fg
+\end{align*}
+und
+\begin{align*}
+	L_{(g,\xi)}=\mathrm{mult}_{G\ltimes_{\Ad}\mathfrak{g}}
+	((g,\xi),-):
+	G\times\fg\rightarrow G\times\fg
+\end{align*}
+definierten Abbildungen sind die Rechts- bzw. Linksmultiplikation auf $G\times\fg=\Psi_1^{-1}(\Tt G)$.\footnotemark
+\end{definition}
+\footnotetext{
+	Für die Rechts- und Linksmultiplikation auf $G\times\fg$ und später auch $\Tt G$ verwenden wir ebenfalls die Symbole ``$R$'' und ``$L$''.
+	Durch das Argument im Index, hier $(g,\xi)$, sollte aber jeweils klar sein, in welchem Raum $R$ und $L$ operieren.
+}
+
+\begin{lemma}
+\label{th:TRonTG}
+Sei $\Xi|_{(e,0)}=(\Xi_1,\Xi_2)\in\Tt_{(e,0)}(G\times\fg)=\fg\times\fg$.
+Für den Tangentialvektor 
+\begin{align*}
+	\Xi|_{(g,\xi)}:=
+	\Tt R_{(g,\xi)}|_{(e,0)}
+	\cdot
+	\Xi|_{(e,0)}
+	\in
+	\Tt_gG\times\mathfrak{g}
+\end{align*}
+gilt die Formel
+\begin{align*}
+	\Xi|_{(g,\xi)}
+	=
+	\begin{pmatrix}
+		\Tt R_g|_e\cdot\Xi_1 \\
+		\Xi_2 + \ad(\Xi_1)\cdot\xi
+	\end{pmatrix}
 	\ .
-\end{align}
-Sei $\Xi|_{(e,0)}=(\Xi_1, \Xi_2)\in\mathfrak{g}\times\mathfrak{g}$ und sei $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\ltimes_{\Ad}\mathfrak{g}$ eine Kurve mit $\Gamma_1(0)=h$, $\Gamma_2(0)=\upsilon$, $\dot{\Gamma}_1(0)=\Tt R_h|_e\cdot\Xi_1$ und $\dot{\Gamma}_2(0)=\Xi_2$.
+\end{align*}
+\end{lemma}
+Die Notation $\Xi|_{(g,\xi)}$ ist dabei als Auswertung des durch den Tangentialvektor $(\Xi_1,\Xi_2)\in\fg\times\fg$ definierten \mydef{rechtsinvarianten Vektorfelds}~$\Xi$ an der Stelle $(g,\xi)$ zu lesen.
+\begin{proof}
+Sei $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\times\fg$ eine Kurve mit $\Gamma_1(0)=e$, $\Gamma_2(0)=0$, $\dot{\Gamma}_1(0)=\Xi_1$ und $\dot{\Gamma}_2(0)=\Xi_2$.
 Dann ist
 \begin{align*}
 	\frac{\dt}{\dt t}
@@ -2100,37 +2143,120 @@ Dann ist
 		\Gamma_2(t) + \Ad(\Gamma_1(t))\cdot\xi
 	\end{pmatrix}
 	\Big|_{t=0}
-	\nonumber\\
-	&=
-	\begin{pmatrix}
-		\Tt R_g|_h\cdot\Tt R_h|_e\cdot\Xi_1 \\
-		\Xi_2 + \Dt_{\Xi_1}\Ad|_{h}\cdot\xi
-	\end{pmatrix}
-	\ .
-\end{align*}
-Durch Auswerten bei $(h,\upsilon)=(e,0)$ finden wir für das durch $\Xi|_{(e,0)}$ definierte rechtsinvariante Feld $\Xi$ somit
-\begin{empheq}[box=\resultbox]{align}
-	\Xi|_{(g,\xi)}
-	&=
-	\Tt R_{(g,\xi)}|_{(e,0)}
-	\cdot
-	\Xi|_{(e,0)}
 	=
 	\begin{pmatrix}
 		\Tt R_g|_e\cdot\Xi_1 \\
-		\Xi_2 + \ad(\Xi_1)\cdot\xi
+		\Xi_2 + \Dt_{\Xi_1}\Ad|_{e}\cdot\xi
 	\end{pmatrix}
-	\in
-	\Tt_gG\times\mathfrak{g}
-	\ ,
-\end{empheq}
-wobei $\Tt_\xi\mathfrak{g}$ und $\mathfrak{g}$ miteinander identifiziert werden.
+	\ .
+\end{align*}
+Mit $\Dt_{\Xi_1}\Ad|_{e}=\ad(\Xi_1)$ folgt die Aussage.
+\end{proof}
+Im vorangehenden Lemma und auch in Zukunft identifizieren wir die zweiten Faktoren in $G\times\fg$ und $\Tt_{(e,0)}(G\times\fg)=\fg\times\fg$ miteinander.
+Formal kann beispielsweise die Kurve 
+\begin{align*}
+	H=(H_1,H_2): \mathbb{R} &\rightarrow G\times\mathfrak{g}
+	\ ,\nonumber\\
+	t&\mapsto(g, t\zeta)
+\end{align*}
+betrachtet werden,
+die $H(1)=(g,\zeta)\in G\times\mathfrak{g}$ und $\dot{H}(0)=(0,\zeta)\in\Tt_gG\times\mathfrak{g}$ miteinander identifiziert.
+In praktischen Rechnungen werden Vektoren einfach miteinander verrechnet.
 
-Für die Linksmultiplikation finden wir analog das Differenzial
+In einem weiteren Beispiel für diese Identifikation betrachten wir die Kurve $\Gamma:\mathbb{R}\rightarrow G\times\fg$, die $\Gamma(0)=(h, \upsilon)$ und $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$ erfüllt und durch
+\begin{align*}
+	\Gamma(t) &=
+	\begin{pmatrix}
+		\exp(t\Xi_1)h \\
+		\upsilon + t\Xi_2
+	\end{pmatrix}
+\end{align*}
+gegeben ist.
+Darin geschieht die Verrechnung von $\upsilon\in\fg$ und $\Xi_2\in\Tt_\upsilon\fg$ ganz natürlich.
+
+\begin{proposition}
+\label{th:TRTLonTG}
+Sei $(\Xi_{h,1}, \Xi_2)\in\Tt_hG\times\fg$, wobei $\Xi_{h,1}=\Tt R_h|_e\cdot\Xi_1$ mit $\Xi_1\in\fg$.
+Für die Ableitungen der Rechts- und Linksmultiplikation gilt
+\begin{align*}
+	\Tt R_{(g,\xi)}|_{(h,\upsilon)}
+	\cdot
+	\begin{pmatrix}
+		\Xi_{h,1}
+		\\ \Xi_2
+	\end{pmatrix}
+	&=
+	\begin{pmatrix}
+		\Tt R_{g}|_h\cdot\Xi_{h,1} \\
+		\Xi_2
+		- 
+		\ad(\Tt R_h|_e^{-1}\cdot\Xi_{h,1})
+		\cdot
+		\Ad(h)
+		\cdot\xi
+	\end{pmatrix}
+\end{align*}
+und
 \begin{align*}
 	\Tt L_{(g,\xi)}|_{(h,\upsilon)}
 	\cdot
-	\dot{\Gamma}(0)
+	\begin{pmatrix}
+		\Xi_{h,1}
+		\\ \Xi_2
+	\end{pmatrix}
+	&=
+	\begin{pmatrix}
+		\Tt L_g|_h\cdot\Xi_{h,1} \\
+		\Ad(g)\cdot\Xi_2
+	\end{pmatrix}
+	\ .	
+\end{align*}
+\end{proposition}
+\begin{proof}
+Die Rechtsmultiplikation fassen wir als Komposition
+\begin{align*}
+	R_{(g,\xi)}
+	&= R_{\mathrm{mult}((h,\upsilon),(g,\xi))}
+	\circ R_{\mathrm{inv}(h,\upsilon)}
+\end{align*}
+Für $\Tt R_{\mathrm{inv}(h,\upsilon)}|_{(h,\upsilon)}=\Tt R_{(h,\upsilon)}|_e^{-1}$ finden wir nach~\ref{th:TRonTG}:
+\begin{align*}
+	\Tt R_{\mathrm{inv}(h,\upsilon)}|_{(h,\upsilon)}
+	\cdot
+	\begin{pmatrix}
+		\Xi_{h,1} \\ \Xi_2
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		\Xi_1 \\ \Xi_2 - \ad(\Xi_1)\cdot\upsilon
+	\end{pmatrix}	
+	\ .
+\end{align*}
+Ebenfalls nach~\ref{th:TRonTG} ist
+\begin{align*}
+	\Tt R_{\mathrm{mult}((h,\upsilon),(g,\xi))}|_{(e,0)}
+	\cdot\begin{pmatrix}
+		\Xi_1' \\ \Xi_2'
+	\end{pmatrix}
+	&=
+	\begin{pmatrix}
+		\Tt R_{hg}|_e\cdot\Xi_1' \\
+		\Xi_2' 
+		+ \ad(\Xi_1')
+		\cdot
+		(\upsilon + \Ad(h)\cdot\xi)
+	\end{pmatrix}
+	\ .
+\end{align*}
+Die Komposition beider Ableitungen liefert die Formel für die Ableitung der Rechtsmultiplikation.
+
+Für die Ableitung der Linksmultiplikation betrachten wir eine Kurve $\Gamma:(-\varepsilon,\varepsilon)\rightarrow G\times\fg$ mit den Anfangswerten $\Gamma(0)=(h, \upsilon)$ und $\dot{\Gamma}(0)=(\Xi_{h,1},\Xi_2)$,
+\begin{align*}
+	\Tt L_{(g,\xi)}|_{(h,\upsilon)}
+	\cdot
+	\begin{pmatrix}
+		\Xi_{h,1} \\ \Xi_2
+	\end{pmatrix}
 	&=
 	\frac{\dt}{\dt t}
 	\big(
@@ -2144,29 +2270,49 @@ Für die Linksmultiplikation finden wir analog das Differenzial
 		\xi + \Ad(g)\cdot\Gamma_2(t)
 	\end{pmatrix}
 	\Big|_{t=0}
-	\nonumber\\
-	&=	
-	\begin{pmatrix}
-		\Tt L_g|_h\cdot\dot{\Gamma}_1(0) \\
-		\Ad(g)\cdot{\Gamma}_2(0)
-	\end{pmatrix}
-	\ ,
+	\ .
 \end{align*}
-also $\Tt L_{(g,\xi)}|_{(h,\upsilon)}=\Tt L_g|_h\oplus\Ad(g)$.
+Durchführen der Ableitung liefert die zu zeigende Formel.
+\end{proof}
 
-Sei im Folgenden $\Gamma$ eine \emph{Integralkurve} zum rechtsinvarianten Vektorfeld $\Xi$, also $\dot{\Gamma}(t)=\Xi|_{\Gamma(t)}$, 
+\begin{proposition}
+\label{th:gxgBracket}
+Die Lie-Algebra der durch Tangentialvektoren in $\Tt_{(e,0)}(G\times\fg)=\fg\times\fg$ definierten rechtsinvarianten Vektorfelder induziert auf $\fg\times\fg$ die Lie-Klammer
+\begin{align*}
+	\Big[
+		\begin{pmatrix}
+			\Xi_1 \\ \Xi_2
+		\end{pmatrix}
+		,
+		\begin{pmatrix}
+			\Upsilon_1 \\ \Upsilon_2
+		\end{pmatrix}
+	\Big]^{\mathfrak{g}\times\mathfrak{g}}
+	&=
+	\begin{pmatrix}
+		[\Xi_1,\Upsilon_1]^\mathfrak{g}
+		 \\
+		 [\Xi_1,\Upsilon_2]^\mathfrak{g}
+		 -
+		 [\Upsilon_1,\Xi_2]^\mathfrak{g}
+	\end{pmatrix}	
+	\ .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Sei $\Gamma$ eine \emph{Integralkurve} zum rechtsinvarianten Vektorfeld $\Xi$, also $\dot{\Gamma}(t)=\Xi|_{\Gamma(t)}$, 
 mit $\Gamma(0)=(e,0)$
 Sei ferner $\Upsilon$ ein weiteres durch $\Upsilon|_{(e,0)}=(\Upsilon_1, \Upsilon_2)\in\mathfrak{g}\times\mathfrak{g}$ definiertes rechtsinvariantes Vektorfeld.
 Damit berechnen wir die Lie-Klammer gemäß
 \begin{align*}
 	\big[
-		\Xi|_{(e,0},\Upsilon|_{(e,0}
+		\Xi|_{(e,0)},\Upsilon|_{(e,0)}
 	\big]^{\mathfrak{g}\times\mathfrak{g}}
 	&= 
 	\frac{\dt}{\dt t}
 	\big(
 		[L_{\Gamma(t)}]_*
-		\Psi
+		\Upsilon
 	\big)|_{(e,0)}
 	\Big|_{t=0}
 	\ .
@@ -2175,7 +2321,7 @@ Mit
 \begin{align*}
 	\big(
 		[L_{\Gamma(t)}]_*
-		\Psi
+		\Upsilon
 	\big)|_{(e,0)}
 	&=
 	\Tt	L_{\Gamma(t)}|_{\Gamma(t)^{-1}}
@@ -2200,7 +2346,7 @@ Mit
 	\end{pmatrix}
 \end{align*}
 finden wir schließlich
-\begin{empheq}[box=\resultbox]{align}
+\begin{align*}
 	\Big[
 		\begin{pmatrix}
 			\Xi_1 \\ \Xi_2
@@ -2218,27 +2364,106 @@ finden wir schließlich
 		 -
  		 \ad(\Upsilon_1)\cdot\Xi_2
 	\end{pmatrix}	
+	\ .
+\end{align*}
+Einsetzen von $\ad$ liefert die zu zeigende Aussage.
+\end{proof} 
+
+\begin{example}
+\label{ex:TPsi1}
+Es seien $A_C=\Psi_1(C,A)=AC\in\Tt_C\SO(n)$ und $B_Q=\Psi_1(Q,B)=BQ\in\Tt_Q\SO(n)$ an $C\in\SO(n)$ bzw. $Q\in\SO(n)$ angeheftete Tangentialvektoren mit $A, B\in\fso(n)$.
+
+Die Rechtsmultiplikation auf $\Tt\SO(n)$,
+\begin{align*}
+	R_{A_C}: 
+	B_Q \mapsto \mathrm{mult}_{\Tt\SO(n)}(B_Q, A_C)
+\end{align*}
+hat für zeitabhängige $B$ und $Q$ die Ableitung
+\begin{align*}
+	\frac{\dt}{\dt t}\,
+	\big(
+		R_{A_C}(B_Q)
+	\big)
+	&= \frac{\dt}{\dt t}\, 
+	\big[
+	(
+		B+QAQ\trans
+	)QC
+	\big]
 	\nonumber\\
+	&= \big(
+		\dot{B}
+		+ B\dot{Q}Q\trans 
+		+ \dot{Q}Q\trans QAQ\trans
+	\big)
+	QC
+\end{align*}
+Zur Veranschaulichung des in diesem Abschnitt definierten Formalismus soll dieser Ausdruck alternativ nun mit Hilfe von \ref{th:TRTLonTG} und der Parallelisierung mittels $\Psi_1$ hergeleitet werden.
+Ausgangspunkt ist
+\begin{align*}
+	\frac{\dt}{\dt t}\,
+	\big(
+		R_{A_C}(B_Q)
+	\big)
+	&=
+	\Tt\Psi_1
+	|_{R_{(C,A)}(Q, B)}
+	\cdot
+	\Tt R_{(C,A)}
+	|_{(Q, B)}
+	\cdot
+	\begin{pmatrix}
+		\dot{Q} \\ \dot{B}
+	\end{pmatrix}
+	\ .
+\end{align*}
+Mit \ref{th:TRTLonTG} erhalten wir
+\begin{align*}
+	\Tt R_{(C,A)}
+	|_{(Q, B)}
+	\cdot
+	\begin{pmatrix}
+		\dot{Q} \\ \dot{B}
+	\end{pmatrix}
 	&=
 	\begin{pmatrix}
-		[\Xi_1,\Upsilon_1]^\mathfrak{g}
-		 \\
-		 [\Xi_1,\Upsilon_2]^\mathfrak{g}
-		 -
-		 [\Upsilon_1,\Xi_2]^\mathfrak{g}
-	\end{pmatrix}	
+		\dot{Q}C \\
+		\dot{B}
+		- \ad(\dot{Q}Q\trans)\,[QAQ\trans]
+	\end{pmatrix}
 	\ .
-\end{empheq}
+\end{align*}
+Werten wir in
+\begin{align*}
+	\Tt\Psi_1|_{(T,L)}:
+	\Tt_T\SO(n)\times\fso(n)
+	&\rightarrow
+	\Tt_{L_T}\Tt\SO(n)
+	\ ,\nonumber\\		
+	(\dot{T}, \dot{L})
+	&\mapsto \dot{L}T + L\dot{T}
+\end{align*}
+an der Stelle $(T,L)=(QC, B+QAQ\trans)$ aus,
+finden wir
+\begin{align*}
+	\frac{\dt}{\dt t}\,
+	\big(
+		R_{A_C}(B_Q)
+	\big)
+	&=
+	(\dot{B}
+		- [\dot{Q}Q\trans, QAQ\trans]^{\fso(n)})QC
+	+ (B + QAQ\trans)\dot{Q}C
+	\ .
+\end{align*}
+Es bleiben nur noch triviale Umformungen, um den obigen Ausdruck zu reproduzieren.
+\end{example}
 
-\subsubsection{Parallelisierung von $\Tt\Tt G$}
+\subsubsection{Trivialisierung von $\Tt\Tt G$}
 
-Sei $(h,\upsilon)\in G\times\mathfrak{g}$ und sei $(\Xi_1,\Xi_2)\in \mathfrak{g}\times\mathfrak{g}$.
-Wir betrachten eine glatte Kurve $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\times\mathfrak{g}$ mit Startpunkt $\Gamma(0)=(h,\upsilon)$ und Startgeschwindigkeit $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$.\footnote{
-	Wir identifizieren den Vektorraum $\Tt_\upsilon\mathfrak{g}$ mit dem Vektorraum $\mathfrak{g}$ selbst.
-	--- Für die Kurve können wir beispielsweise $\Gamma(t)=(\exp(t\Xi_1)h,\upsilon + t\Xi_2)$ wählen.
-}
-
-Ableiten der Parallelisierung $\Psi_1:G\times\mathfrak{g}\rightarrow\Tt G$ längs der betrachteten Kurve ergibt
+Sei $(h,\upsilon)\in G\times\mathfrak{g}$ und sei $(\Xi_1,\Xi_2)\in \Tt_{(e,0)}(G\times\fg)=\fg\times\fg$.
+Wir betrachten wiederum eine glatte Kurve $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\times\mathfrak{g}$ mit Anfangspunkt $\Gamma(0)=(h,\upsilon)$ und Anfangsgeschwindigkeit $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$.
+Die Komposition $\Psi_1\circ\Gamma$ mit der Parallelisierungs\-abbildung $\Psi_1:G\times\mathfrak{g}\rightarrow\Tt G$ hat die Ableitung
 \begin{align*}
 	\frac{\dt}{\dt t}
 		\Psi_1(\Gamma(t))
@@ -2251,10 +2476,14 @@ Ableiten der Parallelisierung $\Psi_1:G\times\mathfrak{g}\rightarrow\Tt G$ läng
 		\Tt R_h|_e\cdot\Xi_1 \\
 		\Xi_2
 	\end{pmatrix}
-	\ ,
+	\in\Tt_{\Psi_1(h, \upsilon)}\Tt G
+	\ .
 \end{align*}
-was die Abbildung
-\begin{empheq}[box=\definitionbox]{align}
+Diese nutzen wir zur Parallelisierung von $\Tt G$.
+\begin{definition}
+\label{def:Psi2}
+Wir definieren auf $(G\times\fg)\times\Tt_{(e,0)}(G\times\fg)=(G\times\fg)\times(\fg\times\fg)$ die Abbildung
+\begin{align*}
 	\Psi_2:
 	(G\times\mathfrak{g})\times(\mathfrak{g}\times\mathfrak{g})
 	&\rightarrow \Tt\Tt G
@@ -2267,38 +2496,65 @@ was die Abbildung
 	\begin{pmatrix}
 		\Tt R_h|_e\cdot\Xi_1 \\
 		\Xi_2
-	\end{pmatrix}	
-\end{empheq}
-motiviert.
-$\Psi_2$ ist konstruktionsbedingt offenbar ein Diffeomorphismus.
-
-Sei
-\begin{empheq}[box=\definitionbox]{align}
-	\psi_2=\Psi_2(e,0;-,-): \mathfrak{g}\times\mathfrak{g}
+	\end{pmatrix}
+	\ .
+\end{align*}
+Wir definieren ferner die Abbildung
+\begin{align*}
+	\psi_2=\Psi_2(e,0;-,-): 
+	\mathfrak{g}\times\mathfrak{g}
 	&\rightarrow \Tt_{0_e}\Tt G
 	\ .
-\end{empheq}
-Die Abbildung $\psi_2$ ist ein Lie-Algebraisomorphismus, wenn $\mathfrak{g}\times\mathfrak{g}$ die Lie-Klammer $[-,-]^{\mathfrak{g}\times\mathfrak{g}}$ trägt. 
-Wegen $\Psi_2(e, 0;\Xi_1,\Xi_2)=\Tt\Psi_1|_{(e,0)}\cdot(\Xi_1,\Xi_2)$ ist nämlich
-\begin{empheq}[box=\resultbox]{align}
+\end{align*}
+\end{definition}
+
+Nach Konstruktion ist $\Psi_2$ ist offenbar ein Diffeomorphismus.
+Mit seiner Umkehrung $\Psi_2^{-1}$ wird demnach $\Tt\Tt G$ trivialisiert.
+Offensichtlich ist
+\begin{align*}
 	\psi_2
 	&= \Tt\Psi_1
 	\big|_{(e,0)}
-\end{empheq}
-und $\Psi_1$ ein Lie-Gruppenisomorphimus.
+	\ .
+\end{align*}
+Da $\Psi_1$ ein Lie-Gruppenhomomorphimus $G\ltimes_\Ad\fg\rightarrow\Tt G$ ist, ist die Abbildung $\psi_2$ ein Lie-Algebraisomorphismus $\fg\times\fg\rightarrow\Tt_{0_e}\Tt G$, wobei $\fg\times\fg$ die Lie-Klammer $[-,-]^{\fg\times\fg}$ aus \ref{th:gxgBracket} trägt und $\Tt_{0_e}\Tt G$ die von der Lie-Gruppe $\Tt G$ induzierte Lie-Klammer.
 
-Die Abbildung~$\Psi_2$ lässt sich aus $\psi_2$ mit Hilfe der Rechtsmultiplikation auf $\Tt G$,
-\begin{align}
-	R_{\upsilon_h}:
-	\Tt G &\rightarrow \Tt G
-	\ ,\nonumber\\
-	\xi_g
-	&\mapsto 
-	\mathrm{mult}_{\Tt G}(\xi_g, \upsilon_h)
-	\ ,
-\end{align}
-wobei $\upsilon_h\in\Tt_hG$ und $\xi_g\in\Tt_gG$, rekonstruieren.
+\begin{example}
+\label{ex:Psi2}
+Wir übernehmen Notationen aus vorherigen Beispielen.
+Für $t\mapsto A_C(t)=A(t)C(t)\in\Tt_{C(t)}\SO(n)$ ist die Ableitung
+gleich
+\begin{align*}
+	\frac{\dt}{\dt t}
+	A_C
+	&=
+	\dot{A}C + A\dot{C}
+	\ .
+\end{align*}
+Dies entspricht genau $\Psi_2(C,A\,;\,\dot{C}C\trans,\dot{A})$,
+wie man nach Einsetzen von $\Tt\Psi_1$ aus Beispiel~\ref{ex:TPsi1} in die Definition von $\Psi_2$ leicht sieht.
+\end{example}
 
+Aus $\psi_2$ lässt sich $\Psi_2$ per Rechtsmultiplikation zurückgewinnen.
+\begin{proposition}
+Sei $\upsilon_h\in\Tt_hG$ und $R_{\upsilon_h}$ die Rechtsmultiplikation mit $\upsilon_h$ in $\Tt G$.
+Dann ist
+\begin{align*}
+	\Psi_2(
+		h, \upsilon
+		\,;\,
+		\Xi_1, \Xi_2
+	)
+	&=
+	\Tt R_{\upsilon_h}|_{(e,0)}
+	\cdot
+	\psi_2(
+		\Xi_1, \Xi_2 - \ad(\Xi_1)\cdot\upsilon
+	)
+	\ .
+\end{align*}
+\end{proposition}
+\begin{proof}
 Wir beobachten zunächst, dass
 \begin{align*}
 	R_{\upsilon_h}\Psi_1(g, \xi)
@@ -2306,7 +2562,7 @@ Wir beobachten zunächst, dass
 	= \Psi_1(gh, \xi + \Ad(g)\cdot\upsilon)
 \end{align*}
 ist.
-Sei $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\ltimes_{\Ad}\mathfrak{g}$ eine Kurve mit $\Gamma(0)=(e,0)$ und $\dot{\Gamma}(0)=(\Xi_1,\Xi_2)$.
+Sei $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\times\fg$ eine Kurve mit $\Gamma(0)=(e,0)$ und $\dot{\Gamma}(0)=(\Xi_1,\Xi_2)$.
 Wir finden einerseits
 \begin{align*}
 	\frac{\dt}{\dt t}
@@ -2344,42 +2600,29 @@ andererseits
 	)
 	\ .
 \end{align*}
-Zusammengefasst finden wir
-\begin{empheq}[box=\resultbox]{align}
-	\Psi_2(
-		h, \upsilon
-		\,;\,
-		\Xi_1, \Xi_2
-	)
-	&=
-	\Tt R_{\upsilon_h}|_{(e,0)}
-	\cdot
-	\psi_2(
-		\Xi_1, \Xi_2 - \ad(\Xi_1)\cdot\upsilon
-	)
-	\ .
-\end{empheq}
-
+Aus der Gleichheit beider Ausdrücke folgt die Aussage.
+\end{proof}
 
 \subsection{Zusammenhänge auf $G$}
 
 \subsubsection{Vertikalraum}
 
-In der Parallelisierung $(G\times\mathfrak{g})\times(\mathfrak{g}\times\mathfrak{g})$ können der zweite und vierte Faktor, wie bereits zuvor getan, identifiziert werden.
-In der Tat ist der vierte Faktor der trivial parallelisierte Tangentialraum an einem Punkt~$\upsilon$ des zweiten Faktors, eines Vektorraums.\footnote{
-	Formal kann etwa die Kurve 
-\begin{align*}
-	H=(H_1,H_2): \mathbb{R} &\rightarrow G\times\mathfrak{g}
-	\ ,\nonumber\\
-	t&\mapsto(g, t\zeta)
-\end{align*}
-betrachtet werden.
-Sie identifiziert $H(1)=(g,\zeta)\in G\times\mathfrak{g}$ und $\dot{H}(0)=(0,\zeta)\in\mathfrak{g}\times\mathfrak{g}$ miteinander.
-In praktischen Rechnungen werden Vektoren (bei gleicher Basis) einfach miteinander verrechnet.
-}
+Sei $\pi:\Tt G\rightarrow G$ die Bündelprojektion auf $\Tt G$, 
+also die Abbildung, die einen an $g\in G$ angehefteten Tangentialvektor $\xi_g\in\Tt_g G$ auf dessen Fußpunkt $g$ abbildet.
+In der durch $\Psi_1$ und $\Psi_2$ parallelisierten Darstellung von $G$ und $\Tt G$ gilt folgende Aussage.
 
-Sei $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\times\mathfrak{g}$ wieder eine Kurve mit mit Startpunkt $\Gamma(0)=(h,\upsilon)$ und Startgeschwindigkeit $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$.
-Mit $\pi$ bezeichnen wir die Bündelprojektion $\Tt G\rightarrow G$ und betrachten die Komposition
+\begin{proposition}
+\label{th:Tpi}
+In den durch $\Psi_1$ und $\Psi_2$ gegebenen Trivialisierungen hat die Ableitung der Bündelprojektion~$\pi$ die Form
+\begin{align*}
+	\Psi_1^{-1}\circ\Tt\pi\circ\Psi_2:
+	(h,\upsilon\,;\,\Xi_1,\Xi_2) \mapsto (h,\Xi_1)
+	\ .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Sei $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\times\mathfrak{g}$ eine Kurve mit mit Anfangspunkt $\Gamma(0)=(h,\upsilon)$ und Anfangsgeschwindigkeit $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$.
+Wir betrachten die Komposition
 \begin{center}
 \begin{tikzcd}
 \Pi:\ 
@@ -2416,17 +2659,26 @@ Andererseits ist nach der Kettenregel
 	\Psi_2(h,\upsilon\,;\,\Xi_1,\Xi_2)
 	\ .
 \end{align*}
-Wir finden somit für die Ableitung der Bündelprojektion die Formel
-\begin{empheq}[box=\resultbox]{align}
-	\Psi_1^{-1}\circ\Tt\pi\circ\Psi_2:
-	(h,\upsilon\,;\,\Xi_1,\Xi_2) \mapsto (h,\Xi_1)
-	\ .
-\end{empheq}
-Für festes $(h,\upsilon)$ ist damit der Kern von $\Psi_1^{-1}\circ\Tt\pi\circ\Psi_2$ der zweite Faktor in $\mathfrak{g}\times\mathfrak{g}=\psi_2^{-1}(\Tt_{e,0}\Tt G)$.
-Somit beschreibt das (triviale) Unterbündel $(G\times\mathfrak{g})\times(\{0\}\times\mathfrak{g})$ von $(G\times\mathfrak{g})\times(\mathfrak{g}\times\mathfrak{g})$ in der durch $\Psi_1$ und $\Psi_2$ gegebenen Parallelisierung den \mydef{Vertikalraum} über $\Tt G$ bezüglich der Submersion~$\pi$.
+Abgleich beider Aussagen liefert die Aussage.
+\end{proof}
 
-Vektoren im Vertikalraum lassen sich, wie eingangs erwähnt, unmittelbar im Vektorraum $\mathfrak{g}=\Tt_eG$ verrechnen.
-Um einem Tangentialvektor $\psi_2(\Xi_1,\Xi_2)\in\Tt_{(e,0)}\Tt G$ im Tangentialraum $\Tt_eG$ ``wiederzuverwerten'', ist also eine Projektion auf den Vertikalraum festzulegen.
+\begin{definition}
+Für $(h,\upsilon)\in G\times\fg$ nennen wir den Kern von $\Psi_1^{-1}\circ\Tt\pi|_{\Psi_1((h,\upsilon))}\circ\Psi_2(h,\upsilon\,;-,-)$ den \mydef{Vertikalraum} \begin{align*}
+	\Vt_{(h,\upsilon)}(G\times\fg)
+\end{align*}
+an der Stelle $(h,\upsilon)$.
+\end{definition}
+Nach \ref{th:Tpi} ist folgende Aussage offensichtlich:
+\begin{proposition}
+Für $(h,\upsilon)$ ist der Vertikalraum der durch 
+\begin{align*}
+	\Vt_{(h,\upsilon)}(G\times\fg)
+	&= \{0\}\times\fg
+\end{align*}
+gegebene Unterraum von $\fg\times\fg=\Tt_{(e,0)}(G\times\fg)$.
+\end{proposition}
+
+Vektoren im Vertikalraum $\Vt_{(h,\upsilon)}(G\times\fg)$ lassen sich, wie schon zuvor gezeigt, mit Vektoren im Basisraum $\{h\}\times\fg\subset G\times\fg$ identifizieren und unmittelbar verrechnen.
 
 \subsubsection{Ableitung von Vektorfeldern}
 
@@ -2610,6 +2862,10 @@ Durch Addition des bezüglich $Y^\mathfrak{g}$ $C^\infty$-linearen $\kappa$-Term
 	+ f(g) \nabla^\kappa_{\xi_g} Y)|_g
 	\ .
 \end{empheq}
+
+\subsection{Pull-Back $\gamma^*\nabla^\kappa$}
+
+Faserprodukt
 
 \subsection{$\nabla^+$-Zusammenhang}
 
