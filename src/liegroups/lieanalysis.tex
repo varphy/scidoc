@@ -134,8 +134,7 @@ Dieser Aufsatz diskutiert auf einführender Weise Aspekte der Analysis und Zusam
 Die ursprüngliche Motivation ist dabei gewesen, im Kontext der Navigation zu klären, welcher Zusammenhang den Transport von Fehlervektoren und Kovarianzen für die Raumlage geometrisch adäquat beschreibt.
 Im Vergleich zu dieser doch überschaubaren Motivation ist der Aufsatz recht lang geworden, zum Einen da er keine Lücken lassen wollte und da er zum Anderen auch den einen oder anderen Abstecher mitnahm.
 
-Es wird vorausgesetzt, dass der Leser mit dem Mannigfaltigkeitsbegriff vertraut ist.
-Darüber hinaus wird eine grundlegende Vertrautheit grundlegender Konzepte der Differenzialgeometrie vorausgesetzt, wie sie am Ende des mathematischen Grundstudiums in der Regel vorliegen.
+Es wird vorausgesetzt, dass der Leser mit dem Mannigfaltigkeitsbegriff und der Differenzialrechnung auf höherdimensionalen Räumen vertraut ist, wie sie im mathematischen Grundstudium in der Regel vermittelt wird.
 
 Es ist dem Autor dabei ein Anliegen, die Notation möglichst transparent zu halten. Beispielsweise wird in der differenzialgeometrischen Literatur häufig die gleiche $[-,-]$-Notation sowohl für Ableitungen als auch für die algebraische Lie-Klammer verwendet, was hier vermieden werden soll.
 Auch ist es Intention, miteinander identifizierbare, jedoch nicht gleiche Räume in der Notation sauber zu unterscheiden und die entsprechenden Transformationen stets explizit mitzuführen.
@@ -195,7 +194,7 @@ Die Gruppe $\SO(3)$, die nach dem folgenden Satz eine Lie-Gruppe ist, begleitet 
 
 \begin{theorem}
 \label{th:SO3}
-Die Matrixgruppe $\SO(n)$ ist für $n\in\mathbb{N}^*$ eine Lie-Gruppe.
+Die Matrixgruppe $\SO(n)$ ist für $n\geq 2$ eine Lie-Gruppe.
 \end{theorem}
 \begin{proof}
 $\SO(n)$ ist die Gruppe der $n\times n$-Matrizen $C$ mit $CC\trans=I$ und $\det C=1$, worin $I$ die Einheitsmatrix bezeichnet.
@@ -277,34 +276,34 @@ da mit $R_g$ auch $\Tt R_g$ umkehrbar (und glatt) ist.
 Mittels $\Psi_1^{-1}$ wird $\Tt G$ auf das triviale Bündel $G\times\fg$ diffeomorph abgebildet.
 
 \begin{example}
-Sei $\varphi:A\mapsto AA\trans - I$ die bereits im Beweis zu \ref{th:SO3} verwendete Submersion $\mathrm{GL}_+(3)\rightarrow\mathrm{Sym}(3)$, als deren Faser $\varphi^{-1}(0)$ wir $\SO(3)$ als Untermannigfaltigkeit gewinnen.
+Sei $\varphi:A\mapsto AA\trans - I$ die bereits im Beweis zu \ref{th:SO3} verwendete Submersion $\mathrm{GL}_+(n)\rightarrow\mathrm{Sym}(n)$, als deren Faser $\varphi^{-1}(0)$ wir $\SO(n)$ als Untermannigfaltigkeit gewinnen.
 
-Den Tangentialraum $\Tt_I\SO(3)$ an der Einheitsmatrix, dem neutralen Element von $\SO(3)$, nennen wir
+Den Tangentialraum $\Tt_I\SO(n)$ an der Einheitsmatrix, dem neutralen Element von $\SO(n)$, nennen wir
 \begin{align*}
-	\fso(3) := \Tt_I\SO(3)
+	\fso(n) := \Tt_I\SO(n)
 	\ .
 \end{align*}
-Wir erhalten ihn als Unterraum von $\Tt_I\mathrm{GL}_+(3)=\mathbb{R}^{3\times 3}$ in Form des Kerns von $\Dt\varphi|_I:A\mapsto A+A\trans$ und finden
+Wir erhalten ihn als Unterraum von $\Tt_I\mathrm{GL}_+(n)=\mathbb{R}^{n\times n}$ in Form des Kerns von $\Dt\varphi|_I:A\mapsto A+A\trans$ und finden
 \begin{align*}
-	\fso(3) &= 
+	\fso(n) &= 
 	\big\{
-		A\in\mathbb{R}^{3\times 3}
+		A\in\mathbb{R}^{n\times n}
 		\big| 	
 		A = -A\trans
 	\big\}
 	\ .
 \end{align*}
-Dies ist der Vektorraum der schiefsymmetrischen Matrizen.
+Dies ist der Vektorraum der schiefsymmetrischen $n\times n$-Matrizen.
 
-Sei $C\in\SO(3)$.
-Die Ableitung der Rechtsmultiplikation $R_C:Q\mapsto QC$ berechnet sich im Matrizenraum einfach zu $\Tt R_C|_Q:A_Q\mapsto A_QC$ für $A_Q\in\Tt_Q\SO(3)$.
+Sei $C\in\SO(n)$.
+Die Ableitung der Rechtsmultiplikation $R_C:Q\mapsto QC$ berechnet sich im Matrizenraum einfach zu $\Tt R_C|_Q:A_Q\mapsto A_QC$ für $A_Q\in\Tt_Q\SO(n)$.
 Es folgt insbesondere, dass
 \begin{align*}
-	\Tt_C\SO(3) &= \fso(3)\cdot C
+	\Tt_C\SO(n) &= \fso(n)\cdot C
 \end{align*}
-ist, wobei auch $\Tt_C\SO(3)$ als Unterraum von $\Tt_C\mathrm{GL}_+(3)$ ($\cong\mathbb{R}^{3\times 3}$) aufgefasst wird.
+ist, wobei auch $\Tt_C\SO(n)$ als Unterraum von $\Tt_C\mathrm{GL}_+(n)$ ($\cong\mathbb{R}^{n\times n}$) aufgefasst wird.
 
-Die Abbildung $\Psi_1$ hat demnach für $\SO(3)$ die Form
+Die Abbildung $\Psi_1$ hat demnach für $\SO(n)$ die Form
 \begin{align*}
 	\Psi_1(C, A) &= AC
 	\ .

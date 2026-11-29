@@ -134,8 +134,7 @@ This paper provides an introductory discussion of aspects of analysis and connec
 The original motivation was to clarify, within the context of navigation, which connection geometrically adequately describes the transport of error vectors and covariances for attitude. 
 Compared to this relatively modest motivation, the paper has grown quite lengthy---both because it aims to leave no gaps and because it takes a few detours along the way.
 
-The reader is assumed to be familiar with the concept of a differentiable manifold. 
-Furthermore, a basic familiarity with foundational concepts of differential geometry is expected, at a level typically acquired by the end of undergraduate mathematics studies.
+The reader is assumed to be familiar with the concept of a differentiable manifold and differential calculus on higher-dimensional spaces, as typically taught in undergraduate mathematics courses.
 
 The author makes a concerted effort to keep the notation as transparent as possible. For instance, the differential-geometric literature frequently uses the same $[-,-]$ notation for both derivatives and the algebraic Lie bracket, a practice avoided here. 
 It is also the intention to clearly distinguish notations of spaces that can be canonically identified yet are not identical, and to consistently carry along the corresponding transformations explicitly.
@@ -195,7 +194,7 @@ The group $\SO(3)$, which is a Lie group by the following theorem, will accompan
 
 \begin{proposition}
 \label{th:SO3}
-The matrix group $\SO(n)$ is a Lie group for $n\in\mathbb{N}^*$.
+The matrix group $\SO(n)$ is a Lie group for $n\geq 2$.
 \end{proposition}
 \begin{proof}
 $\SO(n)$ is the group of $n\times n$ matrices $C$ with $CC\trans=I$ and $\det C=1$, where $I$ denotes the identity matrix.
@@ -276,35 +275,35 @@ since along with $R_g$, $\Tt R_g$ is also invertible (and smooth).
 By means of $\Psi_1^{-1}$, $\Tt G$ is mapped diffeomorphically onto the trivial bundle $G\times\fg$.
 
 \begin{example}
-Let $\varphi:A\mapsto AA\trans - I$ be the submersion $\mathrm{GL}_+(3)\rightarrow\mathrm{Sym}(3)$ already used in the proof of \ref{th:SO3}, whose fiber $\varphi^{-1}(0)$ yields $\SO(3)$ as a submanifold.
+Let $\varphi:A\mapsto AA\trans - I$ be the submersion $\mathrm{GL}_+(n)\rightarrow\mathrm{Sym}(n)$ already used in the proof of \ref{th:SO3}, whose fiber $\varphi^{-1}(0)$ yields $\SO(n)$ as a submanifold.
 
-We call the tangent space $\Tt_I\SO(3)$ at the identity matrix, the identity element of $\SO(3)$,
+We call the tangent space $\Tt_I\SO(n)$ at the identity matrix, the identity element of $\SO(n)$,
 \begin{align*}
-	\fso(3) := \Tt_I\SO(3)
+	\fso(n) := \Tt_I\SO(n)
 	\ .
 \end{align*}
-We obtain it as a subspace of $\Tt_I\mathrm{GL}_+(3)=\mathbb{R}^{3\times 3}$ in the form of the kernel of $\Dt\varphi|_I:A\mapsto A+A\trans$ and find
+We obtain it as a subspace of $\Tt_I\mathrm{GL}_+(n)=\mathbb{R}^{n\times n}$ in the form of the kernel of $\Dt\varphi|_I:A\mapsto A+A\trans$ and find
 \begin{align*}
-	\fso(3) &= 
+	\fso(n) &= 
 	\big\{
-		A\in\mathbb{R}^{3\times 3}
+		A\in\mathbb{R}^{n\times n}
 		\big| 	
 		A = -A\trans
 	\big\}
 	\ .
 \end{align*}
-This is the vector space of skew-symmetric matrices.
+This is the vector space of skew-symmetric $n\times n$ matrices.
 
-Let $C\in\SO(3)$.
-In matrix space, the derivative of right multiplication $R_C:Q\mapsto QC$ is simply computed as $\Tt R_C|_Q:A_Q\mapsto A_QC$ for $A_Q\in\Tt_Q\SO(3)$.
+Let $C\in\SO(n)$.
+In matrix space, the derivative of right multiplication $R_C:Q\mapsto QC$ is simply computed as $\Tt R_C|_Q:A_Q\mapsto A_QC$ for $A_Q\in\Tt_Q\SO(n)$.
 In particular, it follows that
 \begin{align*}
-	\Tt_C\SO(3) &= \fso(3)\cdot C
+	\Tt_C\SO(n) &= \fso(n)\cdot C
 	\ ,
 \end{align*}
-where $\Tt_C\SO(3)$ is also regarded as a subspace of $\Tt_C\mathrm{GL}_+(3)$ ($\cong\mathbb{R}^{3\times 3}$).
+where $\Tt_C\SO(n)$ is also regarded as a subspace of $\Tt_C\mathrm{GL}_+(n)$ ($\cong\mathbb{R}^{n\times n}$).
 
-Accordingly, for $\SO(3)$, the map $\Psi_1$ takes the form
+Accordingly, for $\SO(n)$, the map $\Psi_1$ takes the form
 \begin{align*}
 	\Psi_1(C, A) &= AC
 	\ .
