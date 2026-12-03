@@ -102,6 +102,8 @@
 \newcommand{\fso}{\mathfrak{so}}
 \newcommand{\fg}{\mathfrak{g}}
 
+\newcommand{\Tr}{\mathrm{Tr}}
+
 \newcommand{\cZ}{\mathcal{Z}}
 \newcommand{\cS}{\mathcal{S}}
 
@@ -195,12 +197,12 @@ The group $\SO(3)$, which is a Lie group by the following theorem, will accompan
 
 \begin{proposition}
 \label{th:SO3}
-The matrix group $\SO(n)$ is a Lie group for $n\geq 2$.
+The matrix group $\SO(n)$ is a compact Lie group for $n\geq 2$.
 \end{proposition}
 \begin{proof}
 $\SO(n)$ is the group of $n\times n$ matrices $C$ with $CC\trans=I$ and $\det C=1$, where $I$ denotes the identity matrix.
 
-We show that $\SO(n)$ is a submanifold of an open subset of the vector space $\mathbf{R}^{n\times n}$ of $n\times n$ matrices.
+We show that $\SO(n)$ is a submanifold of an open subset of the vector space $\mathbb{R}^{n\times n}$ of $n\times n$ matrices.
 To this end, let $\mathrm{GL}_+(n)$ be the open subset in the space of $n\times n$ matrices consisting of matrices with positive determinant.
 On $\mathrm{GL}_+(n)$, we consider the map
 \begin{align*}
@@ -215,6 +217,7 @@ For $C\in\SO(n)$, every $S\in\mathrm{Sym}(n)$ can be written as an image under $
 Hence, $\varphi$ is locally a submersion around $\SO(n)$, and $\SO(n)=\varphi^{-1}(0)$, being its fiber, is a submanifold of $\mathrm{GL}_+(n)$.
 
 Since matrix multiplication and inversion are rational maps, both operations are smooth, and thus $\SO(n)$ is a Lie group.
+Compactness follows from the fact that $\SO(n)$ is closed as the fiber $\varphi^{-1}(0)$ and bounded in $\mathbb{R}^{n\times n}$ with respect to the norm defined by the quadratic form $A\mapsto\Tr(AA\trans)$.
 \end{proof}
 
 \subsection{Parallelization of Lie Groups}
@@ -309,6 +312,7 @@ Accordingly, for $\SO(n)$, the map $\Psi_1$ takes the form
 	\Psi_1(C, A) &= AC
 	\ .
 \end{align*}
+The base point $C$ must be kept along with this value so that $\Psi _{1}$ remains recognizable as a diffeomorphism.
 \end{example}
 
 Let $\xi\in\mathfrak{g}=\Tt_eG$ be a tangent vector attached at the identity element.
@@ -750,6 +754,7 @@ is called the \mydef{Lie derivative} (or \mydef{Lie product}) of the vector fiel
 \end{definition}
 
 \begin{definition}
+\label{def:liebracket}
 The vector field defined in a chart of~$M$ by
 \begin{align*}
 	[X, Y]\big|_{p}
@@ -887,6 +892,22 @@ For the antisymmetrized expression, it follows that
 	= F_*[X, Y]|_p
 \end{align*}
 since $\Dt^2$ is symmetric.
+\end{proof}
+For later use, we note the following rule.
+\begin{proposition}
+\label{th:liebracketLeipniz}
+Let $f:M\rightarrow\mathbb{R}$ be a smooth function.
+The Lie bracket of the vector field $X$ with the vector field $p\mapsto f(p)\,Y|_p$ scaled pointwise by $f$ satisfies the product rule
+\begin{align*}
+	[X, f\,Y]|_p
+	&= 
+	-(\dt f|_p\cdot X|_p)\,Y|_p + f(p)\,[X, Y]|_p
+	\ .
+\end{align*}
+\end{proposition}
+\begin{proof}
+	We again assume without loss of generality that $M=\mathbb{R}^n$.
+The claim then follows immediately from Definition~\ref{def:liebracket} using the ordinary product rule.
 \end{proof}
 
 \subsection{Lie Algebras}
@@ -2536,8 +2557,12 @@ For $t\mapsto A_C(t)=A(t)C(t)\in\Tt_{C(t)}\SO(n)$, the derivative is equal to
 	\ .
 \end{align*}
 This corresponds precisely to $\Psi_2(C,A\,;\,\dot{C}C\trans,\dot{A})$,
-as is readily seen upon substituting $\Tt\Psi_1$ from Example~\ref{ex:TPsi1} into the definition of $\Psi_2$.
+as is readily seen upon substituting $\Tt\Psi_1$ from Example~\ref{ex:TPsi1} into the definition of $\Psi_2$.\footnotemark
 \end{example}
+\footnotetext{
+In this calculation of the image of $\Psi_2$, matrices of all factors of the preimage space $(\SO(n)\times\fso(n)\times(\fso(n)\times\fso(n))$ have been combined together.
+To keep $\Psi_2$ recognizable as a diffeomorphism, both the base point given by $(C,A)\in\SO(n)\times\fso(n)$ must be kept in mind, as well as $\dot{C}C\trans$ as the value of the first component of $\fso(n)\times\fso(n)$.
+}
 
 From $\psi_2$, the map $\Psi_2$ can be recovered via right multiplication.
 \begin{proposition}
@@ -2685,53 +2710,81 @@ of $\fg\times\fg=\Tt_{(e,0)}(G\times\fg)$.
 
 Vectors in the vertical space $\Vt_{(h,\upsilon)}(G\times\fg)$ can, as shown earlier, be identified with vectors in the fiber $\{h\}\times\fg\subset G\times\fg$ and combined directly.
 
-\subsubsection{Ableitung von Vektorfeldern}
+\subsubsection{Differentiation of Vector Fields}
 
-Ein Vektorfeld $Y$ auf einer Lie-Gruppe $G$ ist ein Schnitt im Tangentialbündel, d.~h. eine Abbildung $Y:G\rightarrow\Tt G$ mit der Eigenschaft $\pi\circ Y=\mathrm{id}$.
-Als (glatte) Abbildung zwischen den Mannigfaltigkeiten $G$ und $\Tt G$ besitzt ein Vektorfeld stets die Ableitung
+A vector field $Y$ on a Lie group $G$ is a section of the tangent bundle, that is, a map $Y:G\rightarrow\Tt G$ satisfying $\pi\circ Y=\mathrm{id}$.
+As a (smooth) map between the manifolds $G$ and $\Tt G$, a vector field always possesses the derivative
 \begin{align*}
 	\Tt Y: \Tt G\rightarrow \Tt\Tt G
 	\ .
 \end{align*}
-Nützlicher als diese Ableitung sind in der Regel durch Zusammenhänge definierte kovariante Ableitungen, deren Ergebnisse wieder Vektorfelder auf $G$ sind.
-Statt Zusammenhänge direkt durch Rechenvorschriften einzuführen, betrachten wir zunächst die Ableitung $\Tt Y$.
+From the structure of this derivative, we can subsequently define a covariant derivative—which again yields sections of $\Tt G$—by prescribing a connection, that is, a projection onto the vertical space.
 
-Ein Vektorfeld $Y$ können wir über die Parallelisierung mit einer Abbildung $G\rightarrow\mathfrak{g}$ identifizieren.
-Wir definieren das $Y$ eindeutig zugeordnete \mydef{trivialisierte Feld}
-\begin{empheq}[box=\definitionbox]{align}
+We study the derivative $\Tt Y$ again in the parallelization.
+To this end, we associate with a vector field $Y$ a suitably trivialized map.
+\begin{definition}
+Let $Y$ be a vector field on the Lie group $G$.
+We call the map associated with $Y$,
+\begin{align*}
 	Y^\mathfrak{g}: 
 	G &\rightarrow \mathfrak{g}
 	\ ,\nonumber\\
 	g &\mapsto 
 	\Tt R_{g^{-1}}|_g \cdot Y|_g
 	\ ,
-\end{empheq}
-wobei der Superskript $\mathfrak{g}$ andeutet, dass $Y^\mathfrak{g}|_h\in\mathfrak{g}$ ist.
-Neben $Y^\mathfrak{g}$ verwenden wir auch den Graphen
-\begin{empheq}[box=\definitionbox]{align}
-	\tilde{Y}^\mathfrak{g}: 
+\end{align*}
+the associated \mydef{trivialized vector field}.
+We denote its derivative at $g\in G$ by $\Dt Y^\mathfrak{g}|_g: \Tt_gG\rightarrow\fg$.
+\end{definition}
+
+\begin{proposition}
+\label{th:TY}
+In the trivializations given by $\Psi_1$ and $\Psi_2$, the derivative of the vector field $Y$ at $g\in G$ has the form
+\begin{align*}
+	\Psi_2^{-1}\circ\Tt Y|_g\circ\Psi_1(g,-):
+	\mathfrak{g}
+	&\rightarrow
+	(\{g\}\times\{Y^\mathfrak{g}|_{g}\})
+	\times(\mathfrak{g}\times\mathfrak{g})
+	\ ,\nonumber\\
+	\xi
+	&\mapsto
+	(
+	g, Y^\mathfrak{g}|_{g}
+	\,;\,
+	\xi,
+	\Dt Y^\mathfrak{g}|_{g}
+	\cdot
+	\Tt R_g|_e\cdot\xi
+	)
+	\ .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Let $\mathrm{G}Y^\mathfrak{g}$ denote the graph of the trivialized vector field $Y^\mathfrak{g}$, that is,
+\begin{align*}
+	\mathrm{G}Y^\mathfrak{g}: 
 	G &\rightarrow G\times\mathfrak{g}
 	\ ,\nonumber\\
 	g &\mapsto 
 	(g, Y^\mathfrak{g}|_g)
 	\ .
-\end{empheq}
-
-Sei $\gamma:(-\varepsilon,\varepsilon)\rightarrow$ eine glatte Kurve in $G$ mit $\gamma(0)=g$ und $\dot{\gamma}(0)=\Psi_1(g,\xi)=\Tt R_g|_e\cdot\xi$ mit $g\in G$ und $\xi\in\mathfrak{g}$.
-Wir betrachten die Komposition
+\end{align*}
+Let $\gamma:(-\varepsilon,\varepsilon)\rightarrow G$ be a smooth curve in $G$ with $\gamma(0)=g$ and $\dot{\gamma}(0)=\Psi_1(g,\xi)=\Tt R_g|_e\cdot\xi$ for $g\in G$ and $\xi\in\mathfrak{g}$.
+We consider the composition
 \begin{center}
 \begin{tikzcd}
 Y\circ\gamma:\ 
 (-\varepsilon,\varepsilon)
 \arrow{r}{\gamma}
 & G
-\arrow{r}{\tilde{Y}^\mathfrak{g}}
+\arrow{r}{\mathrm{G}Y^\mathfrak{g}}
 & G\times\mathfrak{g}
 \arrow{r}{\Psi_1}
 & \Tt G
 \end{tikzcd}
 \end{center}
-und berechnen
+and compute
 \begin{align*}
 	\frac{\dt}{\dt t}
 		(Y\circ\gamma)(t)
@@ -2741,7 +2794,7 @@ und berechnen
 	|_{(g, Y^\mathfrak{g}|_{g})}
 	\cdot
 	\frac{\dt}{\dt t}
-		(\tilde{Y}^\mathfrak{g}
+		(\mathrm{G}Y^\mathfrak{g}
 		\circ\gamma)(t)
 	\Big|_{t=0}
 	\nonumber\\
@@ -2757,7 +2810,7 @@ und berechnen
 	\end{pmatrix}
 	\ .
 \end{align*}
-Durch Vergleich mit
+By comparison with
 \begin{align*}
 	\Psi_2(h,\upsilon\,;\,\Xi_1,\Xi_2)
 	&=
@@ -2769,193 +2822,251 @@ Durch Vergleich mit
 		\Xi_2
 	\end{pmatrix}		
 \end{align*}
-finden wir in den Trivialisierungen
-\begin{empheq}[box=\resultbox]{align}
-\label{eq:TX}
-	\Psi_2^{-1}\circ\Tt Y|_g\circ\Psi_1(g,-):
-	\mathfrak{g}
-	&\rightarrow
-	(\{g\}\times\{Y^\mathfrak{g}|_{g}\})
-	\times(\mathfrak{g}\times\mathfrak{g})
-	\ ,\nonumber\\
-	\upsilon
+we obtain the claimed form for $\Psi_2^{-1}\circ\Tt Y|_g\circ\Psi_1(g,-)$ evaluated at $\xi$.
+\end{proof}
+
+\begin{example}
+\label{ex:ConnectionRn}
+Instead of using the special orthogonal group for illustration as in the usual examples,
+we consider in this example the Lie group $(\mathbb{R}^n,+)$,
+that is, the vector space $\mathbb{R}^n$ whose multiplicative operation in the sense of a Lie group is given by vector space addition.
+
+Let $x\in\mathbb{R}^n$.
+Right ``multiplication'' $R_x$ is the map $y\mapsto y+x$, whose differential at all points $y\in\mathbb{R}^n$ is therefore $\Tt R_x|_y=\mathrm{id}$.
+
+In this situation, the value of the component in the vertical space reduces to the directional derivative $\Dt Y|_x\cdot\xi$ of a vector field $Y$, familiar from differential calculus on $\mathbb{R}^n$.
+For each $x$, the operator $\Dt$ is ($\mathbb{R}$-)linear in both $\xi$ and the vector field $Y$, and satisfies the \mydef{Leibniz rule}
+\begin{align*}
+	\Dt (fY)|_x\cdot\xi
+	&=
+	(\dt f|_x\cdot \xi)\,Y|_x
+	+
+	f(x)\,\Dt Y|_x\cdot\xi
+\end{align*}
+for a smooth function $f:\mathbb{R}^n\rightarrow\mathbb{R}$.
+
+Let $\alpha(x, Y|_x)\in\mathbb{R}^{n\times n}$ be an operator on $\mathbb{R}^n$, given as a matrix, depending smoothly on $x$ and $Y|_x$.
+Via $\alpha(x, Y|_x)$, we define the projection
+\begin{align*}
+	\begin{pmatrix}
+		\xi \\
+		\Dt Y|_x\cdot\xi
+	\end{pmatrix}
 	&\mapsto
-	(
-	g, Y^\mathfrak{g}|_{g}
-	\,;\,
-	\xi,
-	\Dt Y^\mathfrak{g}|_{g}
-	\cdot
-	\Tt R_g|_e\cdot\xi
-	)
+	\begin{pmatrix}
+		0 \\
+		(\Dt Y|_x + \alpha(x, Y|_x))\cdot\xi
+	\end{pmatrix}
+\end{align*}
+of the tangent space $\Tt_{(x, Y|_x)}(\mathbb{R}^n\times\mathbb{R}^n)$ onto the vertical subspace $\Vt_{(x, Y|_x)}(\mathbb{R}^n\times\mathbb{R}^n)$.
+
+For $\alpha\neq 0$, this projection and the isomorphism of the vertical space with the image space of vector fields provide an alternative to the ordinary directional derivative for expressing changes of a vector field again as a vector field.
+
+If $\alpha(x, Y|_x)$ depends linearly on $Y|_x$ for all $x$,
+we can write
+\begin{align*}
+	\alpha(x, Y|_x)\cdot\xi
+	&= \Gamma|_x(Y|_x, \xi)
+	\ ,
+\end{align*}
+where $\Gamma|_x$ is for all $x$ a bilinear map taking values in $\Tt_x\mathbb{R}^n=\mathbb{R}^n$.
+In this case,
+\begin{align*}
+	\Dt Y|_x\cdot\xi + \Gamma|_x(Y|_x, \xi)
+\end{align*}
+satisfies the linearities stated above for $\Dt$ as well as the Leibniz rule.
+\end{example}
+
+\subsubsection{Affine Connections}
+
+Example~\ref{ex:ConnectionRn} illustrates for $\mathbb{R}^n$ how a projection in $\Tt(G\times\fg)$ makes it possible to obtain a vector-field-valued projection from the derivative $\Tt Y$ of a vector field.
+This projection fulfills the goal stated at the outset of expressing changes of a vector field along prescribed directions in the form of vector fields.
+
+\begin{definition}
+A \mydef{connection} on $G$, more precisely a connection in the tangent bundle $\Tt G$, is defined by a \mydef{connector projection}
+\begin{align*}
+	K: \Tt\Tt G \rightarrow \Tt G
 	\ .
-\end{empheq}
-
-\subsubsection{Affine Zusammenhänge}
-
-Um aus Formel (\ref{eq:TX}) eine kovariante Ableitung zu gewinnen, bedarf es lediglich einer Projektion auf den Vertikalraum.
-Die allgemeinste Form einer solchen Projektion lautet
-\begin{align}
-K: (\xi, \Dt Y^\mathfrak{g}|_{g}\cdot\xi)
-	&\mapsto 
-	(0, 
-	\Dt Y^\mathfrak{g}|_{g}\cdot
-	\Tt R_g|_e\cdot\xi
-	+ \kappa(g, Y^\mathfrak{g}|_{g})\cdot\xi
-	)
-	\ .
-\end{align}
-Der \mydef{Konnektor} $K$ mit seiner durch $\kappa(g, Y^\mathfrak{g}|_{g}): \mathfrak{g}\rightarrow\mathfrak{g}$ bestimmten Projektion definiert einen Zusammenhang.
-
-Hängt $\kappa$ für alle $g\in G$ linear von $Y^\mathfrak{g}|_{g}$ ab,
-ist also
-\begin{align}
-	\kappa(g, Y^\mathfrak{g}|_{g})\cdot\xi
-	&= \kappa|_g(Y^\mathfrak{g}|_{g}\otimes\xi)
-\end{align}
-bilinear in $Y^\mathfrak{g}|_{g}$ und $\xi$,
-so definiert $\kappa$ einen \mydef{affinen Zusammenhang} auf $\Tt G$.
-Die Identifizierung $\mathfrak{g}$ und $\Tt_0\mathfrak{g}$ liefert die zugehörige \mydef{kovariante Ableitung}
-\begin{empheq}[box=\definitionbox]{align}	
-	\nabla^\kappa_{\xi_g} Y|_g
+\end{align*}
+with
+\begin{align*}
+\Psi_1^{-1}\circ K\circ\Psi_2: 
+	(G\times\fg)\times(\fg\times\fg)
+	&\rightarrow G\times\fg
+	\ ,\nonumber\\
+	(g, \upsilon\,;\,\xi,\zeta)
+	&\mapsto
+	(g, \zeta + \kappa(g, \upsilon)\cdot\xi)
+	\ ,
+\end{align*}
+where $\kappa(g, \upsilon)$ is an operator on $\fg$, the \mydef{connector} of $K$, depending smoothly on $g$ and $\upsilon$.
+\end{definition}
+In the following, we are interested only in the so-called affine connections,
+for which $\kappa(g, \upsilon)$ is linear in $\upsilon$ for all $g$.
+\begin{definition}
+A connection on $G$ is a \mydef{linear connection} if
+\begin{align*}
+	\kappa|_g(\upsilon, \xi) &:= \kappa(g, \upsilon)\cdot\xi
+\end{align*}
+depends linearly on $\upsilon$ for all $g$,
+more precisely, if $\kappa|_g$ is a smooth $(1,2)$-tensor on $\Tt G$.
+In the given context of the tangent bundle, one speaks specifically of an \mydef{affine connection}.
+\end{definition}
+With the help of the connector $K$, we can in turn obtain a vector field from the derivative computed in Proposition~\ref{th:TY}.
+In the case of a linear connection, this leads to the notion of the covariant derivative.
+\begin{definition}
+Let $X$ and $Y$ (with trivialization $Y^\fg$) be two vector fields on $G$.
+For the affine connection on $G$ given by the $(1,2)$-tensor $\kappa|_g$, we call the vector field defined by
+\begin{align*}
+	\nabla_{X} Y|_g
 	&=
 	\Psi_1\big(
 		g\,,\  
-		\Dt Y^\mathfrak{g}|_{g}\cdot\xi_g
-		+ \kappa|_g(Y^\mathfrak{g}|_{g}\otimes\Tt R_{g^{-1}}|_g\cdot\xi_g)
+		\Dt Y^\mathfrak{g}|_{g}\cdot X|_g
+		+ \kappa|_g(
+			Y^\mathfrak{g}|_{g},
+			\Tt R_{g}|_e^{-1}\cdot X|_g
+		)
 	\big)
+\end{align*}
+the \mydef{covariant derivative} of $Y$ in the direction $X$.
+\end{definition}
+
+The covariant derivative associated with a linear connection can equivalently be \emph{defined} via linearity properties known from ``ordinary'' differential calculus and the Leibniz rule.
+With our definition, these now follow immediately from it.
+\begin{proposition}
+The covariant derivative $\nabla$ associated with a linear connection is an $\mathbb{R}$-bilinear map $(Y,X)\mapsto\nabla_X Y$ that, for a smooth function $f:G\rightarrow\mathbb{R}$, satisfies the following calculation rules:
+\begin{align*}
+	\nabla_{fX} Y|_g &= f(g)\,\nabla_{X}Y|_g
+	\ ,\nonumber\\
+	\nabla_X (fY)|_g &= 
+		(\dt f|_g\cdot X|_g)\,Y|_g
+		+
+		f(g)\,\nabla_X Y|_g
+	\ .
+\end{align*}
+The first of these properties is known as $C^\infty$-linearity with respect to the directional argument, while the second corresponds to the ordinary Leibniz rule.
+\end{proposition}
+\begin{proof}
+The $C^\infty$-linearity is obvious.
+The Leibniz rule of the covariant derivative follows from the ordinary product or Leibniz rule $\Dt (fY^\mathfrak{g})|_{g}\cdot X|_g=(\dt f|_g\cdot X|_g)\,Y|_g + f(g)\,\Dt Y^\mathfrak{g}|_{g}\cdot X|_g$.
+Substituting this into the definition of the covariant derivative yields the Leibniz rule for $\nabla$.
+\end{proof}
+
+\subsubsection{Covariant Time Derivative}
+
+Let $\gamma: J\rightarrow G$ be a smooth curve in $G$ defined over an (open) interval $J\subset\mathbb{R}$.
+
+\begin{definition}
+A \mydef{vector field along the curve} $\gamma$ is a map $\tilde{Y}:J\rightarrow\Tt G$ with $\pi\circ \tilde{Y}=\gamma$, where $\pi:\Tt G\rightarrow G$ denotes the bundle projection.
+\end{definition}
+
+Thus, for a vector field along $\gamma$, the following diagram commutes:
+\begin{center}
+\begin{tikzcd}
+& \Tt G 
+	\arrow{r}{\Psi_1^{-1}}
+	\arrow{d}{\pi}
+& G\times\fg
+	\arrow{d}{(g,\xi)\mapsto g}
+	\\
+J
+	\arrow{r}{\gamma}
+	\arrow{ur}{\tilde{Y}}
+& G \arrow{r}{\mathrm{id}}
+& G
+\end{tikzcd}
+\end{center}
+
+\begin{definition}
+We call a map $\tilde{Y}^\fg:J\rightarrow \fg$ a \mydef{trivialized vector field along the curve} $\gamma$ if
+\begin{align*}
+	\tilde{Y}: t
+	&\mapsto \Psi_1(\gamma(t), \tilde{Y}^\fg(t))
+\end{align*}
+is a vector field along $\gamma$.
+\end{definition}
+Trivialized and non-trivialized vector fields along $\gamma$ can evidently be identified uniquely with one another.\footnote{
+The parallelization makes the vector bundle over $J$ known as the pullback bundle $\gamma^*\Tt G$ particularly easy to represent.
+}
+For the derivative of a vector field along $\gamma$, we find
+\begin{align*}
+	\frac{\dt}{\dt t'}\tilde{Y}(t')
+	\Big|_{t'=t}
+	&=
+	\frac{\dt}{\dt t'}\Psi_1(\gamma(t'), \tilde{Y}^\fg(t'))
+	\Big|_{t'=t}
+	=
+	\Tt\Psi_1|_{(\gamma(t), \tilde{Y}^\fg(t))}
+	\cdot\begin{pmatrix}
+		\dot{\gamma}(t)
+		\\
+		\dot{\tilde{Y}}^\fg(t)
+	\end{pmatrix}
 	\nonumber\\
+	&= \Psi_2(
+	\gamma(t), \tilde{Y}^\fg(t)
+	\,;\,	
+	\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t),
+	\dot{\tilde{Y}}^\fg(t)
+	)
+	\ .
+\end{align*}
+Note the structure of the $\Tt\Tt G$-valued result, which is shared with the formula in Proposition~\ref{th:TY}.
+
+Let $\nabla$ be an affine connection on $G$ given by the connector $\kappa$.
+With the help of $\kappa$, we can project the $\Tt\Tt G$-valued derivative onto the space of vector fields (along $\gamma$).
+\begin{definition}
+Let $t\mapsto \tilde{Y}(t)$ be a vector field along the curve $t\mapsto\gamma(t)$.
+The vector field along $\gamma$ defined by
+\begin{align*}
+	\frac{\nabla}{\dt t'}
+	\tilde{Y}(t')
+	\Big|_{t'=t}
+	&:=
+	\Psi_1(
+		\gamma(t)
+	,
+	\dot{\tilde{Y}}^\fg(t)
+	+
+	\kappa|_{\gamma(t)}(
+			\tilde{Y}^\mathfrak{g}(t),
+			\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t)
+	)
+	)
+\end{align*}
+is the \mydef{covariant time derivative} of $\tilde{Y}$.
+\end{definition}
+
+Covariant directional derivative $\nabla_XY$ and covariant time derivative $(\nabla/\dt t)\,\tilde{Y}$ are both defined by the same connector.
+The following proposition is therefore not surprising.
+\begin{proposition}
+Let $\gamma: J\rightarrow G$ be a smooth curve in $G$ and $\tilde{Y}:J\rightarrow\Tt G$ be a vector field along $\gamma$.
+Suppose further that $Y:G\rightarrow\Tt G$ is a vector field on $G$ with the property that for all $t\in J$
+\begin{align*}
+	\tilde{Y}(t)= Y|_{\gamma(t)}
+\end{align*}
+holds.
+
+Then
+\begin{align*}
+	\frac{\nabla}{\dt t'}
+		\tilde{Y}(t')
+	\Big|_{t'=t}
 	&=
-	\Tt R_g|_e\cdot
-	\big(
-		\Dt Y^\mathfrak{g}|_{g}\cdot\xi_g
-		+ \kappa|_g(Y^\mathfrak{g}|_{g}\otimes\Tt R_{g^{-1}}|_g\cdot\xi_g)
-	\big)
-\end{empheq}
-in Richtung des Tangentialvektors $\xi_g\in\Tt_gG$.
-Zum auf diese Weise definierten Begriff der kovarianten Ableitung notieren wie einige Eigenschaften.
-
-\paragraph{Christoffeltensor.}
-Differenzen von linearen Zusammenhängen sind Tensoren.
-Da bereits $\kappa=0$ einen Zusammenhang definiert, den $\nabla^+$-Zusammenhang, kann jeder linear Zusammenhang durch Vorgabe eines $(1,2)$-Christoffel\emph{tensors} $\kappa$ relativ zu $\nabla^+$ ausgedrückt werden.
-
-\paragraph{Linearität.}
-Der Zusammenhang $\nabla^\kappa_{\xi_g} Y|_g$ ist offensichtlich $\mathbb{R}$-linear bezüglich des Vektorfelds $Y$.
-
-Sei $X$ ein weiteres Vektorfeld auf $G$.
-Durch punktweise Auswertung von $X|_g$ wird das Vektorfeld
-\begin{align*}
-	\nabla^\kappa_{X} Y|_g
-\end{align*}
-gewonnen.
-Die Linearität von $\nabla^\kappa$ bezüglich $\xi_g$ in jedem Tangentialraum impliziert, dass die Abhängigkeit von $X$, d.~h. die Richtungsabhängigkeit, $C^\infty$-linear ist.
-
-\paragraph{Leipnizregel.}
-Sei $f:G\rightarrow\mathbb{R}$ eine glatte Funktion.
-Für $\xi_g\in\Tt_gG$ gilt
-\begin{align*}
-	\Dt(f\,Y^\mathfrak{g})|_g\cdot\xi_g
-	&= 
-	(\dt f|_g\cdot\xi_g)\,Y^\mathfrak{g}|_g
-	+  f(g)\,\Dt Y^\mathfrak{g}|_g\cdot\xi_g
-	\ .
-\end{align*}
-Durch Addition des bezüglich $Y^\mathfrak{g}$ $C^\infty$-linearen $\kappa$-Terms verifizieren wir mit $Y_g=\Tt R_g|_e\cdot Y^\mathfrak{g}|_g$ die Leipnizregel
-\begin{empheq}[box=\resultbox]{align}	
-	\nabla^\kappa_{\xi_g} (fY)|_g
-	&= (\dt f|_g\cdot\xi_g)\,Y|_g
-	+ f(g) \nabla^\kappa_{\xi_g} Y)|_g
-	\ .
-\end{empheq}
-
-\subsection{$\nabla^+$-Zusammenhang}
-
-Durch Wahl des Konnektors mit Christoffeltensor $\kappa=0$ wird der Zusammenhang $\nabla^+$ definiert.
-
-\subsubsection{Definition des $\nabla^+$-Zusammenhangs}
-
-Sei $G$ eine Lie-Gruppe und seien $X$ und $Y$ zwei Vektorfelder auf $G$ mit den Trivialisierungen~$X^\mathfrak{g}$ und $Y^\mathfrak{g}$.
-Für $g\in G$ definieren wir den $\mathfrak{g}$-wertigen Ausdruck
-\begin{empheq}[box=\definitionbox]{align}	
-	\nabla^{\mathfrak{g},+}_{X^\mathfrak{g}}\,Y^\mathfrak{g}\big|_g
-	&= \Dt Y^\mathfrak{g}|_g
-	\cdot \Tt R_g|_e 
-	\cdot X^\mathfrak{g}|_g
-	\ .
-\end{empheq}
-Durch anschließenden Rücktransport zu~$g$,
-\begin{empheq}[box=\definitionbox]{align}
-	\nabla^+_{X}\,Y
-	\big|_g
-	&= \Tt R_g|_e
-	\cdot
-	\nabla^{\mathfrak{g},+}_{X^\mathfrak{g}}\,Y^\mathfrak{g}\big|_g
+	\nabla_{\dot{\gamma}(t)}Y|_{\gamma(t)}
 	\ ,
-\end{empheq}
-wird ein Zusammenhang auf $G$ definiert.
-Er entspricht dem Zusammenhang $\nabla^\kappa$ mit $\kappa=0$ und erfüllt damit alle Voraussetzungen eines affinen Zusammenhangs.
-
-\subsubsection{Eigenschaften des $\nabla^+$-Zusammenhangs}
-
-Der Zusammenhang $\nabla^+$ auf $\Tt G$ mit seiner einfachen Struktur ergibt sich natürlich aus der Lie-Gruppenstruktur von $G$.
-
-\paragraph{Ableitung rechtsinvarianter Vektorfelder.}
-Für ein rechtsinvariantes Vektorfeld~$Y_\upsilon$ mit $Y_\upsilon|_e=\upsilon\in\mathfrak{g}$ ist $Y_\upsilon^\mathfrak{g}=\upsilon$ ein konstantes Feld $G\rightarrow\mathfrak{g}$, so dass die Ableitung $\Dt Y_\upsilon^\mathfrak{g}=0$ ist.
-Es folgt
-\begin{empheq}[box=\resultbox]{align}
-\label{eq:nablaplus_rightinv}
-	\nabla^+_{X}\,Y_\upsilon &= 0
-	\ .
-\end{empheq}
-
-\paragraph{Vektorfelder bezüglich rechtsinvarianter Basis.}
-Sei $\xi_1,\ldots,\xi_n$ eine Basis von $\mathfrak{g}=\Tt_eG$.
-Bezüglich dieser Basis schreiben wir
-\begin{align*}
-	Y^\mathfrak{g}|_g
-	&= \sum_{i=1}^n y_i(g)\,\xi_i
 \end{align*}
-mit glatten Koeffizientenfunktionen $y_i:G\rightarrow\mathbb{R}$.
-
-Mit der Leipnizregel und, da Ableitungen rechtsinvarianter Felder verschwinden, folgt
-\begin{empheq}[box=\resultbox]{align}
-	\nabla^{\mathfrak{g},+}_{X^\mathfrak{g}}\,Y^\mathfrak{g}\big|_g
-	&=
-	\sum_{i=1}^n \dt y_i|_g\cdot X|_g
-	\ .
-\end{empheq}
-Der Zusammenhang $\nabla^{+}$ reduziert sich also auf die Richtungsableitungen bezüglich der Komponentenfunktionen~$y_i$.
-
-\paragraph{Torsion rechtsinvarianter Vektorfelder.}
-Die Torsion 
+that is, the covariant time derivative coincides with the covariant derivative in the direction $\dot{\gamma}$.
+\end{proposition}
+\begin{proof}
+By assumption, $Y(\gamma(t))=\Psi_1(\gamma(t), (Y^\fg\circ\gamma)(t))$ and $\tilde{Y}(t)=\Psi_1(\gamma(t), \tilde{Y}^\fg(t))$ agree, from which with $Y^\fg\circ\gamma=\tilde{Y}^\fg$ it follows that
 \begin{align*}
-	T^+(X,Y)
-	&= \nabla^+_XY - \nabla^+_YX - [X,Y]
-\end{align*}
-des Zusammenhangs $\nabla^+$ berechnen wir zunächst für rechtsinvariante Vektorfelder.
-
-Sind $X_\xi$, $Y_\upsilon$ Vektorfelder mit Werten $X_\xi|_e=\xi$ und $Y_\upsilon|_e=\upsilon$ im neutralen Element, so folgt aus Gl.~(\ref{eq:nablaplus_rightinv}) sofort, dass
-\begin{empheq}[box=\resultbox]{align}
-	T^+(X_\xi, Y_\upsilon)
-	&=
-	-[X_\xi, Y_\upsilon]
-	= -[\xi, \upsilon]_\mathfrak{g}
+	\dot{\tilde{Y}}^\fg(t) &= \Dt Y^\fg|_{\gamma(t)} \cdot \dot{\gamma}(t)
 	\ .
-\end{empheq}
-
-\paragraph{Torsion beliebiger Vektorfelder.}
-
-\paragraph{Krümmung.}
-
-\subsubsection{Paralleltransport und Geodätische des $\nabla^+$-Zusammenhangs}
-
-\subsection{Lie-Gruppen als riemannsche Mannigfaltigkeiten}
-
-\subsection{Liesche und riemannsche Exponentialabbildungen}
-
-\section{Anwendung in der Navigation}
-
-
+\end{align*}
+With this relation, the statement follows by substituting the definitions of both sides of the equation to be shown.
+\end{proof}
 
 
 \begin{thebibliography}{9}

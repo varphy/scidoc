@@ -102,6 +102,8 @@
 \newcommand{\fso}{\mathfrak{so}}
 \newcommand{\fg}{\mathfrak{g}}
 
+\newcommand{\Tr}{\mathrm{Sp}}
+
 \newcommand{\cZ}{\mathcal{Z}}
 \newcommand{\cS}{\mathcal{S}}
 
@@ -195,12 +197,12 @@ Die Gruppe $\SO(3)$, die nach dem folgenden Satz eine Lie-Gruppe ist, begleitet 
 
 \begin{theorem}
 \label{th:SO3}
-Die Matrixgruppe $\SO(n)$ ist für $n\geq 2$ eine Lie-Gruppe.
+Die Matrixgruppe $\SO(n)$ ist für $n\geq 2$ eine kompakte Lie-Gruppe.
 \end{theorem}
 \begin{proof}
 $\SO(n)$ ist die Gruppe der $n\times n$-Matrizen $C$ mit $CC\trans=I$ und $\det C=1$, worin $I$ die Einheitsmatrix bezeichnet.
 
-Wir zeigen, dass $\SO(n)$ Untermannigfaltigkeit einer offenen Teilmenge des  Vektorraums $\mathbf{R}^{n\times n}$ der $n\times n$-Matrizen ist.
+Wir zeigen, dass $\SO(n)$ Untermannigfaltigkeit einer offenen Teilmenge des  Vektorraums $\mathbb{R}^{n\times n}$ der $n\times n$-Matrizen ist.
 Sei dazu $\mathrm{GL}_+(n)$ die im Raum der $n\times n$-Matrizen offene Menge der Matrizen mit positiver Determinante.
 Auf $\mathrm{GL}_+(n)$ betrachten wir die Abbildung
 \begin{align*}
@@ -215,6 +217,7 @@ Für $C\in\SO(n)$ kann jedes $S\in\mathrm{Sym}(n)$ als $\Dt\varphi|_C$-Bild, bei
 Damit ist $\varphi$ lokal um $\SO(n)$ eine Submersion und $\SO(n)=\varphi^{-1}(0)$ als deren Faser eine Untermannigfaltigkeit von $\mathrm{GL}_+(n)$.
 
 Da Matrixmultiplikation und -inversion rationale Abbildungen sind, sind beide Operationen glatt und $\SO(n)$ damit eine Lie-Gruppe.
+Die Kompaktheit folgt daraus, dass $\SO(n)$ als Faser $\varphi^{-1}(0)$ abgeschlossen und bezüglich der durch die quadratische Form $A\mapsto\Tr(AA\trans)$ definierten Norm in $\mathbb{R}^{n\times n}$ beschränkt ist.
 \end{proof}
 
 
@@ -309,6 +312,8 @@ Die Abbildung $\Psi_1$ hat demnach für $\SO(n)$ die Form
 	\Psi_1(C, A) &= AC
 	\ .
 \end{align*}
+Zu diesem Wert ist der Fußpunkt $C$ mitzuführen,
+um $\Psi_1$ als Diffeomorphismus erkennbar zu halten.
 \end{example}
 
 Sei $\xi\in\mathfrak{g}=\Tt_eG$ ein am neutralen Element angehefteter Tangentialvektor.
@@ -751,6 +756,7 @@ für alle $p\in M$ definierte Vektorfeld nennen wir das \mydef{Lie-Produkt} der 
 \end{definition}
 
 \begin{definition}
+\label{def:liebracket}
 Das durch
 \begin{align*}
 	[X, Y]\big|_{p}
@@ -890,6 +896,22 @@ Für den antisymmetrisierten Ausdruck folgt
 	= F_*[X, Y]|_p
 \end{align*}
 da $\Dt^2$ symmetrisch ist.
+\end{proof}
+Für später notieren wir folgende Rechenregel.
+\begin{proposition}
+\label{th:liebracketLeipniz}
+Sei $f:M\rightarrow\mathbb{R}$ eine glatte Funktion.
+Das Lie-Produkt des Vektorfeldes $X$ mit dem um $f$ punktweise skalierten Vektorfeldes $p\mapsto f(p)\,Y|_p$ erfüllt für die Produktregel
+\begin{align*}
+	[X, f\,Y]|_p
+	&= 
+	-(\dt f|_p\cdot X|_p)\,Y|_p + f(p)\,[X, Y]|_p
+	\ .
+\end{align*}
+\end{proposition}
+\begin{proof}
+	Wir nehmen wieder ohne Einschränkung $M=\mathbb{R}^n$ an.
+Die Aussage folgt dann mit der gewöhnlichen Produktregel unmittelbar aus der Definition \ref{def:liebracket}.
 \end{proof}
 
 \subsection{Lie-Algebren}
@@ -1081,7 +1103,7 @@ Gleichzeitig erfüllt das Standardvektorprodukt die Relationen $e_i\times e_j=\s
 
 Dies impliziert, dass die Isomorphie $a\mapsto[a]_\times$ überdies ein Lie-Algebraisomorphismus $(\mathbb{R}^3,\times)\rightarrow(\fso(3), [-,-]^{\fso(3)})$ ist.
 \end{example}
-	
+
 \subsubsection{Adjungierte Darstellung}
 
 Die adjungierte Darstellung $\Ad:G\rightarrow\mathrm{GL}(\mathfrak{g})$ nach Definition~\ref{def:Ad} ist ein Homomorphismus von Lie-Gruppen.
@@ -2532,8 +2554,12 @@ gleich
 	\ .
 \end{align*}
 Dies entspricht genau $\Psi_2(C,A\,;\,\dot{C}C\trans,\dot{A})$,
-wie man nach Einsetzen von $\Tt\Psi_1$ aus Beispiel~\ref{ex:TPsi1} in die Definition von $\Psi_2$ leicht sieht.
+wie man nach Einsetzen von $\Tt\Psi_1$ aus Beispiel~\ref{ex:TPsi1} in die Definition von $\Psi_2$ leicht sieht.\footnotemark
 \end{example}
+\footnotetext{
+In dieser Berechnung des Bildes von $\Psi_2$ sind Matrizen aller Faktoren des Urbildraums $(\SO(n)\times\fso(n)\times(\fso(n)\times\fso(n))$ miteinander verrechnet worden.
+Um $\Psi_2$ als Diffeomorphismus erkennbar zu halten, ist sowohl der durch $(C,A)\in\SO(n)\times\fso(n)$ gegebene Fußpunkt mitzudenken wie auch $\dot{C}C\trans$ als Wert der ersten Komponente von $\fso(n)\times\fso(n)$.
+}
 
 Aus $\psi_2$ lässt sich $\Psi_2$ per Rechtsmultiplikation zurückgewinnen.
 \begin{proposition}
@@ -2688,31 +2714,59 @@ Als (glatte) Abbildung zwischen den Mannigfaltigkeiten $G$ und $\Tt G$ besitzt e
 	\Tt Y: \Tt G\rightarrow \Tt\Tt G
 	\ .
 \end{align*}
-Nützlicher als diese Ableitung sind in der Regel durch Zusammenhänge definierte kovariante Ableitungen, deren Ergebnisse wieder Vektorfelder auf $G$ sind.
-Statt Zusammenhänge direkt durch Rechenvorschriften einzuführen, betrachten wir zunächst die Ableitung $\Tt Y$.
+Aus der Struktur dieser Ableitung heraus können wir im Anschluss durch Vorgabe eines Zusammenhangs, d.~h. einer Projektion auf den Vertikalraum, eine kovariante Ableitung definieren, die wiederum Schnitte in $\Tt G$ liefert.
 
-Ein Vektorfeld $Y$ können wir über die Parallelisierung mit einer Abbildung $G\rightarrow\mathfrak{g}$ identifizieren.
-Wir definieren das $Y$ eindeutig zugeordnete \mydef{trivialisierte Feld}
-\begin{empheq}[box=\definitionbox]{align}
+Die Ableitung $\Tt Y$ studieren wir wiederum in der Parallelisierung.
+Dazu definieren wir zu einem Vektorfeld $Y$ ein geeignet trivialisiertes Abbild.
+\begin{definition}
+Sei $Y$ ein Vektorfeld auf der Lie-Gruppe $G$.
+Wir nennen die $Y$ zugeordnete Abbildung
+\begin{align*}
 	Y^\mathfrak{g}: 
 	G &\rightarrow \mathfrak{g}
 	\ ,\nonumber\\
 	g &\mapsto 
 	\Tt R_{g^{-1}}|_g \cdot Y|_g
 	\ ,
-\end{empheq}
-wobei der Superskript $\mathfrak{g}$ andeutet, dass $Y^\mathfrak{g}|_h\in\mathfrak{g}$ ist.
-Neben $Y^\mathfrak{g}$ verwenden wir auch den Graphen
-\begin{empheq}[box=\definitionbox]{align}
-	\tilde{Y}^\mathfrak{g}: 
+\end{align*}
+das zugehörige \mydef{trivialisierte Vektorfeld}.
+Seine Ableitung an der Stelle $g\in G$ bezeichnen wir mit $\Dt Y^\mathfrak{g}|_g: \Tt_gG\rightarrow\fg$.
+\end{definition}
+
+\begin{proposition}
+\label{th:TY}
+In den durch $\Psi_1$ und $\Psi_2$ gegebenen Trivialisierungen hat die Ableitung des Vektorfelds $Y$ an der Stelle $g\in G$ die Gestalt
+\begin{align*}
+	\Psi_2^{-1}\circ\Tt Y|_g\circ\Psi_1(g,-):
+	\mathfrak{g}
+	&\rightarrow
+	(\{g\}\times\{Y^\mathfrak{g}|_{g}\})
+	\times(\mathfrak{g}\times\mathfrak{g})
+	\ ,\nonumber\\
+	\xi
+	&\mapsto
+	(
+	g, Y^\mathfrak{g}|_{g}
+	\,;\,
+	\xi,
+	\Dt Y^\mathfrak{g}|_{g}
+	\cdot
+	\Tt R_g|_e\cdot\xi
+	)
+	\ .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Es bezeichne $\mathrm{G}Y^\mathfrak{g}$ den Graphen zum trivialisierten Vektorfeld $Y^\mathfrak{g}$, also
+\begin{align*}
+	\mathrm{G}Y^\mathfrak{g}: 
 	G &\rightarrow G\times\mathfrak{g}
 	\ ,\nonumber\\
 	g &\mapsto 
 	(g, Y^\mathfrak{g}|_g)
 	\ .
-\end{empheq}
-
-Sei $\gamma:(-\varepsilon,\varepsilon)\rightarrow$ eine glatte Kurve in $G$ mit $\gamma(0)=g$ und $\dot{\gamma}(0)=\Psi_1(g,\xi)=\Tt R_g|_e\cdot\xi$ mit $g\in G$ und $\xi\in\mathfrak{g}$.
+\end{align*}
+Sei $\gamma:(-\varepsilon,\varepsilon)\rightarrow G$ eine glatte Kurve in $G$ mit $\gamma(0)=g$ und $\dot{\gamma}(0)=\Psi_1(g,\xi)=\Tt R_g|_e\cdot\xi$ mit $g\in G$ und $\xi\in\mathfrak{g}$.
 Wir betrachten die Komposition
 \begin{center}
 \begin{tikzcd}
@@ -2720,7 +2774,7 @@ Y\circ\gamma:\
 (-\varepsilon,\varepsilon)
 \arrow{r}{\gamma}
 & G
-\arrow{r}{\tilde{Y}^\mathfrak{g}}
+\arrow{r}{\mathrm{G}Y^\mathfrak{g}}
 & G\times\mathfrak{g}
 \arrow{r}{\Psi_1}
 & \Tt G
@@ -2736,7 +2790,7 @@ und berechnen
 	|_{(g, Y^\mathfrak{g}|_{g})}
 	\cdot
 	\frac{\dt}{\dt t}
-		(\tilde{Y}^\mathfrak{g}
+		(\mathrm{G}Y^\mathfrak{g}
 		\circ\gamma)(t)
 	\Big|_{t=0}
 	\nonumber\\
@@ -2764,114 +2818,260 @@ Durch Vergleich mit
 		\Xi_2
 	\end{pmatrix}		
 \end{align*}
-finden wir in den Trivialisierungen
-\begin{empheq}[box=\resultbox]{align}
-\label{eq:TX}
-	\Psi_2^{-1}\circ\Tt Y|_g\circ\Psi_1(g,-):
-	\mathfrak{g}
-	&\rightarrow
-	(\{g\}\times\{Y^\mathfrak{g}|_{g}\})
-	\times(\mathfrak{g}\times\mathfrak{g})
-	\ ,\nonumber\\
-	\upsilon
+finden wir die behauptete Gestalt für $\Psi_2^{-1}\circ\Tt Y|_g\circ\Psi_1(g,-)$ an der Stelle $\xi$.
+\end{proof}
+
+\begin{example}
+\label{ex:ConnectionRn}
+Statt wie in den üblichen Beispielen die speziellorthogonale Gruppe zur Veranschaulichung heranzuziehen,
+betrachten wir in diesem Beispiel die Lie-Gruppe $(\mathbb{R}^n,+)$,
+d.~h. den Vektorraum $\mathbb{R}^n$, dessen multiplikative Verknüpfung im Sinne einer Lie-Gruppe durch die Vektorraumaddition gegeben ist.
+
+Sei $x\in\mathbb{R}^n$. 
+Die Rechts-``Multiplikation'' $R_x$ ist die Abbildung $y\mapsto y+x$, deren Differenzial an allen Stellen $y\in\mathbb{R}^n$ folglich $\Tt R_x|_y=\mathrm{id}$ ist.
+
+In dieser Situation reduziert sich der Wert der Komponente im vertikalen Raum auf die aus der Diffenzialrechnung auf dem $\mathbb{R}^n$ bekannte Richtungsableitung $\Dt Y|_x\cdot\xi$ eines Vektorfeldes $Y$.
+Der Operator $\Dt$ ist für jedes $x$ ($\mathbb{R}$-)linear sowohl in $\xi$ wie auch im Vektorfeld $Y$ und erfüllt die \mydef{Leipnizregel}
+\begin{align*}
+	\Dt (fY)|_x\cdot\xi
+	&=
+	(\dt f|_x\cdot \xi)\,Y|_x
+	+
+	f(x)\,\Dt Y|_x\cdot\xi
+\end{align*}
+für eine glatte Funktion $f:\mathbb{R}^n\rightarrow\mathbb{R}$.
+
+Sei $\alpha(x, Y|_x)\in\mathbb{R}^{n\times n}$ ein von $x$ und $Y|_x$ in glatter Weise abhängiger als Matrix vorliegender Operator auf $\mathbb{R}^n$.
+Durch $\alpha(x, Y|_x)$ definieren wir die Projektion
+\begin{align*}
+	\begin{pmatrix}
+		\xi \\
+		\Dt Y|_x\cdot\xi
+	\end{pmatrix}
 	&\mapsto
-	(
-	g, Y^\mathfrak{g}|_{g}
-	\,;\,
-	\xi,
-	\Dt Y^\mathfrak{g}|_{g}
-	\cdot
-	\Tt R_g|_e\cdot\xi
-	)
-	\ .
-\end{empheq}
+	\begin{pmatrix}
+		0 \\
+		(\Dt Y|_x + \alpha(x, Y|_x))\cdot\xi
+	\end{pmatrix}
+\end{align*}
+des Tangentialraums $\Tt_{(x, Y|_x)}(\mathbb{R}^n\times\mathbb{R}^n)$ auf den vertikalen Unterraum $\Vt_{(x, Y|_x)}(\mathbb{R}^n\times\mathbb{R}^n)$.
+
+Für $\alpha\neq 0$ liefert diese Projektion und die Isomorphie des Vertikalraums mit dem Wertebereich der Vektorfelder eine Alternative zur gewöhnlichen Richtungsableitung, um Änderungen eines Vektorfelds wiederum als Vektorfeld auszudrücken.
+
+Hängt $\alpha(x, Y|_x)$ linear von $Y|_x$ für alle $x$ ab, 
+so können wir schreiben
+\begin{align*}
+	\alpha(x, Y|_x)\cdot\xi
+	&= \Gamma|_x(Y|_x, \xi)
+	\ ,
+\end{align*}
+wobei $\Gamma|_x$ für alle $x$ eine bilineare Abbildung mit Werten in $\Tt_x\mathbb{R}^n=\mathbb{R}^n$ ist.
+In diesem Fall erfüllt
+\begin{align*}
+	\Dt Y|_x\cdot\xi + \Gamma|_x(Y|_x, \xi)
+\end{align*}
+die zuvor für $\Dt$ genannten Linearitäten sowie die Leipnizregel.
+\end{example}
 
 \subsubsection{Affine Zusammenhänge}
 
-Um aus Formel (\ref{eq:TX}) eine kovariante Ableitung zu gewinnen, bedarf es lediglich einer Projektion auf den Vertikalraum.
-Die allgemeinste Form einer solchen Projektion lautet
-\begin{align}
-K: (\xi, \Dt Y^\mathfrak{g}|_{g}\cdot\xi)
-	&\mapsto 
-	(0, 
-	\Dt Y^\mathfrak{g}|_{g}\cdot
-	\Tt R_g|_e\cdot\xi
-	+ \kappa(g, Y^\mathfrak{g}|_{g})\cdot\xi
-	)
-	\ .
-\end{align}
-Der \mydef{Konnektor} $K$ mit seiner durch $\kappa(g, Y^\mathfrak{g}|_{g}): \mathfrak{g}\rightarrow\mathfrak{g}$ bestimmten Projektion definiert einen Zusammenhang.
+Beispiel \ref{ex:ConnectionRn} illustriert für den $\mathbb{R}^n$, wie eine Projektion in $\Tt(G\times\fg)$ es gestattet, aus der Ableitung $\Tt Y$ eines Vektorfelds eine vektorfeld\-wertige Projektion zu gewinnen.
+Diese Projektion erfüllt das eingangs formulierte Ziel, Änderungen eines Vektorfelds längs vorgegebener Richtungen in der Form von Vektorfeldern auszudrücken.
 
-Hängt $\kappa$ für alle $g\in G$ linear von $Y^\mathfrak{g}|_{g}$ ab,
-ist also
-\begin{align}
-	\kappa(g, Y^\mathfrak{g}|_{g})\cdot\xi
-	&= \kappa|_g(Y^\mathfrak{g}|_{g}\otimes\xi)
-\end{align}
-bilinear in $Y^\mathfrak{g}|_{g}$ und $\xi$,
-so definiert $\kappa$ einen \mydef{affinen Zusammenhang} auf $\Tt G$.
-Die Identifizierung $\mathfrak{g}$ und $\Tt_0\mathfrak{g}$ liefert die zugehörige \mydef{kovariante Ableitung}
-\begin{empheq}[box=\definitionbox]{align}	
-	\nabla^\kappa_{\xi_g} Y|_g
+\begin{definition}
+Ein \mydef{Zusammenhang} auf $G$, genauer ein Zusammenhang im Tangentialbündel $\Tt G$, ist definiert durch eine \mydef{Konnektorprojektion}
+\begin{align*}
+	K: \Tt\Tt G \rightarrow \Tt G
+\end{align*}
+mit 
+\begin{align*}
+\Psi_1^{-1}\circ K\circ\Psi_2: 
+	(G\times\fg)\times(\fg\times\fg)
+	&\rightarrow G\times\fg
+	\ ,\nonumber\\
+	(g, \upsilon\,;\,\xi,\zeta)
+	&\mapsto
+	(g, \zeta + \kappa(g, \upsilon)\cdot\xi)
+	\ ,
+\end{align*}
+wobei $\kappa(g, \upsilon)$ ein glatt von $g$ und $\upsilon$ abhängiger Operator, der \mydef{Konnektor} von $K$, auf $\fg$ ist.
+\end{definition}
+Im Folgenden interessieren uns nur die sogenannten affinen Zusammenhänge,
+für die $\kappa(g, \upsilon)$ für alle $g$ linear in $\upsilon$ ist.
+\begin{definition}
+Ein Zusammenhang auf $G$ ist ein \mydef{linearer Zusammenhang}, wenn
+\begin{align*}
+	\kappa|_g(\upsilon, \xi) &:= \kappa(g, \upsilon)\cdot\xi
+\end{align*}
+für alle $g$ linear von $\upsilon$ abhängt,
+genauer, wenn $\kappa|_g$ ein glatter $(1,2)$-Tensor auf $\Tt G$ ist.
+Im gegebenen Kontext des Tangentialbündels spricht man speziell von einem \mydef{affinen Zusammenhang}.
+\end{definition}
+Mit Hilfe des Konnektors $K$ können wir aus der in Satz~\ref{th:TY} berechneten Ableitung wiederum ein Vektorfeld gewinnen.
+Im Falle eines linearen Zusammenhangs führt dies zum Begriff der kovarianten Ableitung.
+\begin{definition}
+Seien $X$ und $Y$ (mit Trivialisierung $Y^\fg$) zwei Vektorfelder auf $G$.
+Für den durch den $(1,2)$-Tensor $\kappa|_g$ auf $G$ gegebenen affinen Zusammenhang nennen wir das durch
+\begin{align*}
+	\nabla_{X} Y|_g
 	&=
 	\Psi_1\big(
 		g\,,\  
-		\Dt Y^\mathfrak{g}|_{g}\cdot\xi_g
-		+ \kappa|_g(Y^\mathfrak{g}|_{g}\otimes\Tt R_{g^{-1}}|_g\cdot\xi_g)
+		\Dt Y^\mathfrak{g}|_{g}\cdot X|_g
+		+ \kappa|_g(
+			Y^\mathfrak{g}|_{g},
+			\Tt R_{g}|_e^{-1}\cdot X|_g
+		)
 	\big)
-	\nonumber\\
+\end{align*}
+definierte Vektorfeld die \mydef{kovariante Ableitung} von $Y$ in Richtung $X$.
+\end{definition}
+
+Die kovariante Ableitung zu einem linearen Zusammenhang kann äquivalent durch aus der ``gewöhnlichen'' Differenzialrechnung bekannte Linearitätseigenschaften und die Leipnizregel \emph{definiert} werden.
+Nach unserer Definition folgen diese nun unmittelbar aus selbiger.
+\begin{proposition}
+Die kovariante Ableitung $\nabla$ zu einem linearen Zusammenhang erfüllt ist eine $\mathbb{R}$-bilineare Abbildung $(Y,X)\mapsto\nabla_X Y$, die für eine glatte Funktion $f:G\rightarrow\mathbb{R}$ den folgenden Rechenregeln genügt:
+\begin{align*}
+	\nabla_{fX} Y|_g &= f(g)\,\nabla_{X}Y|_g
+	\ ,\nonumber\\
+	\nabla_X (fY)|_g &= 
+		(\dt f|_g\cdot X|_g)\,Y|_g
+		+
+		f(g)\,\nabla_X Y|_g
+	\ .
+\end{align*}
+Die erste dieser Eigenschaften ist als $C^\infty$-Linearität bezüglich des Richtungsarguments bekannt, die zweite entspricht der gewöhnlichen Leipnizregel.
+\end{proposition}
+\begin{proof}
+Die $C^\infty$-Linearität ist offensichtlich.
+Die Leipnizregel der kovarianten Ableitung folgt aus der gewöhnlichen Produkt- oder Leipnizregel $\Dt (fY^\mathfrak{g})|_{g}\cdot X|_g=(\dt f|_g\cdot X|_g)\,Y|_g + f(g)\,\Dt Y^\mathfrak{g}|_{g}\cdot X|_g$.
+Einsetzen in die Definition der kovarianten Ableitung liefert die Leipnizregel für $\nabla$.
+\end{proof}
+
+\subsubsection{Kovariante Zeitableitung}
+
+Sei $\gamma: J\rightarrow G$ eine über einem (offenen) Intervall $J\subset\mathbb{R}$ definierte glatte Kurve in $G$.
+
+\begin{definition}
+Ein \mydef{Vektorfeld längs der Kurve} $\gamma$ ist eine Abbildung $\tilde{Y}:J\rightarrow\Tt G$ mit $\pi\circ \tilde{Y}=\gamma$, wobei $\pi:\Tt G\rightarrow G$ die Bündelprojektion bezeichnet.
+\end{definition}
+
+Für ein Vektorfeld längs $\gamma$ ist das folgende Diagramm also kommutativ:
+\begin{center}
+\begin{tikzcd}
+& \Tt G 
+	\arrow{r}{\Psi_1^{-1}}
+	\arrow{d}{\pi}
+& G\times\fg
+	\arrow{d}{(g,\xi)\mapsto g}
+	\\
+J
+	\arrow{r}{\gamma}
+	\arrow{ur}{\tilde{Y}}
+& G \arrow{r}{\mathrm{id}}
+& G
+\end{tikzcd}
+\end{center}
+
+\begin{definition}
+Als ein \mydef{trivialisiertes Vektorfeld längs der Kurve} $\gamma$ bezeichnen wir ein Vektorfeld $\tilde{Y}^\fg:J\rightarrow \fg$, 
+so dass
+\begin{align*}
+	\tilde{Y}: t
+	&\mapsto \Psi_1(\gamma(t), \tilde{Y}^\fg(t))
+\end{align*}
+ein Vektorfeld längs $\gamma$ ist.
+\end{definition}
+Trivialisierte und nicht\-trivialisierte Vektorfelder längs $\gamma$ können offenbar eindeutig miteinander identifiziert werden.\footnote{
+Die Parallelisierung macht das als Faserprodukt bezeichnete Vektorbündel $\gamma^*\Tt G$ über $J$ besonders einfach darstellbar.
+}
+Für die Ableitung eines Vektorfelds entlang $\gamma$ finden wir
+\begin{align*}
+	\frac{\dt}{\dt t'}\tilde{Y}(t')
+	\Big|_{t'=t}
 	&=
-	\Tt R_g|_e\cdot
-	\big(
-		\Dt Y^\mathfrak{g}|_{g}\cdot\xi_g
-		+ \kappa|_g(Y^\mathfrak{g}|_{g}\otimes\Tt R_{g^{-1}}|_g\cdot\xi_g)
-	\big)
-\end{empheq}
-in Richtung des Tangentialvektors $\xi_g\in\Tt_gG$.
-Zum auf diese Weise definierten Begriff der kovarianten Ableitung notieren wie einige Eigenschaften.
-
-\paragraph{Christoffeltensor.}
-Differenzen von linearen Zusammenhängen sind Tensoren.
-Da bereits $\kappa=0$ einen Zusammenhang definiert, den $\nabla^+$-Zusammenhang, kann jeder linear Zusammenhang durch Vorgabe eines $(1,2)$-Christoffel\emph{tensors} $\kappa$ relativ zu $\nabla^+$ ausgedrückt werden.
-
-\paragraph{Linearität.}
-Der Zusammenhang $\nabla^\kappa_{\xi_g} Y|_g$ ist offensichtlich $\mathbb{R}$-linear bezüglich des Vektorfelds $Y$.
-
-Sei $X$ ein weiteres Vektorfeld auf $G$.
-Durch punktweise Auswertung von $X|_g$ wird das Vektorfeld
-\begin{align*}
-	\nabla^\kappa_{X} Y|_g
-\end{align*}
-gewonnen.
-Die Linearität von $\nabla^\kappa$ bezüglich $\xi_g$ in jedem Tangentialraum impliziert, dass die Abhängigkeit von $X$, d.~h. die Richtungsabhängigkeit, $C^\infty$-linear ist.
-
-\paragraph{Leipnizregel.}
-Sei $f:G\rightarrow\mathbb{R}$ eine glatte Funktion.
-Für $\xi_g\in\Tt_gG$ gilt
-\begin{align*}
-	\Dt(f\,Y^\mathfrak{g})|_g\cdot\xi_g
-	&= 
-	(\dt f|_g\cdot\xi_g)\,Y^\mathfrak{g}|_g
-	+  f(g)\,\Dt Y^\mathfrak{g}|_g\cdot\xi_g
+	\frac{\dt}{\dt t'}\Psi_1(\gamma(t'), \tilde{Y}^\fg(t'))
+	\Big|_{t'=t}
+	=
+	\Tt\Psi_1|_{(\gamma(t), \tilde{Y}^\fg(t))}
+	\cdot\begin{pmatrix}
+		\dot{\gamma}(t)
+		\\
+		\dot{\tilde{Y}}^\fg(t)
+	\end{pmatrix}
+	\nonumber\\
+	&= \Psi_2(
+	\gamma(t), \tilde{Y}^\fg(t)
+	\,;\,	
+	\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t),
+	\dot{\tilde{Y}}^\fg(t)
+	)
 	\ .
 \end{align*}
-Durch Addition des bezüglich $Y^\mathfrak{g}$ $C^\infty$-linearen $\kappa$-Terms verifizieren wir mit $Y_g=\Tt R_g|_e\cdot Y^\mathfrak{g}|_g$ die Leipnizregel
-\begin{empheq}[box=\resultbox]{align}	
-	\nabla^\kappa_{\xi_g} (fY)|_g
-	&= (\dt f|_g\cdot\xi_g)\,Y|_g
-	+ f(g) \nabla^\kappa_{\xi_g} Y)|_g
+Man beachte die mit \ref{th:TY} gemeinsame Struktur des $\Tt\Tt G$-wertigen Ergebnisses.
+
+Sei $\nabla$ ein durch den Konnektor $\kappa$ gegebener affiner Zusammenhang auf $G$.
+Mit Hilfe von $\kappa$ können wir die $\Tt\Tt G$-wertige Ableitung auf den Raum der Vektorfelder (längs $\gamma$) projizieren.
+\begin{definition}
+Sei $t\mapsto \tilde{Y}(t)$ ein Vektorfeld längs der Kurve $t\mapsto\gamma(t)$.
+Das durch
+\begin{align*}
+	\frac{\nabla}{\dt t'}
+	\tilde{Y}(t')
+	\Big|_{t'=t}
+	&:=
+	\Psi_1(
+		\gamma(t)
+	,
+	\dot{\tilde{Y}}^\fg(t)
+	+
+	\kappa|_{\gamma(t)}(
+			\tilde{Y}^\mathfrak{g}(t),
+			\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t)
+	)
+	)
+\end{align*}
+gegebene Vektorfeld längs $\gamma$ ist die \mydef{kovariante Zeitableitung} von $\tilde{Y}$.
+\end{definition}
+
+Kovariante Richtungsableitung $\nabla_XY$ und kovariante Zeitableitung $(\nabla/\dt t)\,\tilde{Y}$ sind beide durch denselben Konnektor definiert.
+Folgender Satz ist daher nicht überraschend.
+\begin{proposition}
+Sei $\gamma: J\rightarrow G$ eine glatte Kurve in $G$ und $\tilde{Y}:J\rightarrow\Tt G$ ein Vektorfeld längs $\gamma$.
+Sei ferner $Y:G\rightarrow\Tt G$ ein Vektorfeld auf $G$ mit der Eigenschaft,
+dass für alle $t\in J$
+\begin{align*}
+	\tilde{Y}(t)= Y|_{\gamma(t)}
+\end{align*}
+ist.
+
+Dann gilt
+\begin{align*}
+	\frac{\nabla}{\dt t'}
+		\tilde{Y}(t')
+	\Big|_{t'=t}
+	&=
+	\nabla_{\dot{\gamma}(t)}Y|_{\gamma(t)}
+	\ ,
+\end{align*}
+d.~h. die kovariante Zeitableitung entspricht der kovarianten Ableitung in Richtung $\dot{\gamma}$.
+\end{proposition}
+\begin{proof}
+Nach Voraussetzung stimmen und $Y(\gamma(t))=\Psi_1(\gamma(t), (Y^\fg\circ\gamma)(t))$ und $\tilde{Y}(t)=\Psi_1(\gamma(t), \tilde{Y}^\fg(t))$ überein, woraus mit $Y^\fg\circ\gamma=\tilde{Y}^\fg$ folgt:
+\begin{align*}
+	\dot{\tilde{Y}}^\fg(t) &= \Dt Y^\fg|_{\gamma(t)} \cdot \dot{\gamma}(t)
 	\ .
-\end{empheq}
-
-\subsection{Pull-Back $\gamma^*\nabla^\kappa$}
-
-Faserprodukt
+\end{align*}
+Mit dieser Beziehung folgt die Aussage durch Einsetzen der Definitionen beider Seiten der zu zeigenden Gleichung.
+\end{proof}
 
 \subsection{$\nabla^+$-Zusammenhang}
 
-Durch Wahl des Konnektors mit Christoffeltensor $\kappa=0$ wird der Zusammenhang $\nabla^+$ definiert.
-
 \subsubsection{Definition des $\nabla^+$-Zusammenhangs}
+
+Nach der Definition eines affinen Zusammenhangs ist es naheliegend, jenen mit Konnektor $\kappa=0$ zuerst zu studieren.
+\begin{definition}
+\end{definition}
 
 Sei $G$ eine Lie-Gruppe und seien $X$ und $Y$ zwei Vektorfelder auf $G$ mit den Trivialisierungen~$X^\mathfrak{g}$ und $Y^\mathfrak{g}$.
 Für $g\in G$ definieren wir den $\mathfrak{g}$-wertigen Ausdruck
