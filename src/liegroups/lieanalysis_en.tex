@@ -706,9 +706,9 @@ We call a curve $t\mapsto\gamma(t)\in M$ an \mydef{integral curve} of the vector
 \end{definition}
 
 \begin{theorem}
-There exist an open interval $I\subset\mathbb{R}$ with $0\in I$ and, for each $p_0\in M$, an open set $V\subset M$ with $p_0\in V$, on whose product the map
+There exist an open interval $J\subset\mathbb{R}$ with $0\in I$ and, for each $p_0\in M$, an open set $V\subset M$ with $p_0\in V$, on whose product the map
 \begin{align*}
-	\Phi_X: I\times V \rightarrow M
+	\Phi_X: J\times V \rightarrow M
 \end{align*}
 satisfying
 \begin{align*}
@@ -735,9 +735,14 @@ whenever the right-hand side exists.
 
 \subsubsection{Lie Derivative of Vector Fields}
 
-For $t\in I$, $\Phi_X(t):=\Phi_X(t;-)$ is (at least) \emph{locally} a diffeomorphism onto its image.
+For $t$ fixed, $\Phi_X(t):=\Phi_X(t;-)$ is (at least) \emph{locally} a diffeomorphism onto its image.
 We denote its (local) inverse by $\Phi_X^{-1}(t):q\mapsto\Phi_X^{-1}(t;q)$, where $\Phi_X^{-1}(t;q)=\Phi_X(-t;q)$.
+
 Now let $Y$ be another vector field on $M$.
+Suppose an observer moving along the integral curve $t\mapsto\Phi_X(t;p)$ around a point $p\in M$ has measured the value $Y|_{\Phi_X(-\varepsilon;p)}$ at time $t=-\varepsilon$.
+It is then natural to approximate the value $Y|_p$ at time $t=0$ by
+$\Tt\Phi_X(-\varepsilon)|_p^{-1}\cdot Y|_{\Phi_X(-\varepsilon;p)}$.
+To what extent this is a good approximation can be characterized by the Lie product.
 
 \begin{definition}
 The vector field defined for all $p\in M$ by
@@ -752,6 +757,7 @@ The vector field defined for all $p\in M$ by
 \end{align*}
 is called the \mydef{Lie derivative} (or \mydef{Lie product}) of the vector fields $X$ and $Y$.
 \end{definition}
+That $\{X, Y\}$ is indeed a vector field will be shown shortly.
 
 \begin{definition}
 \label{def:liebracket}
@@ -769,7 +775,7 @@ The vector field defined in a chart of~$M$ by
 \end{align*}
 is called the \mydef{Lie bracket} of the vector fields $X$ and $Y$.
 \end{definition}
-That the Lie bracket is independent of the choice of chart follows from
+That the Lie bracket is independent of the chart, i.e., that it is in fact a vector field, follows from the following lemma proved below:
 \begin{lemma}
 \label{th:pushForwardLie}
 Let $M=\mathbb{R}^n$ and let $F:M\rightarrow\mathbb{R}^n$
@@ -793,6 +799,49 @@ The Lie derivative and the Lie bracket coincide,
 In the following, we use the common notation~$[-,-]$ for both.
 Equipped with the Lie bracket (or Lie product), the vector space of vector fields on $M$ becomes an (infinite-dimensional) Lie algebra.
 The Jacobi identity for the Lie bracket is confirmed by direct verification.
+
+\begin{example}
+On $M=\mathbb{R}^2$, consider the two vector fields $X|_{(x,y)}=(1,0)$ and $Y|_{(x,y)}=(0,x)$.
+Integral curves of $X$ clearly have the form
+\begin{align*}
+	\Phi_X(t; x_0,y_0) &=
+	\begin{pmatrix}
+		x_0 + t \\ y_0
+	\end{pmatrix}
+	\ .
+\end{align*}
+Since $\Dt\Phi_X(t)=\mathrm{id}$, the vector field $Y$ transported from time $t=-\varepsilon$ to time $t=0$ by push-forward with $\Phi_X$ is given by
+\begin{align*}
+	Y|_{\Phi_X(-\varepsilon; x_0,y_0)} 
+	&= 	Y|_{(x_0-\varepsilon,y_0)} 
+	= \begin{pmatrix}
+		0 \\ x_0-\varepsilon
+	\end{pmatrix}
+	\ ,
+\end{align*}
+so that
+\begin{align*}
+	Y|_{\Phi_X(-\varepsilon; x_0,y_0)} 	
+	- Y|_{(x_0,y_0)} 
+	&= 
+	\varepsilon\begin{pmatrix}
+		0 \\ -1
+	\end{pmatrix}
+	\ .
+\end{align*}
+As expected, the difference quotient agrees with the value of the Lie product or Lie bracket
+\begin{align*}
+	\{X,Y\}|_{(x_0,y_0)}
+	&= [X,Y]|_{(x_0,y_0)}
+	= 
+	\begin{pmatrix}
+		0 \\ -1
+	\end{pmatrix}
+	\ ,
+\end{align*}
+as is easily verified.
+
+\end{example}
 
 \begin{proof}[Proof of \ref{th:LieBracket}]
 To prove this local statement, we assume without loss of generality that $M=\mathbb{R}^n$.
@@ -893,7 +942,7 @@ For the antisymmetrized expression, it follows that
 \end{align*}
 since $\Dt^2$ is symmetric.
 \end{proof}
-For later use, we note the following rule.
+Finally, we note the following product rule.
 \begin{proposition}
 \label{th:liebracketLeipniz}
 Let $f:M\rightarrow\mathbb{R}$ be a smooth function.

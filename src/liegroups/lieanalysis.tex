@@ -708,9 +708,9 @@ Eine Kurve $t\mapsto\gamma(t)\in M$ nennen wir eine \mydef{Integralkurve} zum Ve
 \end{definition}
 
 \begin{theorem}
-Es gibt ein offenes Intervall $I\subset\mathbb{R}$ mit $0\in I$ und für jedes $p_0\in M$ eine offene Menge $V\subset M$ mit $p_0\in V$, auf deren Produkt die Abbildung
+Es gibt ein offenes Intervall $J\subset\mathbb{R}$ mit $0\in I$ und für jedes $p_0\in M$ eine offene Menge $V\subset M$ mit $p_0\in V$, auf deren Produkt die Abbildung
 \begin{align*}
-	\Phi_X: I\times V \rightarrow M
+	\Phi_X: J\times V \rightarrow M
 \end{align*}
 mit
 \begin{align*}
@@ -737,10 +737,14 @@ sofern die rechte Seite existiert.
 
 \subsubsection{Lie-Produkt von Vektorfeldern}
 
-Für $t\in I$ ist $\Phi_X(t):=\Phi_X(t;-)$ (mindestens) \emph{lokal} ein Diffeomorphismus auf sein Bild.
+Für festes $t$ ist $\Phi_X(t):=\Phi_X(t;-)$ (mindestens) \emph{lokal} ein Diffeomorphismus auf sein Bild.
 Seine (lokale) Umkehrung bezeichnen wir mit $\Phi_X^{-1}(t):q\mapsto\Phi_X^{-1}(t;q)$, wobei $\Phi_X^{-1}(t;q)=\Phi_X(-t;q)$.
-Sei nun $Y$ ein weiteres Vektorfeld auf $M$.
 
+Sei nun $Y$ ein weiteres Vektorfeld auf $M$.
+Ein Beobachter, der sich auf der Integralkurve $t\mapsto\Phi_X(t;p)$ um einen Punkt $p\in M$ bewegt, habe zum Zeitpunkt $t=-\varepsilon$ den Wert $Y|_{\Phi_X(-\varepsilon;p)}$ gemessen.
+Es liegt nun nahe, für den Zeitpunkt $t=0$ den Wert $Y|_p$ durch
+$\Tt\Phi_X(-\varepsilon)|_p^{-1}\cdot Y|_{\Phi_X(-\varepsilon;p)}$ anzunähern.
+Inwiefern dies eine gute Näherung ist, kann durch das Lie-Produkt charakterisiert werden.
 \begin{definition}
 Das durch 
 \begin{align*}
@@ -754,6 +758,7 @@ Das durch
 \end{align*}
 für alle $p\in M$ definierte Vektorfeld nennen wir das \mydef{Lie-Produkt} der Vektorfelder $X$ und $Y$.
 \end{definition}
+Dass $\{X, Y\}$ in der Tat ein Vektorfeld ist, wird in Kürze gezeigt.
 
 \begin{definition}
 \label{def:liebracket}
@@ -772,7 +777,7 @@ Das durch
 \end{align*}
 in einer Karte von~$M$ definierte Vektorfeld nennen wir die \mydef{Lie-Klammer} der Vektorfelder $X$ und $Y$.
 \end{definition}
-Das die Lie-Klammer unabhängig von der Karte ist, folgt aus
+Dass die Lie-Klammer unabhängig von der Karte ist, dass es sich also tatsächlich um ein Vektorfeld handelt, folgt aus dem weiter unten bewiesenen
 \begin{lemma}
 \label{th:pushForwardLie}
 Sei $M=\mathbb{R}^n$ und $F:\mathbb{R}^n\rightarrow\mathbb{R}^n$
@@ -793,9 +798,52 @@ Lie-Produkt und Lie-Klammer stimmen überein,
 	\ .
 \end{align*}
 \end{theorem}
+Damit ist nun auch gezeigt, \emph{dass das Lie-Produkt ein Vektorfeld ist}.
 Im Folgenden verwenden wir für beide die gemeinsame Bezeichnung~$[-,-]$.
 Mit der Lie-Klammer bzw. dem Lie-Produkt wird der Vektorraum der Vektorfelder auf $M$ zu einer (unendlichdimensionalen) Lie-Algebra.
 Die Jacobi-Identität der Lie-Klammer bestätigt man dazu durch direktes Überprüfen.
+
+\begin{example}
+Wir betrachten auf $M=\mathbb{R}^2$ die zwei Vektorfelder $X|_{(x,y)}=(1,0)$ und $Y|_{(x,y)}=(0,x)$.
+Integralkurven zu $X$ haben offenbar die Form
+\begin{align*}
+	\Phi_X(t; x_0,y_0) &=
+	\begin{pmatrix}
+		x_0 + t \\ y_0
+	\end{pmatrix}
+	\ .
+\end{align*}
+Wegen $\Dt\Phi_X(t)=\mathrm{id}$ ist das vom Zeitpunkt $t=-\varepsilon$ zum Zeitpunkt $t=0$ durch Push-Forward mit $\Phi_X$ transportierte Vektorfeld $Y$ durch
+\begin{align*}
+	Y|_{\Phi_X(-\varepsilon; x_0,y_0)} 
+	&= 	Y|_{(x_0-\varepsilon,y_0)} 
+	= \begin{pmatrix}
+		0 \\ x_0-\varepsilon
+	\end{pmatrix}
+\end{align*}
+gegeben, es ist also
+\begin{align*}
+	Y|_{\Phi_X(-\varepsilon; x_0,y_0)}
+	-
+	Y|_{(x_0,y_0)}  
+	&= 
+	\varepsilon\begin{pmatrix}
+		0 \\ -1
+	\end{pmatrix}
+	\ .
+\end{align*}
+Der Differenzenquotient stimmt wie erwartet mit dem Wert des Lie-Produkts bzw. der Lie-Klammer
+\begin{align*}
+	\{X,Y\}|_{(x_0,y_0)}
+	&= [X,Y]|_{(x_0,y_0)}
+	= 
+	\begin{pmatrix}
+		0 \\ -1
+	\end{pmatrix}
+\end{align*}
+überein, wie man leicht nachrechnet.
+
+\end{example}
 
 \begin{proof}[Beweis von \ref{th:LieBracket}]
 Zum Beweis dieser lokalen Aussage nehmen wir ohne Einschränkung $M=\mathbb{R}^n$ an.
@@ -897,7 +945,7 @@ Für den antisymmetrisierten Ausdruck folgt
 \end{align*}
 da $\Dt^2$ symmetrisch ist.
 \end{proof}
-Für später notieren wir folgende Rechenregel.
+Schließlich notieren wir folgende Produktregel.
 \begin{proposition}
 \label{th:liebracketLeipniz}
 Sei $f:M\rightarrow\mathbb{R}$ eine glatte Funktion.
@@ -2927,10 +2975,10 @@ Für den durch den $(1,2)$-Tensor $\kappa|_g$ auf $G$ gegebenen affinen Zusammen
 definierte Vektorfeld die \mydef{kovariante Ableitung} von $Y$ in Richtung $X$.
 \end{definition}
 
-Die kovariante Ableitung zu einem linearen Zusammenhang kann äquivalent durch aus der ``gewöhnlichen'' Differenzialrechnung bekannte Linearitätseigenschaften und die Leipnizregel \emph{definiert} werden.
+Die kovariante Ableitung zu einem linearen Zusammenhang kann äquivalent durch aus der ``gewöhnlichen'' Differenzialrechnung bekannte Linearitäts\-eigen\-schaften und die Leipnizregel \emph{definiert} werden.
 Nach unserer Definition folgen diese nun unmittelbar aus selbiger.
 \begin{proposition}
-Die kovariante Ableitung $\nabla$ zu einem linearen Zusammenhang erfüllt ist eine $\mathbb{R}$-bilineare Abbildung $(Y,X)\mapsto\nabla_X Y$, die für eine glatte Funktion $f:G\rightarrow\mathbb{R}$ den folgenden Rechenregeln genügt:
+Die kovariante Ableitung $\nabla$ zu einem linearen Zusammenhang ist eine $\mathbb{R}$-bilineare Abbildung $(Y,X)\mapsto\nabla_X Y$, die für eine glatte Funktion $f:G\rightarrow\mathbb{R}$ den folgenden Rechenregeln genügt:
 \begin{align*}
 	\nabla_{fX} Y|_g &= f(g)\,\nabla_{X}Y|_g
 	\ ,\nonumber\\
@@ -3065,6 +3113,14 @@ Nach Voraussetzung stimmen und $Y(\gamma(t))=\Psi_1(\gamma(t), (Y^\fg\circ\gamma
 Mit dieser Beziehung folgt die Aussage durch Einsetzen der Definitionen beider Seiten der zu zeigenden Gleichung.
 \end{proof}
 
+\begin{definition}[Geodätische]
+\end{definition}
+
+\begin{definition}[Paralleltransport]
+\end{definition}
+
+\subsubsection{Torsion}
+
 \subsection{$\nabla^+$-Zusammenhang}
 
 \subsubsection{Definition des $\nabla^+$-Zusammenhangs}
@@ -3125,6 +3181,10 @@ Mit der Leipnizregel und, da Ableitungen rechtsinvarianter Felder verschwinden, 
 \end{empheq}
 Der Zusammenhang $\nabla^{+}$ reduziert sich also auf die Richtungsableitungen bezüglich der Komponentenfunktionen~$y_i$.
 
+\subsubsection{Paralleltransport und Geodätische}
+
+\subsubsection{Torsion}
+
 \paragraph{Torsion rechtsinvarianter Vektorfelder.}
 Die Torsion 
 \begin{align*}
@@ -3142,11 +3202,9 @@ Sind $X_\xi$, $Y_\upsilon$ Vektorfelder mit Werten $X_\xi|_e=\xi$ und $Y_\upsilo
 	\ .
 \end{empheq}
 
+\paragraph{Lie-Klammer beliebiger Vektorfelder.}
+
 \paragraph{Torsion beliebiger Vektorfelder.}
-
-\paragraph{Krümmung.}
-
-\subsubsection{Paralleltransport und Geodätische des $\nabla^+$-Zusammenhangs}
 
 \subsection{Lie-Gruppen als riemannsche Mannigfaltigkeiten}
 
