@@ -1,21 +1,25 @@
-\documentclass[10pt,a4paper]{article}
+\documentclass[12pt,a4paper,twoside]{article}
+\usepackage[inner=3cm, outer=3cm, top=3cm, bottom=3cm]{geometry}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage[ngerman]{babel}
+
 \usepackage{amsmath}
-\usepackage{amsfonts}
-\usepackage{amssymb}
 \usepackage{amsthm}
 \usepackage{mathtools}
+
+\usepackage{libertinus}
+\usepackage[libertine]{newtxmath}
+\usepackage[scaled=0.85]{beramono}
+
 \usepackage{microtype}
 \usepackage{authblk}
 \usepackage{titlesec}
-
 \usepackage{xcolor}
 \usepackage{etoolbox}
 \usepackage[most]{tcolorbox}
-
 \usepackage{empheq}
-\usepackage{tikz-cd} 
+\usepackage{tikz-cd}
 
 % section title formating
 \renewcommand{\thesection}{\Roman{section}}
@@ -3407,7 +3411,7 @@ so finden wir also
 	\ .
 \end{align*}
 Der \emph{Tensor} $T$ misst demnach lokal,
-\emph{inwiefern das abwechselnde Fortschreiten entlang zweier Richtungen, die jeweils per Paralleltransport mitgeführt werden, nicht kommutiert.}.
+\emph{inwiefern das abwechselnde Fortschreiten entlang zweier Richtungen, die jeweils per Paralleltransport mitgeführt werden, nicht kommutiert}.
 \end{example}
 
 \begin{definition}
@@ -3424,6 +3428,7 @@ definierte $(1,2)$-Tensor heißt die \mydef{Torsion} zu $\nabla$.\footnotemark
 
 Die Torsion $T|_g$ ist somit kartenunabhängig definiert worden.
 Dass sie ein Tensor ist, folgt nun daraus, dass sie in beiden Argumenten $C^{\infty}$-linear ist, wie man mit Hilfe der Produktregeln \ref{th:liebracketLeibniz} und \ref{th:nablaLeibniz} unmittelbar nachrechnet.
+\emph{Die Torsion ist offenbar schiefsymmetrisch, $T|_g(X|_g, Y|_g)=-T|_g(Y|_g, X|_g)$}.
 In einer Karte, wie in Beispiel \ref{ex:torsionMotivation}, hat sie die Form $T|_g(X|_g, Y|_g)=\Gamma|_g(X|_g,Y|_g)-\Gamma|_g(Y|_g,X|_g)$.
 
 Um die Torsion auf einer Lie-Gruppe mit affinem Zusammenhang angeben zu können, berechnen wir zunächst die Lie-Klammer zweier (nicht notwendigerweise rechtsinvarianter) Vektorfelder auf $G$.
@@ -3504,95 +3509,15 @@ Bei den mit oberen Indizes $\fg$ markierten Feldern handelt es sich dabei um die
 Die Aussage folgt durch Einsetzen der Definitionen sowie Anwendung des vorangegangenen Lemmas unmittelbar.
 \end{proof}
 
-
 \subsection{$\nabla^+$-Zusammenhang}
 
-\subsubsection{Definition des $\nabla^+$-Zusammenhangs}
+\section{Lie-Gruppen als riemannsche Mannigfaltigkeiten}
 
-Nach der Definition eines affinen Zusammenhangs ist es naheliegend, jenen mit Konnektor $\kappa=0$ zuerst zu studieren.
-\begin{definition}
-\end{definition}
+\subsection{Lie-Gruppen mit biinvarianter Metrik}
 
-Sei $G$ eine Lie-Gruppe und seien $X$ und $Y$ zwei Vektorfelder auf $G$ mit den Trivialisierungen~$X^\mathfrak{g}$ und $Y^\mathfrak{g}$.
-Für $g\in G$ definieren wir den $\mathfrak{g}$-wertigen Ausdruck
-\begin{empheq}[box=\definitionbox]{align}	
-	\nabla^{\mathfrak{g},+}_{X^\mathfrak{g}}\,Y^\mathfrak{g}\big|_g
-	&= \Dt Y^\mathfrak{g}|_g
-	\cdot \Tt R_g|_e 
-	\cdot X^\mathfrak{g}|_g
-	\ .
-\end{empheq}
-Durch anschließenden Rücktransport zu~$g$,
-\begin{empheq}[box=\definitionbox]{align}
-	\nabla^+_{X}\,Y
-	\big|_g
-	&= \Tt R_g|_e
-	\cdot
-	\nabla^{\mathfrak{g},+}_{X^\mathfrak{g}}\,Y^\mathfrak{g}\big|_g
-	\ ,
-\end{empheq}
-wird ein Zusammenhang auf $G$ definiert.
-Er entspricht dem Zusammenhang $\nabla^\kappa$ mit $\kappa=0$ und erfüllt damit alle Voraussetzungen eines affinen Zusammenhangs.
+\subsection{Riemannsche Exponentialabbildungen}
 
-\subsubsection{Eigenschaften des $\nabla^+$-Zusammenhangs}
-
-Der Zusammenhang $\nabla^+$ auf $\Tt G$ mit seiner einfachen Struktur ergibt sich natürlich aus der Lie-Gruppenstruktur von $G$.
-
-\paragraph{Ableitung rechtsinvarianter Vektorfelder.}
-Für ein rechtsinvariantes Vektorfeld~$Y_\upsilon$ mit $Y_\upsilon|_e=\upsilon\in\mathfrak{g}$ ist $Y_\upsilon^\mathfrak{g}=\upsilon$ ein konstantes Feld $G\rightarrow\mathfrak{g}$, so dass die Ableitung $\Dt Y_\upsilon^\mathfrak{g}=0$ ist.
-Es folgt
-\begin{empheq}[box=\resultbox]{align}
-\label{eq:nablaplus_rightinv}
-	\nabla^+_{X}\,Y_\upsilon &= 0
-	\ .
-\end{empheq}
-
-\paragraph{Vektorfelder bezüglich rechtsinvarianter Basis.}
-Sei $\xi_1,\ldots,\xi_n$ eine Basis von $\mathfrak{g}=\Tt_eG$.
-Bezüglich dieser Basis schreiben wir
-\begin{align*}
-	Y^\mathfrak{g}|_g
-	&= \sum_{i=1}^n y_i(g)\,\xi_i
-\end{align*}
-mit glatten Koeffizientenfunktionen $y_i:G\rightarrow\mathbb{R}$.
-
-Mit der Leibnizregel und, da Ableitungen rechtsinvarianter Felder verschwinden, folgt
-\begin{empheq}[box=\resultbox]{align}
-	\nabla^{\mathfrak{g},+}_{X^\mathfrak{g}}\,Y^\mathfrak{g}\big|_g
-	&=
-	\sum_{i=1}^n \dt y_i|_g\cdot X|_g
-	\ .
-\end{empheq}
-Der Zusammenhang $\nabla^{+}$ reduziert sich also auf die Richtungsableitungen bezüglich der Komponentenfunktionen~$y_i$.
-
-\subsubsection{Paralleltransport und Geodätische}
-
-\subsubsection{Torsion}
-
-\paragraph{Torsion rechtsinvarianter Vektorfelder.}
-Die Torsion 
-\begin{align*}
-	T^+(X,Y)
-	&= \nabla^+_XY - \nabla^+_YX - [X,Y]
-\end{align*}
-des Zusammenhangs $\nabla^+$ berechnen wir zunächst für rechtsinvariante Vektorfelder.
-
-Sind $X_\xi$, $Y_\upsilon$ Vektorfelder mit Werten $X_\xi|_e=\xi$ und $Y_\upsilon|_e=\upsilon$ im neutralen Element, so folgt aus Gl.~(\ref{eq:nablaplus_rightinv}) sofort, dass
-\begin{empheq}[box=\resultbox]{align}
-	T^+(X_\xi, Y_\upsilon)
-	&=
-	-[X_\xi, Y_\upsilon]
-	= -[\xi, \upsilon]_\mathfrak{g}
-	\ .
-\end{empheq}
-
-\paragraph{Lie-Klammer beliebiger Vektorfelder.}
-
-\paragraph{Torsion beliebiger Vektorfelder.}
-
-\subsection{Lie-Gruppen als riemannsche Mannigfaltigkeiten}
-
-\subsection{Liesche und riemannsche Exponentialabbildungen}
+\subsection{Cartan-Schouten-Zusammenhänge}
 
 \section{Anwendung in der Navigation}
 

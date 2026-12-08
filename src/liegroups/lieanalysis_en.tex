@@ -1,21 +1,26 @@
-\documentclass[10pt,a4paper]{article}
+\documentclass[12pt,a4paper,twoside]{article}
+\usepackage[inner=3cm, outer=3cm, top=3cm, bottom=3cm]{geometry}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{babel}
+
 \usepackage{amsmath}
-\usepackage{amsfonts}
-\usepackage{amssymb}
 \usepackage{amsthm}
 \usepackage{mathtools}
+
+\usepackage{libertinus}
+\usepackage[libertine]{newtxmath}
+\usepackage[scaled=0.85]{beramono}
+
 \usepackage{microtype}
 \usepackage{authblk}
 \usepackage{titlesec}
-
 \usepackage{xcolor}
 \usepackage{etoolbox}
 \usepackage[most]{tcolorbox}
-
 \usepackage{empheq}
-\usepackage{tikz-cd} 
+\usepackage{tikz-cd}
+
 
 % section title formating
 \renewcommand{\thesection}{\Roman{section}}
@@ -3428,6 +3433,7 @@ is called the \mydef{torsion} of $\nabla$.\footnotemark
 
 The torsion $T|_g$ has thus been defined in a chart-independent manner.
 That it is indeed a tensor now follows from the fact that it is $C^{\infty}$-linear in both arguments, as follows immediately from the product rules~\ref{th:liebracketLeibniz} and~\ref{th:nablaLeibniz}.
+\emph{The torsion is evidently skew-symmetric, $T|_g(X|_g, Y|_g)=-T|_g(Y|_g, X|_g)$.}
 In a chart, as in Example~\ref{ex:torsionMotivation}, it takes the form $T|_g(X|_g, Y|_g)=\Gamma|_g(X|_g,Y|_g)-\Gamma|_g(Y|_g,X|_g)$.
 
 To specify the torsion on a Lie group equipped with an affine connection, we first compute the Lie bracket of two (not necessarily right-invariant) vector fields on $G$.
@@ -3507,6 +3513,18 @@ Here, the fields marked with superscripts $\fg$ are the vector fields trivialize
 \begin{proof}
 The claim follows immediately by substituting the definitions and applying the preceding lemma.
 \end{proof}
+
+\subsection{$\nabla^+$-Connection}
+
+\section{Lie Groups as Riemannian Manifolds}
+
+\subsection{Lie Groups with Bi-Invariant Metric}
+
+\subsection{Riemannian Exponential Maps}
+
+\subsection{Cartan--Schouten Connections}
+
+\section{Application to Navigation}
 
 
 \begin{thebibliography}{9}
