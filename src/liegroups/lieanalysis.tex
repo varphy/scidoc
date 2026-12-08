@@ -97,6 +97,7 @@
 \newcommand{\Vt}{\mathrm{V}}
 \newcommand{\ad}{\mathrm{ad}}
 \newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Rho}{\mathrm{P}}
 
 \newcommand{\SO}{\mathrm{SO}}
 \newcommand{\fso}{\mathfrak{so}}
@@ -115,7 +116,7 @@
 % title %
 % %%%%%%%
 
-\title{Zu Analysis und Zusammenhängen von Lie-Gruppen}
+\title{Zu Analysis und Zusammenhängen auf Lie-Gruppen}
 \author{Hendrik Meier}
 
 \affil{Oberuhldingen}
@@ -804,6 +805,67 @@ Mit der Lie-Klammer bzw. dem Lie-Produkt wird der Vektorraum der Vektorfelder au
 Die Jacobi-Identität der Lie-Klammer bestätigt man dazu durch direktes Überprüfen.
 
 \begin{example}
+\label{ex:liebracketflow}
+Definition~\ref{def:liebracket} legt eine weitere Interpretation des Lie-Produkts nahe.
+Sei $p\in M$ der Anfangspunkt zweier stückweise definierter Kurven $\gamma_1$ und $\gamma_2$:
+Die erste Kurve $\gamma_1$ folge erst für die Dauer $\varepsilon$ der Integralkurve zum Vektorfeld $X$ und danach ebenso lange der Integralkurve zum Vektorfeld $Y$.
+Bei $\gamma_2$ verhalte es sich umgekehrt: zunächst für die Dauer $\varepsilon$ entlang der Integralkurve zu $Y$, danach ebenso lange entlang jener zu $X$.
+
+Wir betrachten den Grenzfall $\varepsilon\rightarrow 0$ und nehmen daher, ggf. nach Wahl einer Karte, $M=\mathbb{R}^n$ an.
+Für $\gamma_1$ notieren wir die Taylor-Entwicklungen
+\begin{align*}
+	\gamma_1(t)
+	&= 
+	\begin{cases}
+			p 
+			+ t\,X|_p 
+			+ \frac{1}{2}t^2\,\Dt X|_p\cdot X|_p 
+			+ \mathrm{O}(t^3)
+		&\ ,\quad 0\leq t \leq \varepsilon 
+		\ ,\\[1.75ex]
+			\begin{aligned}
+				&\gamma_1(\varepsilon) 
+				+ (t - \varepsilon) \,Y|_{\gamma_1(\varepsilon)}
+				\\ &\qquad
+				+ \frac{1}{2}(t - \varepsilon)^2\,
+					\Dt Y|_{\gamma_1(\varepsilon)}
+					\cdot Y|_{\gamma_1(\varepsilon)}
+				+ \mathrm{O}\big((t - \varepsilon)^3\big)
+			\end{aligned}
+		&\ ,\quad \varepsilon < t \leq 2\varepsilon
+		\ .
+	\end{cases}
+\end{align*}
+Es folgt
+\begin{align*}
+	\gamma_1(2\varepsilon)
+	&=
+	p + \varepsilon\,(X|_p + Y|_p)
+	\\
+	&\qquad + \varepsilon^2\,
+	\bigg[
+		\frac{1}{2}(\Dt X|_p\cdot X|_p + \Dt Y|_p\cdot Y|_p)
+		+ \Dt Y|_p\cdot X|_p
+	\bigg]
+	+ \mathrm{O}(\varepsilon^3)
+	\ .
+\end{align*}
+Für $\gamma_2(2\varepsilon)$ finden wir unter Vertauschen der Rollen von $X$ und $Y$ eine analoge Formel.
+Es folgt
+\begin{align*}
+	\gamma_2(2\varepsilon)
+	- \gamma_1(2\varepsilon)
+	&=
+	\varepsilon^2\,
+	[X, Y]\big|_p
+	+ \mathrm{O}(\varepsilon^3)
+	\ .
+\end{align*}
+Das Lie-Produkt gibt also an, 
+\emph{inwiefern das zeitweise Folgen der Integralkurven zweier Vektorfelder nicht kommutiert}.
+\end{example}
+
+\begin{example}
 Wir betrachten auf $M=\mathbb{R}^2$ die zwei Vektorfelder $X|_{(x,y)}=(1,0)$ und $Y|_{(x,y)}=(0,x)$.
 Integralkurven zu $X$ haben offenbar die Form
 \begin{align*}
@@ -947,7 +1009,7 @@ da $\Dt^2$ symmetrisch ist.
 \end{proof}
 Schließlich notieren wir folgende Produktregel.
 \begin{proposition}
-\label{th:liebracketLeipniz}
+\label{th:liebracketLeibniz}
 Sei $f:M\rightarrow\mathbb{R}$ eine glatte Funktion.
 Das Lie-Produkt des Vektorfeldes $X$ mit dem um $f$ punktweise skalierten Vektorfeldes $p\mapsto f(p)\,Y|_p$ erfüllt für die Produktregel
 \begin{align*}
@@ -2767,6 +2829,7 @@ Aus der Struktur dieser Ableitung heraus können wir im Anschluss durch Vorgabe 
 Die Ableitung $\Tt Y$ studieren wir wiederum in der Parallelisierung.
 Dazu definieren wir zu einem Vektorfeld $Y$ ein geeignet trivialisiertes Abbild.
 \begin{definition}
+\label{def:trivializedFields}
 Sei $Y$ ein Vektorfeld auf der Lie-Gruppe $G$.
 Wir nennen die $Y$ zugeordnete Abbildung
 \begin{align*}
@@ -2879,7 +2942,7 @@ Sei $x\in\mathbb{R}^n$.
 Die Rechts-``Multiplikation'' $R_x$ ist die Abbildung $y\mapsto y+x$, deren Differenzial an allen Stellen $y\in\mathbb{R}^n$ folglich $\Tt R_x|_y=\mathrm{id}$ ist.
 
 In dieser Situation reduziert sich der Wert der Komponente im vertikalen Raum auf die aus der Diffenzialrechnung auf dem $\mathbb{R}^n$ bekannte Richtungsableitung $\Dt Y|_x\cdot\xi$ eines Vektorfeldes $Y$.
-Der Operator $\Dt$ ist für jedes $x$ ($\mathbb{R}$-)linear sowohl in $\xi$ wie auch im Vektorfeld $Y$ und erfüllt die \mydef{Leipnizregel}
+Der Operator $\Dt$ ist für jedes $x$ ($\mathbb{R}$-)linear sowohl in $\xi$ wie auch im Vektorfeld $Y$ und erfüllt die \mydef{Leibnizregel}
 \begin{align*}
 	\Dt (fY)|_x\cdot\xi
 	&=
@@ -2918,7 +2981,7 @@ In diesem Fall erfüllt
 \begin{align*}
 	\Dt Y|_x\cdot\xi + \Gamma|_x(Y|_x, \xi)
 \end{align*}
-die zuvor für $\Dt$ genannten Linearitäten sowie die Leipnizregel.
+die zuvor für $\Dt$ genannten Linearitäten sowie die Leibnizregel.
 \end{example}
 
 \subsubsection{Affine Zusammenhänge}
@@ -2949,7 +3012,7 @@ für die $\kappa(g, \upsilon)$ für alle $g$ linear in $\upsilon$ ist.
 \begin{definition}
 Ein Zusammenhang auf $G$ ist ein \mydef{linearer Zusammenhang}, wenn
 \begin{align*}
-	\kappa|_g(\upsilon, \xi) &:= \kappa(g, \upsilon)\cdot\xi
+	\kappa|_g(\xi, \upsilon) &:= \kappa(g, \upsilon)\cdot\xi
 \end{align*}
 für alle $g$ linear von $\upsilon$ abhängt,
 genauer, wenn $\kappa|_g$ ein glatter $(1,2)$-Tensor auf $\Tt G$ ist.
@@ -2967,17 +3030,18 @@ Für den durch den $(1,2)$-Tensor $\kappa|_g$ auf $G$ gegebenen affinen Zusammen
 		g\,,\  
 		\Dt Y^\mathfrak{g}|_{g}\cdot X|_g
 		+ \kappa|_g(
-			Y^\mathfrak{g}|_{g},
-			\Tt R_{g}|_e^{-1}\cdot X|_g
+			X^\fg|_g,
+			Y^\fg|_{g}
 		)
 	\big)
 \end{align*}
 definierte Vektorfeld die \mydef{kovariante Ableitung} von $Y$ in Richtung $X$.
 \end{definition}
 
-Die kovariante Ableitung zu einem linearen Zusammenhang kann äquivalent durch aus der ``gewöhnlichen'' Differenzialrechnung bekannte Linearitäts\-eigen\-schaften und die Leipnizregel \emph{definiert} werden.
+Die kovariante Ableitung zu einem linearen Zusammenhang kann äquivalent durch aus der ``gewöhnlichen'' Differenzialrechnung bekannte Linearitäts\-eigen\-schaften und die Leibnizregel \emph{definiert} werden.
 Nach unserer Definition folgen diese nun unmittelbar aus selbiger.
 \begin{proposition}
+\label{th:nablaLeibniz}
 Die kovariante Ableitung $\nabla$ zu einem linearen Zusammenhang ist eine $\mathbb{R}$-bilineare Abbildung $(Y,X)\mapsto\nabla_X Y$, die für eine glatte Funktion $f:G\rightarrow\mathbb{R}$ den folgenden Rechenregeln genügt:
 \begin{align*}
 	\nabla_{fX} Y|_g &= f(g)\,\nabla_{X}Y|_g
@@ -2988,13 +3052,103 @@ Die kovariante Ableitung $\nabla$ zu einem linearen Zusammenhang ist eine $\math
 		f(g)\,\nabla_X Y|_g
 	\ .
 \end{align*}
-Die erste dieser Eigenschaften ist als $C^\infty$-Linearität bezüglich des Richtungsarguments bekannt, die zweite entspricht der gewöhnlichen Leipnizregel.
+Die erste dieser Eigenschaften ist als $C^\infty$-Linearität bezüglich des Richtungsarguments bekannt, die zweite entspricht der gewöhnlichen Leibnizregel.
 \end{proposition}
 \begin{proof}
 Die $C^\infty$-Linearität ist offensichtlich.
-Die Leipnizregel der kovarianten Ableitung folgt aus der gewöhnlichen Produkt- oder Leipnizregel $\Dt (fY^\mathfrak{g})|_{g}\cdot X|_g=(\dt f|_g\cdot X|_g)\,Y|_g + f(g)\,\Dt Y^\mathfrak{g}|_{g}\cdot X|_g$.
-Einsetzen in die Definition der kovarianten Ableitung liefert die Leipnizregel für $\nabla$.
+Die Leibnizregel der kovarianten Ableitung folgt aus der gewöhnlichen Produkt- oder Leibnizregel $\Dt (fY^\mathfrak{g})|_{g}\cdot X|_g=(\dt f|_g\cdot X|_g)\,Y|_g + f(g)\,\Dt Y^\mathfrak{g}|_{g}\cdot X|_g$.
+Einsetzen in die Definition der kovarianten Ableitung liefert die Leibnizregel für $\nabla$.
 \end{proof}
+
+\begin{example}
+\label{ex:christoffel}
+Sei $U\subset G$ eine offene Menge und $F:U\rightarrow V\subset\mathbb{R}^n$ eine Kartenabbildung auf $U$.
+In dieser Karte haben zwei Vektorfelder $X$ und $Y$ auf $G$ die Form $X^F=F_*X$, d.~h. 
+\begin{align*}
+	X^F|_x &= \Tt F|_{F^{-1}(x)}\cdot X|_{F^{-1}(x)}
+\end{align*}
+für $x\in V$, und analog $Y^F=F_*Y$.
+Im Folgenden soll in der gegebenen Karte eine Formel für die kovariante Ableitung
+\begin{align*}
+	\nabla^F_{X^F}Y^F
+	\big|_x
+	&:=
+	F_*\big(
+		\nabla_{(F^{-1})_*X^F}
+		[(F^{-1})_*Y^F]
+	\big)\big|_x
+\end{align*}
+von $Y^F$ in Richtung $X^F$ hergeleitet werden.
+
+Für festes $g\in U$ betrachten wir den durch
+\begin{align*}
+	\rho^F|_g &=  
+		\Tt R_{g^{-1}}|_g
+		\cdot
+		\Tt F|_g^{-1}
+\end{align*}
+gegebenen linearen Isomorphismus $\mathbb{R}^n\rightarrow\fg$.
+Mit diesem stellen wir das trivialisierte Feld in der Form
+\begin{align*}
+	Y^\mathfrak{g}|_{g}
+	&= 
+	\rho^F|_g \cdot Y^F|_{F(g)}
+\end{align*}
+als eine (auf $\mathrm{Hom}(\mathbb{R}^n, \fg)\times\mathbb{R}^n$) bilineare Abbildung von $\rho^F|_g$ und $Y^F|_{F(g)}$ dar.
+Für die Ableitung folgt nach der Produktregel auf endlich\-dimensionalen Vektorräumen, dass
+\begin{align*}
+	\Dt Y^\mathfrak{g}|_{g}
+	\cdot X|_g
+	&= 
+	(\Dt_{X^F|_{F(g)}}\Rho^F)|_{F(g)} \cdot Y^F|_{F(g)}
+	+
+	\rho^F|_g \cdot \Dt Y^F|_{F(g)}\cdot X^F|_{F(g)}
+	\ .
+\end{align*}
+Darin ist $\Rho^F = \rho^F\circ F^{-1}$ definiert worden, also
+\begin{align*}
+	\Rho^F|_x
+	&= \rho^F|_{F^{-1}(x)}
+	= \Tt R_{[F^{-1}(x)]^{-1}}
+	\big|_{F^{-1}(x)}
+	\cdot
+	\Tt F|_{F^{-1}(x)}^{-1}
+	\ .
+\end{align*}
+Für die kovariante Ableitung
+\begin{align*}
+	\nabla^F_{X^F}Y^F
+	\big|_x
+	&=
+	F_*\big(
+		\nabla_{(F^{-1})_*X^F}
+		[(F^{-1})_*Y^F]
+	\big)\big|_x
+\end{align*}
+in der Karte $F$ erhalten wir nach Einsetzen von $\Psi_1$ gemäß Definition~\ref{def:Psi1} die Formel
+\begin{align*}
+	\nabla^F_{X^F}Y^F
+	\big|_x
+	&= \Dt Y^F|_{x}\cdot X^F|_{x}
+	+
+	\Gamma^F|_x(X^F|_{x}, Y^F|_{x})
+	\ .
+\end{align*}
+Darin definiert
+\begin{align*}
+	\Gamma^F|_x(X^F|_{x}, Y^F|_{x})
+	&= 
+	\Rho^F|_x^{-1}\cdot (\Dt_{X^F|_{x}}\Rho^F)|_{x} \cdot Y^F|_{x}
+	\nonumber\\
+	&\qquad
+	+ \Rho^F|_x^{-1}\cdot
+	\kappa|_{F^{-1}(x)}(
+			\Rho^F|_x \cdot X^F|_x,
+			\Rho^F|_x \cdot Y^F|_x
+		)
+\end{align*}
+die \mydef{Christoffelsymbole} der kovarianten Ableitung $\nabla$ in der gegebenen Karte.
+\end{example}
 
 \subsubsection{Kovariante Zeitableitung}
 
@@ -3074,8 +3228,8 @@ Das durch
 	\dot{\tilde{Y}}^\fg(t)
 	+
 	\kappa|_{\gamma(t)}(
-			\tilde{Y}^\mathfrak{g}(t),
-			\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t)
+			\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t),
+			\tilde{Y}^\mathfrak{g}(t)
 	)
 	)
 \end{align*}
@@ -3113,13 +3267,243 @@ Nach Voraussetzung stimmen und $Y(\gamma(t))=\Psi_1(\gamma(t), (Y^\fg\circ\gamma
 Mit dieser Beziehung folgt die Aussage durch Einsetzen der Definitionen beider Seiten der zu zeigenden Gleichung.
 \end{proof}
 
-\begin{definition}[Geodätische]
-\end{definition}
+\begin{example}
+\label{ex:christoffel_dt}
+Wir betrachten ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma:J\rightarrow U\subset G$ in der in Beispiel \ref{ex:christoffel} betrachteten Karte.
+Wir setzen $\gamma^F=F\circ\gamma$ sowie $\tilde{Y}^F=F_*\tilde{Y}$ und finden für die kovariante Zeitableitung die Formel
+\begin{align*}
+	\frac{\nabla^F}{\dt t'}
+	\tilde{Y}^F(t')
+	\Big|_{t'=t}
+	&=
+	\dot{\tilde{Y}}^F(t)
+	+
+	\Gamma^F|_{\gamma^F(t)}
+	(\dot{\gamma}^F(t), \tilde{Y}^F(t))
+	\ .
+\end{align*}
+\end{example}
 
-\begin{definition}[Paralleltransport]
+Von besonderem Interesse sind Vektorfelder längs einer Kurve, 
+die im Sinne des Zusammenhangs keine Änderung erfahren.
+\begin{definition}
+Ein Vektorfeld $\tilde{Y}$ längs einer Kurve nennen wir \mydef{parallel} (bezüglich $\nabla$), wenn seine kovariante Zeitableitung verschwindet.
+\end{definition}
+Mit Hilfe paralleler Vektorfelder lassen sich längs einer Kurve Tangentialvektoren vom Tangentialraum eines Punktes in einen Tangentialvektor eines anderen Punktes überführen.
+\begin{definition}
+Sei $\gamma:J\rightarrow G$ eine Kurve und seien $t_0$, $t_1\in J$ (mit $t_0<t_1$) zwei Zeitpunkte.
+Ist $\xi_{\gamma(t_0)}\in\Tt_{\gamma(t_0)}G$ ein am Element $\gamma(t_0)$ angehefteter Tangentialvektor und $\tilde{X}$ ein \emph{paralleles} Vektorfeld längs $\gamma$ mit $\tilde{X}(t_0)=\xi_{\gamma(t_0)}$,
+so ist $\xi_{\gamma(t_1)}:=\tilde{X}(t_1)\in\Tt_{\gamma(t_1)}G$ der durch \mydef{Paralleltransport} von $\Tt_{\gamma(t_0)}G$ nach $\Tt_{\gamma(t_1)}G$ überführte Tangentialvektor.
+\end{definition}
+\begin{proposition}
+Das in der vorausgehenden Definition angenommene parallele Vektorfeld $\tilde{X}$ mit $\tilde{X}(t_0)=\xi_{\gamma(t_0)}$ existiert und ist eindeutig.
+\end{proposition}
+\begin{proof}
+Die auf das \emph{kompakte} Intervall $[t_0,t_1]$ begrenzte Kurve kann mit einer endlichen Anzahl an Karten in Koordinaten dargestellt werden.
+Ohne Einschränkung nehmen wir daher an, dass $\gamma$ vollständig in einer einzigen Karte studiert werden kann.
+In dieser Karte entspricht die Gleichung $\nabla\tilde{X}/\dt t=0$ nach Beispiel~\ref{ex:christoffel_dt} einer linearen Differenzialgleichung erster Ordnung, deren Lösung $\tilde{X}$ bei gegebenem Anfangswert $\tilde{X}(t_0)$ existiert und eindeutig ist.
+\end{proof}
+
+Ist das durch die Geschwindigkeit $\dot{\gamma}$ gegebene Vektorfeld längs einer Kurve bezüglich eines Zusammenhangs parallel,
+so nimmt der durch diesen Zusammenhang charakterisierte Beobachter keine Beschleunigung wahr.
+\begin{definition}
+Eine Kurve $\gamma: J\rightarrow G$ auf $G$ nennen wir genau dann eine {\mydef{Geodätische}}, wenn ihr Geschwindigkeitsfeld parallel ist, d.~h. wenn
+\begin{align*}
+	\frac{\nabla}{\dt t}\dot{\gamma} &= 0
+\end{align*}
+erfüllt ist.
 \end{definition}
 
 \subsubsection{Torsion}
+
+In Beispiel~\ref{ex:liebracketflow} haben wir untersucht, inwiefern das abwechselnde Folgen der Flusslinien zweier Vektorfelder $X$ und $Y$ nicht kommutiert.
+Ein lokales Maß für diese den Vektorfeldern innewohnende Eigenschaft liefert die Lie-Klammer $[X,Y]$.
+Torsion beschreibt ein ähnliches Phänomen, ist aber ausschließlich in der durch den Zusammenhang definierten Geometrie begründet.
+
+\begin{example}
+\label{ex:torsionMotivation}
+Wir betrachten in diesem Beispiel allgemeiner eine Mannigfaltigkeit~$M$,
+auf der ein affiner Zusammenhang mit kovarianter Ableitung $\nabla$ definiert ist.
+Für die folgende lokale Überlegung nehmen wir --- wiederum nach Wahl einer geeigneten Karte --- an, dass $M=\mathbb{R}^n$ ist und die kovariante Ableitung dort durch
+\begin{align*}
+	\nabla_XY\big|_p
+	&= \Dt Y|_p\cdot X|_p
+	+ \Gamma|_p(X|_p, Y|_p)
+\end{align*}
+gegeben ist, vgl. Beispiel~\ref{ex:christoffel}.
+
+Sei $p\in M$ und seien $\xi_p$, $\upsilon_p\in\Tt_pM\cong\mathbb{R}^n$ zwei an $p$ angeheftete Tangentialvektoren.
+Der Punkt $p$ sei nun Anfangspunkt zweier stückweise definierter Kurven $\gamma_1$ und $\gamma_2$:
+Die erste Kurve $\gamma_1$ folge von $\gamma_1(0)=p$ aus erst für die Dauer $\varepsilon$ der Geodätischen mit Anfangs\-geschwindigkeit $\xi_p$ und danach ebenso lange der Geodätischen, deren Anfangs\-geschwindigkeit durch den zu $\gamma_1(\varepsilon)$ per Paralleltransport überführten Tangentialvektor $\upsilon_p$ gegeben ist.
+Bei $\gamma_2$ verhalte es sich umgekehrt: zunächst für die Dauer $\varepsilon$ entlang der Geodätischen mit Anfangs\-geschwindigkeit $\upsilon_p$, danach ebenso lange entlang jener, deren Anfangsgeschwindigkeit gleich dem parallel nach $\gamma_2(\varepsilon)$ transportierten Vektor $\xi_p$ ist.
+
+Durch näherungsweises Lösen der Differenzialgleichung für Geodätische finden wir für die erste Kurve
+\begin{align*}
+	\gamma_1(t)
+	&=
+	\begin{cases}
+			p 
+			+ t\,\xi_p
+			- \frac{1}{2}t^2\,\Gamma|_p(\xi_p, \xi_p)
+			+ \mathrm{O}(t^3)
+		&\ ,\quad 0\leq t \leq \varepsilon 
+		\ ,\\[1.75ex]
+			\begin{aligned}
+				&\gamma_1(\varepsilon) 
+				+ (t - \varepsilon) \,\tilde{Y}(\varepsilon)
+				\\ &\quad
+				- \frac{1}{2}(t - \varepsilon)^2\,
+					\Gamma|_{\gamma_1(\varepsilon)}
+					(\tilde{Y}(\varepsilon), \tilde{Y}(\varepsilon))
+				+ \mathrm{O}\big((t - \varepsilon)^3\big)
+			\end{aligned}
+		&\ ,\quad \varepsilon < t \leq 2\varepsilon
+		\ ,
+	\end{cases}	
+\end{align*}
+worin $\tilde{Y}$ das längs $\gamma_1$ parallele Vektorfeld mit $\tilde{Y}(0)=\upsilon_p$ ist.
+Für den Wert $\tilde{Y}(\varepsilon)$ lösen wir die die Parallelität definierende Differenzialgleichung für kleine Zeiten,
+\begin{align*}
+	\tilde{Y}(\varepsilon)
+	&= \upsilon_p -\varepsilon\,\Gamma|_p(\xi_p, \upsilon_p)
+	+ \mathrm{O}(\varepsilon^2)
+	\ .
+\end{align*}
+Es folgt
+\begin{align*}
+	\gamma_1(2\varepsilon)
+	&=
+	p + \varepsilon\,(\xi_p + \upsilon_p)
+	\\
+	&\qquad
+	- \varepsilon^2\,
+	\bigg[
+		\frac{1}{2}
+		\big(
+			\Gamma|_p(\xi_p, \xi_p)
+			+
+			\Gamma|_p(\upsilon_p, \upsilon_p)
+		\big)
+		+ \Gamma|_p(\xi_p, \upsilon_p)
+	\bigg]
+	+ \mathrm{O}(\varepsilon^3)
+	\ .
+\end{align*}
+Für $\gamma_2(2\varepsilon)$ finden wir unter Vertauschen der Rollen von $\xi_p$ und $\upsilon_p$ eine analoge Formel.
+Setzen wir
+\begin{align*}
+	T|_p(\xi_p, \upsilon_p) :=
+	\Gamma|_p(\xi_p, \upsilon_p)
+	-
+	\Gamma|_p(\upsilon_p, \xi_p)
+	\ ,
+\end{align*}
+so finden wir also
+\begin{align*}
+	\gamma_2(2\varepsilon)-\gamma_1(2\varepsilon)
+	&= 
+	\varepsilon^2\,T|_p(\xi_p, \upsilon_p)
+	+ \mathrm{O}(\varepsilon^3)
+	\ .
+\end{align*}
+Der \emph{Tensor} $T$ misst demnach lokal,
+\emph{inwiefern das abwechselnde Fortschreiten entlang zweier Richtungen, die jeweils per Paralleltransport mitgeführt werden, nicht kommutiert.}.
+\end{example}
+
+\begin{definition}
+Sei auf einer Lie-Gruppe $G$ (oder allgemeiner auf einer Mannigfaltigkeit) der Zusammenhang mit kovarianter Ableitung $\nabla$ vorgegeben.
+Der für $g\in G$ durch
+\begin{align*}
+	T|_g(X|_g, Y|_g) 
+	&= \nabla_XY\big|_g - \nabla_YX\big|_g
+	+ [X,Y]\big|_g
+\end{align*}
+definierte $(1,2)$-Tensor heißt die \mydef{Torsion} zu $\nabla$.\footnotemark
+\end{definition}
+\footnotetext{Das Vorzeichen vor der Lie-Klammer entspricht der durch Definition~\ref{def:liebracket} in diesem Aufsatz etablierten Konvention.}
+
+Die Torsion $T|_g$ ist somit kartenunabhängig definiert worden.
+Dass sie ein Tensor ist, folgt nun daraus, dass sie in beiden Argumenten $C^{\infty}$-linear ist, wie man mit Hilfe der Produktregeln \ref{th:liebracketLeibniz} und \ref{th:nablaLeibniz} unmittelbar nachrechnet.
+In einer Karte, wie in Beispiel \ref{ex:torsionMotivation}, hat sie die Form $T|_g(X|_g, Y|_g)=\Gamma|_g(X|_g,Y|_g)-\Gamma|_g(Y|_g,X|_g)$.
+
+Um die Torsion auf einer Lie-Gruppe mit affinem Zusammenhang angeben zu können, berechnen wir zunächst die Lie-Klammer zweier (nicht notwendigerweise rechtsinvarianter) Vektorfelder auf $G$.
+\begin{lemma}
+Es seien $X$ und $Y$ zwei Vektorfelder auf $G$ mit Trivialisierungen $X^\fg$ und $Y^\fg$.
+Dann gilt
+\begin{align*}
+	[X, Y]|_g
+	&=
+	\Psi_1\big(g,\,
+		[X^\fg|_g, Y^\fg|_g]^\fg
+		+ \Dt X^\fg|_g\cdot Y|_g
+		- \Dt Y^\fg|_g\cdot X|_g
+	\big)
+	\ .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Da rechtsinvariante Vektorfelder in jedem Tangentialraum eine Basis induzieren, kann jedes Vektorfeld als $C^\infty$-funktionenlineare Kombination von rechtsinvarianten Vektorfeldern dargestellt werden.
+Wir nehmen auf Grund der Bilinearität der Lie-Klammer daher für die Vektorfelder ohne Einschränkung die Form $X|_g = f_X(g)\,X_R|_g$ und $Y|_g = f_Y(g)\,Y_R|_g$ an,
+wobei $f_X$, $f_Y:G\rightarrow\mathbb{R}$ zwei (glatte) Funktionen und $X_R$ und $Y_R$ zwei rechtsinvariante Vektorfelder mit (konstanten) Trivialisierungen $X_R^\fg$ und $Y_R^\fg$ sind.
+
+Die Produktregel \ref{th:liebracketLeibniz} besagt nun, dass
+\begin{align*}
+	[f_X\,X_R, f_Y\,Y_R]\big|_g
+	&=
+	f_X(g)f_Y(g)\,[X_R, Y_R]\big|_g
+	\nonumber\\
+	&\qquad
+	+ \big(
+		\dt f_X|_g\cdot (f_Y\,Y_R)|_g
+	\big)\,X_R|_g
+	- \big(
+		\dt f_Y|_g\cdot (f_X\,X_R)|_g
+	\big)\,Y_R|_g
+	\ .
+\end{align*}
+Transformation nach $\fg$ via $\Psi_1^{-1}$ gibt nun
+\begin{align*}
+	\Psi_1^{-1}
+	\big(
+		[f_X\,X_R, f_Y\,Y_R]\big|_g
+	\big)
+	&=
+	f_X(g)f_Y(g)\,[X_R^\fg, Y_R^\fg]^\fg
+	\nonumber\\
+	&\qquad
+	+ \big(
+		\dt f_X|_g\cdot (f_Y\,Y_R)|_g
+	\big)\,X_R^\fg
+	- \big(
+		\dt f_Y|_g\cdot (f_X\,X_R)|_g
+	\big)\,Y_R^\fg
+	\ .
+\end{align*}
+Mit $X_R^\fg\,\dt f_X|_g=\Dt X^\fg|_g$ und $Y_R^\fg\,\dt f_Y|_g=\Dt Y^\fg|_g$
+folgt die Aussage.
+\end{proof}
+
+\begin{proposition}
+Für einen Zusammenhang auf der Lie-Gruppe $G$ mit Konnektor $\kappa$ ist die Torsion an einer Stelle $g\in G$ durch
+\begin{align*}
+	T|_g(X|_g, Y|_g)
+	&= \Psi_1(g, T^\fg|_g(X^\fg|_g, Y^\fg|_g))
+\end{align*}
+mit
+\begin{align*}
+	T^\fg|_g(X^\fg|_g, Y^\fg|_g)
+	&= 
+	[X^\fg|_g, Y^\fg|_g]^\fg
+	+ \kappa|_g(X^\fg|_g, Y^\fg|_g)
+	- \kappa|_g(Y^\fg|_g, X^\fg|_g)
+\end{align*}
+gegeben.
+Bei den mit oberen Indizes $\fg$ markierten Feldern handelt es sich dabei um die gemäß Definition~\ref{def:trivializedFields} trivialisierten Vektorfelder.
+\end{proposition}
+\begin{proof}
+Die Aussage folgt durch Einsetzen der Definitionen sowie Anwendung des vorangegangenen Lemmas unmittelbar.
+\end{proof}
+
 
 \subsection{$\nabla^+$-Zusammenhang}
 
@@ -3172,7 +3556,7 @@ Bezüglich dieser Basis schreiben wir
 \end{align*}
 mit glatten Koeffizientenfunktionen $y_i:G\rightarrow\mathbb{R}$.
 
-Mit der Leipnizregel und, da Ableitungen rechtsinvarianter Felder verschwinden, folgt
+Mit der Leibnizregel und, da Ableitungen rechtsinvarianter Felder verschwinden, folgt
 \begin{empheq}[box=\resultbox]{align}
 	\nabla^{\mathfrak{g},+}_{X^\mathfrak{g}}\,Y^\mathfrak{g}\big|_g
 	&=

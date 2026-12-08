@@ -97,6 +97,7 @@
 \newcommand{\Vt}{\mathrm{V}}
 \newcommand{\ad}{\mathrm{ad}}
 \newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Rho}{\mathrm{P}}
 
 \newcommand{\SO}{\mathrm{SO}}
 \newcommand{\fso}{\mathfrak{so}}
@@ -801,6 +802,68 @@ Equipped with the Lie bracket (or Lie product), the vector space of vector field
 The Jacobi identity for the Lie bracket is confirmed by direct verification.
 
 \begin{example}
+\label{ex:liebracketflow}
+Definition~\ref{def:liebracket} suggests another interpretation of the Lie derivative.
+Let $p\in M$ be the starting point of two piecewise-defined curves $\gamma_1$ and $\gamma_2$:
+The first curve $\gamma_1$ initially follows the integral curve of the vector field $X$ for time $\varepsilon$, and subsequently follows the integral curve of the vector field $Y$ for the same duration.
+For $\gamma_2$, the order is reversed: first for time $\varepsilon$ along the integral curve of $Y$, and then for time $\varepsilon$ along that of $X$.
+
+We consider the limiting case $\varepsilon\rightarrow 0$ and therefore assume, after choosing a chart if necessary, that $M=\mathbb{R}^n$.
+For $\gamma_1$, we write down the Taylor expansions
+\begin{align*}
+\label{ex:liebracketflow}
+	\gamma_1(t)
+	&= 
+	\begin{cases}
+			p 
+			+ t\,X|_p 
+			+ \frac{1}{2}t^2\,\Dt X|_p\cdot X|_p 
+			+ \mathrm{O}(t^3)
+		&\ ,\quad 0\leq t \leq \varepsilon 
+		\ ,\\[1.75ex]
+			\begin{aligned}
+				&\gamma_1(\varepsilon) 
+				+ (t - \varepsilon) \,Y|_{\gamma_1(\varepsilon)}
+				\\ &\qquad
+				+ \frac{1}{2}(t - \varepsilon)^2\,
+					\Dt Y|_{\gamma_1(\varepsilon)}
+					\cdot Y|_{\gamma_1(\varepsilon)}
+				+ \mathrm{O}\big((t - \varepsilon)^3\big)
+			\end{aligned}
+		&\ ,\quad \varepsilon < t \leq 2\varepsilon
+		\ .
+	\end{cases}
+\end{align*}
+It follows that
+\begin{align*}
+	\gamma_1(2\varepsilon)
+	&=
+	p + \varepsilon\,(X|_p + Y|_p)
+	\\
+	&\qquad + \varepsilon^2\,
+	\bigg[
+		\frac{1}{2}(\Dt X|_p\cdot X|_p + \Dt Y|_p\cdot Y|_p)
+		+ \Dt Y|_p\cdot X|_p
+	\bigg]
+	+ \mathrm{O}(\varepsilon^3)
+	\ .
+\end{align*}
+For $\gamma_2(2\varepsilon)$, we find an analogous formula by interchanging the roles of $X$ and $Y$.
+It follows that
+\begin{align*}
+	\gamma_2(2\varepsilon)
+	- \gamma_1(2\varepsilon)
+	&=
+	\varepsilon^2\,
+	[X, Y]\big|_p
+	+ \mathrm{O}(\varepsilon^3)
+	\ .
+\end{align*}
+Thus, the Lie bracket indicates 
+\emph{the extent to which flowing along the integral curves of two vector fields fails to commute}.
+\end{example}
+
+\begin{example}
 On $M=\mathbb{R}^2$, consider the two vector fields $X|_{(x,y)}=(1,0)$ and $Y|_{(x,y)}=(0,x)$.
 Integral curves of $X$ clearly have the form
 \begin{align*}
@@ -944,7 +1007,7 @@ since $\Dt^2$ is symmetric.
 \end{proof}
 Finally, we note the following product rule.
 \begin{proposition}
-\label{th:liebracketLeipniz}
+\label{th:liebracketLeibniz}
 Let $f:M\rightarrow\mathbb{R}$ be a smooth function.
 The Lie bracket of the vector field $X$ with the vector field $p\mapsto f(p)\,Y|_p$ scaled pointwise by $f$ satisfies the product rule
 \begin{align*}
@@ -2772,6 +2835,7 @@ From the structure of this derivative, we can subsequently define a covariant de
 We study the derivative $\Tt Y$ again in the parallelization.
 To this end, we associate with a vector field $Y$ a suitably trivialized map.
 \begin{definition}
+\label{def:trivializedFields}
 Let $Y$ be a vector field on the Lie group $G$.
 We call the map associated with $Y$,
 \begin{align*}
@@ -2955,7 +3019,7 @@ for which $\kappa(g, \upsilon)$ is linear in $\upsilon$ for all $g$.
 \begin{definition}
 A connection on $G$ is a \mydef{linear connection} if
 \begin{align*}
-	\kappa|_g(\upsilon, \xi) &:= \kappa(g, \upsilon)\cdot\xi
+	\kappa|_g(\xi, \upsilon) &:= \kappa(g, \upsilon)\cdot\xi
 \end{align*}
 depends linearly on $\upsilon$ for all $g$,
 more precisely, if $\kappa|_g$ is a smooth $(1,2)$-tensor on $\Tt G$.
@@ -2973,8 +3037,8 @@ For the affine connection on $G$ given by the $(1,2)$-tensor $\kappa|_g$, we cal
 		g\,,\  
 		\Dt Y^\mathfrak{g}|_{g}\cdot X|_g
 		+ \kappa|_g(
-			Y^\mathfrak{g}|_{g},
-			\Tt R_{g}|_e^{-1}\cdot X|_g
+			X^\fg|_g,
+			Y^\fg|_{g}
 		)
 	\big)
 \end{align*}
@@ -2984,6 +3048,7 @@ the \mydef{covariant derivative} of $Y$ in the direction $X$.
 The covariant derivative associated with a linear connection can equivalently be \emph{defined} via linearity properties known from ``ordinary'' differential calculus and the Leibniz rule.
 With our definition, these now follow immediately from it.
 \begin{proposition}
+\label{th:nablaLeibniz}
 The covariant derivative $\nabla$ associated with a linear connection is an $\mathbb{R}$-bilinear map $(Y,X)\mapsto\nabla_X Y$ that, for a smooth function $f:G\rightarrow\mathbb{R}$, satisfies the following calculation rules:
 \begin{align*}
 	\nabla_{fX} Y|_g &= f(g)\,\nabla_{X}Y|_g
@@ -3001,6 +3066,95 @@ The $C^\infty$-linearity is obvious.
 The Leibniz rule of the covariant derivative follows from the ordinary product or Leibniz rule $\Dt (fY^\mathfrak{g})|_{g}\cdot X|_g=(\dt f|_g\cdot X|_g)\,Y|_g + f(g)\,\Dt Y^\mathfrak{g}|_{g}\cdot X|_g$.
 Substituting this into the definition of the covariant derivative yields the Leibniz rule for $\nabla$.
 \end{proof}
+
+\begin{example}
+\label{ex:christoffel}
+Let $U\subset G$ be an open subset and $F:U\rightarrow V\subset\mathbb{R}^n$ be a chart on $U$.
+In this chart, two vector fields $X$ and $Y$ on $G$ take the form $X^F=F_*X$, i.e., 
+\begin{align*}
+	X^F|_x &= \Tt F|_{F^{-1}(x)}\cdot X|_{F^{-1}(x)}
+\end{align*}
+for $x\in V$, and analogously $Y^F=F_*Y$.
+In the following, we derive a formula in the given chart for the covariant derivative
+\begin{align*}
+	\nabla^F_{X^F}Y^F
+	\big|_x
+	&:=
+	F_*\big(
+		\nabla_{(F^{-1})_*X^F}
+		[(F^{-1})_*Y^F]
+	\big)\big|_x
+\end{align*}
+of $Y^F$ in the direction of $X^F$.
+
+For a fixed $g\in U$, consider the linear isomorphism $\mathbb{R}^n\rightarrow\fg$ given by
+\begin{align*}
+	\rho^F|_g &=  
+		\Tt R_{g^{-1}}|_g
+		\cdot
+		\Tt F|_g^{-1} \ .
+\end{align*}
+Using this isomorphism, we express the trivialized vector field in the form
+\begin{align*}
+	Y^\mathfrak{g}|_{g}
+	&= 
+	\rho^F|_g \cdot Y^F|_{F(g)}
+\end{align*}
+as the evaluation of a bilinear map (defined on $\mathrm{Hom}(\mathbb{R}^n, \fg)\times\mathbb{R}^n$) of $\rho^F|_g$ and $Y^F|_{F(g)}$.
+For its derivative, the product rule on finite-dimensional vector spaces yields
+\begin{align*}
+	\Dt Y^\mathfrak{g}|_{g}
+	\cdot X|_g
+	&= 
+	(\Dt_{X^F|_{F(g)}}\Rho^F)|_{F(g)} \cdot Y^F|_{F(g)}
+	+
+	\rho^F|_g \cdot \Dt Y^F|_{F(g)}\cdot X^F|_{F(g)}
+	\ .
+\end{align*}
+Here, $\Rho^F = \rho^F\circ F^{-1}$ has been defined, so that
+\begin{align*}
+	\Rho^F|_x
+	&= \rho^F|_{F^{-1}(x)}
+	= \Tt R_{[F^{-1}(x)]^{-1}}
+	\big|_{F^{-1}(x)}
+	\cdot
+	\Tt F|_{F^{-1}(x)}^{-1}
+	\ .
+\end{align*}
+For the covariant derivative
+\begin{align*}
+	\nabla^F_{X^F}Y^F
+	\big|_x
+	&:=
+	F_*\big(
+		\nabla_{(F^{-1})_*X^F}
+		[(F^{-1})_*Y^F]
+	\big)\big|_x
+\end{align*}
+in the chart $F$, substituting $\Psi_1$ according to Definition~\ref{def:Psi1} gives the formula
+\begin{align*}
+	\nabla^F_{X^F}Y^F
+	\big|_x
+	&= \Dt Y^F|_{x}\cdot X^F|_{x}
+	+
+	\Gamma^F|_x(X^F|_{x}, Y^F|_{x})
+	\ .
+\end{align*}
+Therein,
+\begin{align*}
+	\Gamma^F|_x(X^F|_{x}, Y^F|_{x})
+	&= 
+	\Rho^F|_x^{-1}\cdot (\Dt_{X^F|_{x}}\Rho^F)|_{x} \cdot Y^F|_{x}
+	\nonumber\\
+	&\qquad
+	+ \Rho^F|_x^{-1}\cdot
+	\kappa|_{F^{-1}(x)}(
+			\Rho^F|_x \cdot X^F|_x,
+			\Rho^F|_x \cdot Y^F|_x
+		)
+\end{align*}
+defines the \mydef{Christoffel symbols} of the covariant derivative $\nabla$ in the given chart.
+\end{example}
 
 \subsubsection{Covariant Time Derivative}
 
@@ -3079,8 +3233,8 @@ The vector field along $\gamma$ defined by
 	\dot{\tilde{Y}}^\fg(t)
 	+
 	\kappa|_{\gamma(t)}(
-			\tilde{Y}^\mathfrak{g}(t),
-			\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t)
+			\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t),
+			\tilde{Y}^\mathfrak{g}(t)
 	)
 	)
 \end{align*}
@@ -3115,6 +3269,243 @@ By assumption, $Y(\gamma(t))=\Psi_1(\gamma(t), (Y^\fg\circ\gamma)(t))$ and $\til
 	\ .
 \end{align*}
 With this relation, the statement follows by substituting the definitions of both sides of the equation to be shown.
+\end{proof}
+
+\begin{example}
+\label{ex:christoffel_dt}
+We consider a vector field $\tilde{Y}$ along a curve $\gamma:J\rightarrow U\subset G$ in the chart considered in Example~\ref{ex:christoffel}.
+We set $\gamma^F=F\circ\gamma$ as well as $\tilde{Y}^F=F_*\tilde{Y}$ and obtain the formula
+\begin{align*}
+	\frac{\nabla^F}{\dt t'}
+	\tilde{Y}^F(t')
+	\Big|_{t'=t}
+	&=
+	\dot{\tilde{Y}}^F(t)
+	+
+	\Gamma^F|_{\gamma^F(t)}
+	(\dot{\gamma}^F(t), \tilde{Y}^F(t))
+	\ .
+\end{align*}
+for the covariant time derivative.
+\end{example}
+
+Of particular interest are vector fields along a curve that undergo no change in the sense of the connection.
+\begin{definition}
+We call a vector field $\tilde{Y}$ along a curve \mydef{parallel} (with respect to $\nabla$) if its covariant time derivative vanishes.
+\end{definition}
+With the help of parallel vector fields, tangent vectors from the tangent space at one point can be transferred along a curve into a tangent vector at another point.
+\begin{definition}
+Let $\gamma:J\rightarrow G$ be a curve and let $t_0$, $t_1\in J$ (with $t_0<t_1$) be two instants of time.
+If $\xi_{\gamma(t_0)}\in\Tt_{\gamma(t_0)}G$ is a tangent vector attached to the element $\gamma(t_0)$ and $\tilde{X}$ is a \emph{parallel} vector field along $\gamma$ with $\tilde{X}(t_0)=\xi_{\gamma(t_0)}$,
+then $\xi_{\gamma(t_1)}:=\tilde{X}(t_1)\in\Tt_{\gamma(t_1)}G$ is the tangent vector transferred by \mydef{parallel transport} from $\Tt_{\gamma(t_0)}G$ to $\Tt_{\gamma(t_1)}G$.
+\end{definition}
+\begin{proposition}
+The parallel vector field $\tilde{X}$ with $\tilde{X}(t_0)=\xi_{\gamma(t_0)}$ assumed in the preceding definition exists and is unique.
+\end{proposition}
+\begin{proof}
+The curve restricted to the \emph{compact} interval $[t_0,t_1]$ can be represented in coordinates using finitely many charts.
+Without loss of generality, we therefore assume that $\gamma$ can be studied entirely within a single chart.
+In this chart, the equation $\nabla\tilde{X}/\dt t=0$ corresponds by Example~\ref{ex:christoffel_dt} to a linear first-order differential equation whose solution $\tilde{X}$ exists and is unique for a given initial value $\tilde{X}(t_0)$.
+\end{proof}
+
+If the vector field along a curve given by the velocity $\dot{\gamma}$ is parallel with respect to a connection,
+then the observer characterized by this connection perceives no acceleration.
+\begin{definition}
+We call a curve $\gamma: J\rightarrow G$ on $G$ a {\mydef{geodesic}} if and only if its velocity field is parallel, i.e., if
+\begin{align*}
+	\frac{\nabla}{\dt t}\dot{\gamma} &= 0
+\end{align*}
+holds.
+\end{definition}
+
+\subsubsection{Torsion}
+
+In Example~\ref{ex:liebracketflow}, we investigated to what extent alternating along the flow lines of two vector fields $X$ and $Y$ fails to commute.
+A local measure of this property inherent to the vector fields is given by the Lie bracket $[X,Y]$.
+Torsion describes a similar phenomenon, but arises exclusively from the geometry defined by the connection.
+
+\begin{example}
+\label{ex:torsionMotivation}
+In this example, we consider more generally a manifold~$M$ endowed with an affine connection with covariant derivative $\nabla$.
+For the following local consideration, we assume---again after choosing a suitable chart---that $M=\mathbb{R}^n$ and that the covariant derivative is given there by
+\begin{align*}
+	\nabla_XY\big|_p
+	&= \Dt Y|_p\cdot X|_p
+	+ \Gamma|_p(X|_p, Y|_p)
+	\ ,
+\end{align*}
+cf.\ Example~\ref{ex:christoffel}.
+
+Let $p\in M$ and let $\xi_p$, $\upsilon_p\in\Tt_pM\cong\mathbb{R}^n$ be two tangent vectors attached to $p$.
+Let the point $p$ now be the starting point of two piecewise-defined curves $\gamma_1$ and $\gamma_2$:
+Starting from $\gamma_1(0)=p$, the first curve $\gamma_1$ first follows the geodesic with initial velocity $\xi_p$ for a duration $\varepsilon$, and subsequently follows for the same duration the geodesic whose initial velocity is given by the tangent vector $\upsilon_p$ transferred to $\gamma_1(\varepsilon)$ via parallel transport.
+For $\gamma_2$, the order is reversed: first for a duration $\varepsilon$ along the geodesic with initial velocity $\upsilon_p$, and then for the same duration along the geodesic whose initial velocity equals the vector $\xi_p$ parallel-transported to $\gamma_2(\varepsilon)$.
+
+By approximately solving the differential equation for geodesics, we find for the first curve
+\begin{align*}
+	\gamma_1(t)
+	&=
+	\begin{cases}
+			p 
+			+ t\,\xi_p
+			- \frac{1}{2}t^2\,\Gamma|_p(\xi_p, \xi_p)
+			+ \mathrm{O}(t^3)
+		&\ ,\quad 0\leq t \leq \varepsilon 
+		\ ,\\[1.75ex]
+			\begin{aligned}
+				&\gamma_1(\varepsilon) 
+				+ (t - \varepsilon) \,\tilde{Y}(\varepsilon)
+				\\ &\quad
+				- \frac{1}{2}(t - \varepsilon)^2\,
+					\Gamma|_{\gamma_1(\varepsilon)}
+					(\tilde{Y}(\varepsilon), \tilde{Y}(\varepsilon))
+				+ \mathrm{O}\big((t - \varepsilon)^3\big)
+			\end{aligned}
+		&\ ,\quad \varepsilon < t \leq 2\varepsilon
+		\ ,
+	\end{cases}	
+\end{align*}
+where $\tilde{Y}$ is the vector field parallel along $\gamma_1$ with $\tilde{Y}(0)=\upsilon_p$.
+For the value $\tilde{Y}(\varepsilon)$, we solve the differential equation defining parallelism for small times,
+\begin{align*}
+	\tilde{Y}(\varepsilon)
+	&= \upsilon_p -\varepsilon\,\Gamma|_p(\xi_p, \upsilon_p)
+	+ \mathrm{O}(\varepsilon^2)
+	\ .
+\end{align*}
+It follows that
+\begin{align*}
+	\gamma_1(2\varepsilon)
+	&=
+	p + \varepsilon\,(\xi_p + \upsilon_p)
+	\\
+	&\qquad
+	- \varepsilon^2\,
+	\bigg[
+		\frac{1}{2}
+		\big(
+			\Gamma|_p(\xi_p, \xi_p)
+			+
+			\Gamma|_p(\upsilon_p, \upsilon_p)
+		\big)
+		+ \Gamma|_p(\xi_p, \upsilon_p)
+	\bigg]
+	+ \mathrm{O}(\varepsilon^3)
+	\ .
+\end{align*}
+For $\gamma_2(2\varepsilon)$, we obtain an analogous formula by interchanging the roles of $\xi_p$ and $\upsilon_p$.
+Setting
+\begin{align*}
+	T|_p(\xi_p, \upsilon_p) :=
+	\Gamma|_p(\xi_p, \upsilon_p)
+	-
+	\Gamma|_p(\upsilon_p, \xi_p)	
+	\ ,
+\end{align*}
+we thus find
+\begin{align*}
+	\gamma_2(2\varepsilon)-\gamma_1(2\varepsilon)
+	&= 
+	\varepsilon^2\,T|_p(\xi_p, \upsilon_p)
+	+ \mathrm{O}(\varepsilon^3)
+	\ .
+\end{align*}
+The \emph{tensor} $T$ therefore measures locally
+\emph{to what extent alternating along two directional vectors each carried along by parallel transport fails to commute}.
+\end{example}
+
+\begin{definition}
+Let an affine connection with covariant derivative $\nabla$ be given on a Lie group $G$ (or more generally on a manifold).
+The $(1,2)$-tensor defined for $g\in G$ by
+\begin{align*}
+	T|_g(X|_g, Y|_g) 
+	&= \nabla_XY\big|_g - \nabla_YX\big|_g
+	+ [X,Y]\big|_g
+\end{align*}
+is called the \mydef{torsion} of $\nabla$.\footnotemark
+\end{definition}
+\footnotetext{The sign in front of the Lie bracket corresponds to the convention established by Definition~\ref{def:liebracket} in this paper.}
+
+The torsion $T|_g$ has thus been defined in a chart-independent manner.
+That it is indeed a tensor now follows from the fact that it is $C^{\infty}$-linear in both arguments, as follows immediately from the product rules~\ref{th:liebracketLeibniz} and~\ref{th:nablaLeibniz}.
+In a chart, as in Example~\ref{ex:torsionMotivation}, it takes the form $T|_g(X|_g, Y|_g)=\Gamma|_g(X|_g,Y|_g)-\Gamma|_g(Y|_g,X|_g)$.
+
+To specify the torsion on a Lie group equipped with an affine connection, we first compute the Lie bracket of two (not necessarily right-invariant) vector fields on $G$.
+\begin{lemma}
+Let $X$ and $Y$ be two vector fields on $G$ with trivializations $X^\fg$ and $Y^\fg$.
+Then
+\begin{align*}
+	[X, Y]|_g
+	&=
+	\Psi_1\big(g,\,
+		[X^\fg|_g, Y^\fg|_g]^\fg
+		+ \Dt X^\fg|_g\cdot Y|_g
+		- \Dt Y^\fg|_g\cdot X|_g
+	\big)
+\end{align*}
+holds.
+\end{lemma}
+\begin{proof}
+Since right-invariant vector fields induce a basis in every tangent space, every vector field can be represented as a $C^\infty$-linear combination of right-invariant vector fields.
+By the bilinearity of the Lie bracket, we therefore assume without loss of generality that the vector fields are of the form $X|_g = f_X(g)\,X_R|_g$ and $Y|_g = f_Y(g)\,Y_R|_g$,
+where $f_X$, $f_Y:G\rightarrow\mathbb{R}$ are two (smooth) functions and $X_R$ and $Y_R$ are two right-invariant vector fields with (constant) trivializations $X_R^\fg$ and $Y_R^\fg$.
+
+The product rule~\ref{th:liebracketLeibniz} now states that
+\begin{align*}
+	[f_X\,X_R, f_Y\,Y_R]\big|_g
+	&=
+	f_X(g)f_Y(g)\,[X_R, Y_R]\big|_g
+	\nonumber\\
+	&\qquad
+	+ \big(
+		\dt f_X|_g\cdot (f_Y\,Y_R)|_g
+	\big)\,X_R|_g
+	- \big(
+		\dt f_Y|_g\cdot (f_X\,X_R)|_g
+	\big)\,Y_R|_g
+	\ .
+\end{align*}
+Transforming to $\fg$ via $\Psi_1^{-1}$ yields
+\begin{align*}
+	\Psi_1^{-1}
+	\big(
+		[f_X\,X_R, f_Y\,Y_R]\big|_g
+	\big)
+	&=
+	f_X(g)f_Y(g)\,[X_R^\fg, Y_R^\fg]^\fg
+	\nonumber\\
+	&\qquad
+	+ \big(
+		\dt f_X|_g\cdot (f_Y\,Y_R)|_g
+	\big)\,X_R^\fg
+	- \big(
+		\dt f_Y|_g\cdot (f_X\,X_R)|_g
+	\big)\,Y_R^\fg
+	\ .
+\end{align*}
+Using $X_R^\fg\,\dt f_X|_g=\Dt X^\fg|_g$ and $Y_R^\fg\,\dt f_Y|_g=\Dt Y^\fg|_g$,
+the claim follows.
+\end{proof}
+
+\begin{proposition}
+For a connection on the Lie group $G$ with connector $\kappa$, the torsion at a point $g\in G$ is given by
+\begin{align*}
+	T|_g(X|_g, Y|_g)
+	&= \Psi_1(g, T^\fg|_g(X^\fg|_g, Y^\fg|_g))
+\end{align*}
+with
+\begin{align*}
+	T^\fg|_g(X^\fg|_g, Y^\fg|_g)
+	&= 
+	[X^\fg|_g, Y^\fg|_g]^\fg
+	+ \kappa|_g(X^\fg|_g, Y^\fg|_g)
+	- \kappa|_g(Y^\fg|_g, X^\fg|_g)
+	\ .
+\end{align*}
+Here, the fields marked with superscripts $\fg$ are the vector fields trivialized according to Definition~\ref{def:trivializedFields}.
+\end{proposition}
+\begin{proof}
+The claim follows immediately by substituting the definitions and applying the preceding lemma.
 \end{proof}
 
 
