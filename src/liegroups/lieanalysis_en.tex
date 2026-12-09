@@ -250,9 +250,11 @@ and
 
 Using $R_g$, we parallelize $G$
 by identifying tangent vectors $\xi_g\in\Tt_gG$ attached at a point $g\in G$ with a vector $\xi=\xi_e\in\Tt_eG$ in the tangent space at the identity element~$e$ according to\footnote{
-Following the textbook \cite{StorchWiebe2005}, we use the symbol $\Tt$ for (coordinate-free) derivatives on manifolds.
-We restrict the symbol $\Dt$ to derivatives of maps into vector spaces, in which vectors are simply differentiated component-wise after choosing a basis.
+Following the textbook \cite{StorchWiebe2005}, we use the symbol ``$\Tt$'' for (coordinate-free) derivatives on manifolds.
+We restrict the symbol ``$\Dt$'' to derivatives of maps into vector spaces, in which vectors are simply differentiated component-wise after choosing a basis.
 In particular, this includes $\mathfrak{g}=\Tt_eG$.
+--- For the derivative of a mapping $F$ at a point $g$ in the direction of a (tangent) vector $\xi_g$ or a vector field $X$, we occasionally also write $\Dt_{\xi_g} F|_g=\Dt F|_g\cdot\xi_g$ and $\Dt_{X} F|_g=\Dt F|_g\cdot X|_g$, respectively.
+We use the symbol ``$\dt$'' for derivatives of ($\mathbb{R}$-valued) functions.
 }
 \begin{align*}
 	\xi = \Tt R_g|_e^{-1}\cdot\xi_g
@@ -280,7 +282,7 @@ On $G\times\fg$, we define the map
 \end{align*}
 \end{definition}
 
-The map $\Psi_1$ is evidently a diffeomorphism,
+The map $\Psi_1$ is obviously a diffeomorphism,
 since along with $R_g$, $\Tt R_g$ is also invertible (and smooth).
 By means of $\Psi_1^{-1}$, $\Tt G$ is mapped diffeomorphically onto the trivial bundle $G\times\fg$.
 
@@ -839,7 +841,7 @@ For $\gamma_1$, we write down the Taylor expansions
 		\ .
 	\end{cases}
 \end{align*}
-It follows that
+It follows with $Y|_{\gamma_1(\varepsilon)}=Y|_{p}+\varepsilon\,\Dt Y|_p\cdot X|_p+\mathrm{O}(\varepsilon^2)$ that
 \begin{align*}
 	\gamma_1(2\varepsilon)
 	&=
@@ -3048,6 +3050,7 @@ For the affine connection on $G$ given by the $(1,2)$-tensor $\kappa|_g$, we cal
 	\big)
 \end{align*}
 the \mydef{covariant derivative} of $Y$ in the direction $X$.
+(In the following, we occasionally also denote by $\nabla$ the connection with covariant derivative~$\nabla$ itself.)
 \end{definition}
 
 The covariant derivative associated with a linear connection can equivalently be \emph{defined} via linearity properties known from ``ordinary'' differential calculus and the Leibniz rule.
@@ -3071,6 +3074,9 @@ The $C^\infty$-linearity is obvious.
 The Leibniz rule of the covariant derivative follows from the ordinary product or Leibniz rule $\Dt (fY^\mathfrak{g})|_{g}\cdot X|_g=(\dt f|_g\cdot X|_g)\,Y|_g + f(g)\,\Dt Y^\mathfrak{g}|_{g}\cdot X|_g$.
 Substituting this into the definition of the covariant derivative yields the Leibniz rule for $\nabla$.
 \end{proof}
+
+Function linearity with respect to the directional element means 
+that for a fixed vector field $Y$, the covariant derivative $\nabla Y$ is a $(1,1)$-tensor.
 
 \begin{example}
 \label{ex:christoffel}
@@ -3160,6 +3166,8 @@ Therein,
 \end{align*}
 defines the \mydef{Christoffel symbols} of the covariant derivative $\nabla$ in the given chart.
 \end{example}
+
+\subsection{Properties of Connections}
 
 \subsubsection{Covariant Time Derivative}
 
@@ -3294,6 +3302,8 @@ We set $\gamma^F=F\circ\gamma$ as well as $\tilde{Y}^F=F_*\tilde{Y}$ and obtain 
 for the covariant time derivative.
 \end{example}
 
+\subsubsection{Parallel Vector Fields}
+
 Of particular interest are vector fields along a curve that undergo no change in the sense of the connection.
 \begin{definition}
 We call a vector field $\tilde{Y}$ along a curve \mydef{parallel} (with respect to $\nabla$) if its covariant time derivative vanishes.
@@ -3415,7 +3425,7 @@ we thus find
 	+ \mathrm{O}(\varepsilon^3)
 	\ .
 \end{align*}
-The \emph{tensor} $T$ therefore measures locally
+The locally-defined $(1,2)$-tensor $T$ therefore measures locally
 \emph{to what extent alternating along two directional vectors each carried along by parallel transport fails to commute}.
 \end{example}
 
@@ -3432,9 +3442,10 @@ is called the \mydef{torsion} of $\nabla$.\footnotemark
 \footnotetext{The sign in front of the Lie bracket corresponds to the convention established by Definition~\ref{def:liebracket} in this paper.}
 
 The torsion $T|_g$ has thus been defined in a chart-independent manner.
-That it is indeed a tensor now follows from the fact that it is $C^{\infty}$-linear in both arguments, as follows immediately from the product rules~\ref{th:liebracketLeibniz} and~\ref{th:nablaLeibniz}.
-\emph{The torsion is evidently skew-symmetric, $T|_g(X|_g, Y|_g)=-T|_g(Y|_g, X|_g)$.}
-In a chart, as in Example~\ref{ex:torsionMotivation}, it takes the form $T|_g(X|_g, Y|_g)=\Gamma|_g(X|_g,Y|_g)-\Gamma|_g(Y|_g,X|_g)$.
+In a chart, one would immediately obtain the formula for $T$ derived in the preceding example.
+That the torsion is indeed a tensor now follows from the fact that it is $C^{\infty}$-linear in both arguments, as follows immediately from the product rules~\ref{th:liebracketLeibniz} and~\ref{th:nablaLeibniz}.
+\emph{The torsion is evidently skew-symmetric, $T|_g(X|_g, Y|_g)=-T|_g(Y|_g, X|_g)$}.
+If the torsion vanishes, we call the connection \mydef{torsion-free}.
 
 To specify the torsion on a Lie group equipped with an affine connection, we first compute the Lie bracket of two (not necessarily right-invariant) vector fields on $G$.
 \begin{lemma}
@@ -3493,7 +3504,8 @@ Using $X_R^\fg\,\dt f_X|_g=\Dt X^\fg|_g$ and $Y_R^\fg\,\dt f_Y|_g=\Dt Y^\fg|_g$,
 the claim follows.
 \end{proof}
 
-\begin{proposition}
+\begin{theorem}
+\label{th:lieTorsion}
 For a connection on the Lie group $G$ with connector $\kappa$, the torsion at a point $g\in G$ is given by
 \begin{align*}
 	T|_g(X|_g, Y|_g)
@@ -3509,9 +3521,225 @@ with
 	\ .
 \end{align*}
 Here, the fields marked with superscripts $\fg$ are the vector fields trivialized according to Definition~\ref{def:trivializedFields}.
-\end{proposition}
+\end{theorem}
 \begin{proof}
 The claim follows immediately by substituting the definitions and applying the preceding lemma.
+\end{proof}
+
+Torsion $T$ and connector $\kappa$ are both $(1,2)$-tensors.\footnote{
+	In contrast to Christoffel symbols, which are not tensors in general, $\kappa$ is not defined in a chart, but globally.
+	That $\kappa$ is a tensor also follows from the fact that differences of covariant derivatives are tensors and the choice $\kappa=0$ already defines a linear connection.
+}
+By adding multiples of $T^\fg$ to $\kappa$, one obtains a family of connections with the same geodesics.
+\begin{proposition}
+Let a connection $\nabla$ with connector $\kappa$ and torsion $T$ be given on a Lie group $G$.
+Let $\alpha\in\mathbb{R}$.
+For the connection $\nabla^\alpha$ with connector $\kappa^\alpha=\kappa+\alpha\,T^\fg$, the following statements hold:
+\begin{enumerate}
+\item The torsion of $\nabla^\alpha$ is $T^\alpha=(1+2\alpha)\,T$.
+\item The connections $\nabla$ and $\nabla^\alpha$ have the same geodesics.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The first statement follows from Theorem~\ref{th:lieTorsion} upon substituting $\kappa^\alpha$.
+For the second statement, we consider the geodesic equation
+\begin{align*}
+	\ddot{\gamma}^\fg(t)
+	&=
+	-\kappa|_{\gamma(t)}
+	(\dot{\gamma}^\fg(t), \dot{\gamma}^\fg(t))
+\end{align*}
+in terms of the trivialized fields $\dot{\gamma}^\fg(t)=\Tt R_{\gamma(t)}|_e^{-1}\cdot \dot{\gamma}(t)$ and $\ddot{\gamma}^\fg(t)=\dt\dot{\gamma}^\fg(t)/\dt t$.
+Adding the skew-symmetric tensor $\alpha\,T^\fg$ to the tensor $\kappa$ leaves the right-hand side of the equation unchanged.
+\end{proof}
+
+\begin{corollary}
+If a connection $\nabla$ with connector $\kappa$ on a Lie group $G$ has torsion $T$, then the connection with connector $\kappa-T^\fg/2$ is torsion-free and has the same geodesics as $\nabla$.
+\end{corollary}
+
+We call the connection obtained via $\kappa-T^\fg/2$ the \mydef{symmetrization} of the connection $\nabla$.
+In a certain sense, a converse to this corollary holds, which we state here without proof:
+\emph{If two connections have the same geodesics, then their symmetrizations coincide.}
+
+\subsubsection{Curvature}
+
+To motivate the notion of curvature, we revisit in the following example the situation from Example~\ref{ex:liebracketflow},
+where we quantified the non-commutativity of alternating along the flow lines of two vector fields by means of the Lie bracket.
+
+\begin{example}
+\label{ex:curvatureMotivation}
+We consider in general a manifold $M$ on which the covariant derivative $\nabla$ is defined.
+As in Example~\ref{ex:torsionMotivation}, we assume for the following \emph{local} investigation that $M=\mathbb{R}^n$ and that the covariant derivative has the form
+\begin{align*}
+	\nabla_XY\big|_p
+	&= \Dt Y|_p\cdot X|_p
+	+ \Gamma|_p(X|_p, Y|_p)
+	\ .
+\end{align*}
+
+As in Example~\ref{ex:liebracketflow}, let $p\in M$ be the starting point of two piecewise-defined curves $\gamma_1$ and $\gamma_2$:
+The first curve $\gamma_1$ first follows the flow of the vector field $X$ for a duration $\varepsilon$ and then follows that of the vector field $Y$ for the same duration.
+For $\gamma_2$, the order is reversed.
+
+Since the curves miss each other at second order by $\varepsilon^2[X,Y]|_p$, we extend the first curve $\gamma_1$ by a third segment of the same duration $\varepsilon$ along the flow of the vector field $(\varepsilon/2)[X,Y]$, and the curve $\gamma_2$ over the same duration by a segment along the flow of the vector field $-(\varepsilon/2)[X,Y]$.
+The curves $\gamma_1$ and $\gamma_2$ constructed in this way thus meet at time $3\varepsilon$ up to deviations of order higher than two.
+
+Let $\zeta_p\in\Tt_pM\cong\mathbb{R}^n$ be a tangent vector at the point $p$.
+We transfer it via parallel transport once along $\gamma_1$ and once along $\gamma_2$, and examine to what extent this leads to different results.
+We denote by $\tilde{Z}_1$ the piecewise-smooth vector field carried along $\gamma_1$ with $\tilde{Z}_1(0)=\zeta_p$.
+For parallel transport over a single segment, parallelism yields the equation
+\begin{align*}
+	\tilde{Z}_1(t_0 + \tau)
+	&= 
+	\tilde{Z}_1(t_0)
+	-\tau\,
+	\Gamma|_{\gamma_1(t_0)}(W|_{\gamma_1(t_0)}, \tilde{Z}_1(t_0))
+	\nonumber\\
+	&\quad
+	-\frac{\tau^2}{2}
+	\Big[
+		\big(
+			\Dt_W\Gamma
+		\big)\big|_{\gamma_1(t_0)}
+		(W|_{\gamma_1(t_0)},
+		\tilde{Z}_1(t_0))
+		+ \Gamma|_{\gamma_1(t_0)}
+		(\Dt W|_{\gamma_1(t_0)}\cdot W|_{\gamma_1(t_0)},
+		\tilde{Z}_1(t_0))
+	\nonumber\\
+	&\qquad\qquad
+		- \Gamma|_{\gamma_1(t_0)}
+		(W|_{\gamma_1(t_0)}, 
+		\Gamma|_{\gamma_1(t_0)}(
+			W|_{\gamma_1(t_0)}
+			, \tilde{Z}_1(t_0))
+		)
+	\Big] + \mathrm{O}(\tau^3)
+	\ .
+\end{align*}
+We first apply this formula for $t_0=0$, $\tilde{Z}_1(0)=\zeta_p$, and $W=X$
+in order to compute $\tilde{Z}_1(\varepsilon)$.
+Here, we substitute the formulas from Example~\ref{ex:liebracketflow} for $\gamma_1$.
+Subsequently, for $t_0=\varepsilon$ and $W=Y$, we determine the value $\tilde{Z}_1(2\varepsilon)$ using the previously computed $\tilde{Z}_1(\varepsilon)$.
+Since the vector field of the third segment is already of first order in $\varepsilon$, we finally obtain $\tilde{Z}_1(3\varepsilon)=\tilde{Z}_1(2\varepsilon)-(\varepsilon^2/2)\,\Gamma|_{p}([X, Y]|_{p}, \zeta_p)+\mathrm{O}(\varepsilon^3)$.
+
+By carrying out the same steps along $\gamma_2$ for the corresponding vector field denoted by $\tilde{Z}_2$, we find
+\begin{align*}
+	\tilde{Z}_2(3\varepsilon)
+	- \tilde{Z}_1(3\varepsilon)
+	&=
+	\varepsilon^2\,
+	R|_p(X|_p, Y|_p)\cdot\zeta_p
+	+ \mathrm{O}(\varepsilon^3)
+\end{align*}
+with 
+\begin{align*}
+	R|_p(X|_p, Y|_p)\cdot\zeta_p
+	&=
+	\big(
+		\Dt_X\Gamma
+	\big)\big|_{p}
+	(Y|_{p}, \zeta_p)
+	-\big(
+		\Dt_Y\Gamma
+	\big)\big|_{p}
+	(X|_{p}, \zeta_p)
+	\nonumber\\
+	&\quad
+	+\Gamma|_{p}
+	(X|_{p}, \Gamma|_{p}(
+		Y|_{p}, \zeta_p
+	))
+	-\Gamma|_{p}
+	(Y|_{p}, \Gamma|_{p}(
+		X|_{p}, \zeta_p
+	))
+	\ .
+\end{align*}
+The locally defined $(1,3)$-tensor $R$ therefore measures
+\emph{to what extent the parallel transport of a vector along alternating flow lines of two vector fields fails to commute.}
+\end{example}
+
+\begin{definition}
+Let an affine connection with covariant derivative $\nabla$ be given on a Lie group $G$ (or more generally on a manifold).
+The $(1,3)$-tensor defined for $g\in G$ by
+\begin{align*}
+	R|_g(X|_g, Y|_g)\cdot Z|_g
+	&= 
+	\nabla_X(\nabla_YZ)\big|_g
+	-
+	\nabla_Y(\nabla_XZ)\big|_g
+	+
+	\nabla_{[X,Y]}Z\big|_g	
+\end{align*}
+is called the \mydef{curvature tensor} of $\nabla$.\footnotemark
+\end{definition}
+\footnotetext{Here too, the sign in front of the Lie bracket is adapted to the convention from Definition~\ref{def:liebracket}.}
+Like the torsion before, the curvature tensor has been defined in a chart-independent manner.
+In a chart, it takes the form derived in the preceding example.
+The $C^\infty$-linearity in all three arguments required for a tensor is obvious there as all terms depend only pointwise on the vector fields.
+\emph{For a fixed $Z|_g$, $R|_g(-, -)\cdot Z|_g$ is a skew-symmetric tensor.}
+
+\begin{theorem}
+For a connection on the Lie group $G$ with connector $\kappa$, the curvature tensor at a point $g\in G$ is given by
+\begin{align*}
+	R|_g(X|_g, Y|_g)\cdot Z|_g
+	&= \Psi_1(g, R^\fg|_g(X^\fg|_g, Y^\fg|_g)\cdot Z^\fg|_g)
+\end{align*}
+with
+\begin{align*}
+	R^\fg|_g(X^\fg|_g, Y^\fg|_g)\cdot Z^\fg|_g
+	&= 
+	(\Dt_X\kappa)|_g(Y^\fg|_g, Z^\fg|_g)
+	- (\Dt_Y\kappa)|_g(X^\fg|_g, Z^\fg|_g)
+	\nonumber\\
+	&\quad
+	+ \kappa|_g(
+		X^\fg|_g,
+		\kappa|_g(
+			Y^\fg|_g,
+			Z^\fg|_g
+	))
+	- \kappa|_g(
+		Y^\fg|_g,
+		\kappa|_g(
+			X^\fg|_g,
+			Z^\fg|_g
+	))
+	\nonumber\\
+	&\quad
+	+ \kappa|_g(
+		[X^\fg|_g, Y^\fg|_g]^\fg,
+		Z^\fg|_g
+	)
+	\ .
+\end{align*}
+Here, the fields marked with superscripts $\fg$ are the vector fields trivialized according to Definition~\ref{def:trivializedFields}.
+(Note the non-trivialized fields $X|_g=\Tt R_g|_e\cdot X^\fg|_g$ and $Y|_g=\Tt R_g|_e\cdot Y^\fg|_g$ appearing in the directional derivatives of the connector~$\kappa$.)
+\end{theorem}
+\begin{proof}
+Since $R$ is a tensor and therefore depends only on the values of the vector fields at the point $g$, we may assume without loss of generality that $X$, $Y$, and $Z$ are right-invariant.
+By assumption, all derivatives of $X^\fg$, $Y^\fg$, and $Z^\fg$ therefore vanish, and we have
+\begin{align*}
+	\nabla_YZ\big|_g
+	&= \Psi_1(g,\,\kappa|_g(Y^\fg|_g, Z^\fg|_g))
+	\ .
+\end{align*}
+It follows that
+\begin{align*}
+	\nabla_X\big(\nabla_YZ\big)\big|_g
+	&= \Psi_1\big(
+		g,\,
+		\Dt_X\,\kappa(Y^\fg, Z^\fg)\big|_g
+		+ \kappa|_g(
+			X^\fg|_g,\,
+			\kappa|_g(Y^\fg|_g, Z^\fg|_g)
+		)	
+	\big)
+	\ ,
+\end{align*}
+which, together with an analogous calculation for $-\nabla_Y(\nabla_XZ)|_g$, yields the first four summands.
+Since for right-invariant fields we furthermore have $[X,Y]|_g=\Psi_1(g,\,[X^\fg|_g,Y^\fg|_g]^\fg)$, the last term tensor follows according to the definition of the curvature.
 \end{proof}
 
 \subsection{$\nabla^+$-Connection}

@@ -245,7 +245,7 @@ und
 	\ ,\nonumber\\
 	h &\mapsto gh
 \end{align*}
-die \mydef{Rechts-} bzw.\mydef{Linksmultiplikation} mit $g$.
+die \mydef{Rechts-} bzw. \mydef{Linksmultiplikation} mit $g$.
 \end{definition}
 
 Mithilfe von $R_g$ parallelisieren wir $G$, 
@@ -254,9 +254,11 @@ indem wir an einem Punkt $g\in G$ angeheftete Tangentialvektoren $\xi_g\in\Tt_gG
 	\xi = \Tt R_g|_e^{-1}\cdot\xi_g
 \end{align*}
 identifizieren.\footnote{
-Für (koordinatenfrei geschriebene) Ableitungen auf Mannigfaltigkeiten verwenden wir, dem Lehrbuch \cite{StorchWiebe2005} folgend, das Symbol $\Tt$.
-Das Symbol $\Dt$ beschränken wir auf Ableitungen von Abbildungen in Vektorräume, in denen Vektoren nach Wahl einer Basis einfach komponentenweise abgeleitet werden.
+Für (koordinatenfrei geschriebene) Ableitungen auf Mannigfaltigkeiten verwenden wir, dem Lehrbuch \cite{StorchWiebe2005} folgend, das Symbol ``$\Tt$''.
+Das Symbol ``$\Dt$'' beschränken wir auf Ableitungen von Abbildungen in Vektorräume, in denen Vektoren nach Wahl einer Basis einfach komponentenweise abgeleitet werden.
 Dazu gehört insbesondere auch $\mathfrak{g}=\Tt_eG$.
+--- Für die Ableitung einer Abbildung $F$ an einer Stelle $g$ in Richtung eines (Tangential-)Vektors $\xi_g$ oder Vektorfeldes $X$ schreiben wir zuweilen auch $\Dt_{\xi_g} F|_g=\Dt F|_g\cdot\xi_g$ bzw. $\Dt_{X} F|_g=\Dt F|_g\cdot X|_g$.
+Das Symbol ``$\dt$'' verwenden wir für Ableitungen von ($\mathbb{R}$-wertigen) Funktionen.
 }
 Auf diese Weise wird das praktische Rechnen mit Tangentialvektoren  ausschließlich in $\Tt_eG$ erfolgen,
 wobei wir jedoch in Formeln sowie Herleitungen transparent zwischen $\Tt_eG$ und einem durch $\Tt_eG$ repräsentierten Tangentialraum $\Tt_gG$ unterscheiden wollen.
@@ -383,7 +385,7 @@ Die Ableitung einer differenzierbaren Abbildung $F:G\rightarrow G$ an einer Stel
 	\ .
 \end{align*}
 Zum praktischen Rechnen identifizieren wir mit Hilfe der mittels $\Psi_1$ realisierten Parallelisierung Urbild- und Bildraum mit $\mathfrak{g}=\Tt_eG$.
-Die auf diese Weise in $\mathfrak{g}$ behandelte Ableitung bezeichnen wir mit ``$\Dt$''
+Die auf diese Weise in $\mathfrak{g}$ behandelte Ableitung bezeichnen wir mit ``$\Dt$''.
 
 \begin{definition}
 Es ist 
@@ -840,7 +842,7 @@ Für $\gamma_1$ notieren wir die Taylor-Entwicklungen
 		\ .
 	\end{cases}
 \end{align*}
-Es folgt
+Mit $Y|_{\gamma_1(\varepsilon)}=Y|_{p}+\varepsilon\,\Dt Y|_p\cdot X|_p+\mathrm{O}(\varepsilon^2)$ folgt
 \begin{align*}
 	\gamma_1(2\varepsilon)
 	&=
@@ -3040,6 +3042,7 @@ Für den durch den $(1,2)$-Tensor $\kappa|_g$ auf $G$ gegebenen affinen Zusammen
 	\big)
 \end{align*}
 definierte Vektorfeld die \mydef{kovariante Ableitung} von $Y$ in Richtung $X$.
+(Im Folgenden bezeichnen wir mit $\nabla$ gelegentlich auch den Zusammenhang mit kovarianter Ableitung~$\nabla$ selbst.)
 \end{definition}
 
 Die kovariante Ableitung zu einem linearen Zusammenhang kann äquivalent durch aus der ``gewöhnlichen'' Differenzialrechnung bekannte Linearitäts\-eigen\-schaften und die Leibnizregel \emph{definiert} werden.
@@ -3063,6 +3066,9 @@ Die $C^\infty$-Linearität ist offensichtlich.
 Die Leibnizregel der kovarianten Ableitung folgt aus der gewöhnlichen Produkt- oder Leibnizregel $\Dt (fY^\mathfrak{g})|_{g}\cdot X|_g=(\dt f|_g\cdot X|_g)\,Y|_g + f(g)\,\Dt Y^\mathfrak{g}|_{g}\cdot X|_g$.
 Einsetzen in die Definition der kovarianten Ableitung liefert die Leibnizregel für $\nabla$.
 \end{proof}
+
+Die Funktionen\-linearität bezüglich des Richtungselements bedeutet, 
+dass für ein festes Vektorfeld $Y$ die kovariante Ableitung $\nabla Y$ ein $(1,1)$-Tensor ist.
 
 \begin{example}
 \label{ex:christoffel}
@@ -3153,6 +3159,8 @@ Darin definiert
 \end{align*}
 die \mydef{Christoffelsymbole} der kovarianten Ableitung $\nabla$ in der gegebenen Karte.
 \end{example}
+
+\subsection{Eigenschaften von Zusammenhängen}
 
 \subsubsection{Kovariante Zeitableitung}
 
@@ -3288,6 +3296,8 @@ Wir setzen $\gamma^F=F\circ\gamma$ sowie $\tilde{Y}^F=F_*\tilde{Y}$ und finden f
 \end{align*}
 \end{example}
 
+\subsubsection{Parallele Vektorfelder}
+
 Von besonderem Interesse sind Vektorfelder längs einer Kurve, 
 die im Sinne des Zusammenhangs keine Änderung erfahren.
 \begin{definition}
@@ -3410,7 +3420,7 @@ so finden wir also
 	+ \mathrm{O}(\varepsilon^3)
 	\ .
 \end{align*}
-Der \emph{Tensor} $T$ misst demnach lokal,
+Der lokal definierte $(1,2)$-Tensor $T$ misst demnach lokal,
 \emph{inwiefern das abwechselnde Fortschreiten entlang zweier Richtungen, die jeweils per Paralleltransport mitgeführt werden, nicht kommutiert}.
 \end{example}
 
@@ -3427,9 +3437,10 @@ definierte $(1,2)$-Tensor heißt die \mydef{Torsion} zu $\nabla$.\footnotemark
 \footnotetext{Das Vorzeichen vor der Lie-Klammer entspricht der durch Definition~\ref{def:liebracket} in diesem Aufsatz etablierten Konvention.}
 
 Die Torsion $T|_g$ ist somit kartenunabhängig definiert worden.
-Dass sie ein Tensor ist, folgt nun daraus, dass sie in beiden Argumenten $C^{\infty}$-linear ist, wie man mit Hilfe der Produktregeln \ref{th:liebracketLeibniz} und \ref{th:nablaLeibniz} unmittelbar nachrechnet.
+In einer Karte erhielte man sofort die im vorangehenden Beispiel hergeleitete Formel für $T$.
+Dass die Torsion ein Tensor ist, folgt nun daraus, dass sie in beiden Argumenten $C^{\infty}$-linear ist, wie man mit Hilfe der Produktregeln \ref{th:liebracketLeibniz} und \ref{th:nablaLeibniz} unmittelbar nachrechnet.
 \emph{Die Torsion ist offenbar schiefsymmetrisch, $T|_g(X|_g, Y|_g)=-T|_g(Y|_g, X|_g)$}.
-In einer Karte, wie in Beispiel \ref{ex:torsionMotivation}, hat sie die Form $T|_g(X|_g, Y|_g)=\Gamma|_g(X|_g,Y|_g)-\Gamma|_g(Y|_g,X|_g)$.
+Verschwindet die Torsion, nennen wir den Zusammenhang \mydef{torsionsfrei}.
 
 Um die Torsion auf einer Lie-Gruppe mit affinem Zusammenhang angeben zu können, berechnen wir zunächst die Lie-Klammer zweier (nicht notwendigerweise rechtsinvarianter) Vektorfelder auf $G$.
 \begin{lemma}
@@ -3488,7 +3499,8 @@ Mit $X_R^\fg\,\dt f_X|_g=\Dt X^\fg|_g$ und $Y_R^\fg\,\dt f_Y|_g=\Dt Y^\fg|_g$
 folgt die Aussage.
 \end{proof}
 
-\begin{proposition}
+\begin{theorem}
+\label{th:lieTorsion}
 Für einen Zusammenhang auf der Lie-Gruppe $G$ mit Konnektor $\kappa$ ist die Torsion an einer Stelle $g\in G$ durch
 \begin{align*}
 	T|_g(X|_g, Y|_g)
@@ -3504,9 +3516,225 @@ mit
 \end{align*}
 gegeben.
 Bei den mit oberen Indizes $\fg$ markierten Feldern handelt es sich dabei um die gemäß Definition~\ref{def:trivializedFields} trivialisierten Vektorfelder.
-\end{proposition}
+\end{theorem}
 \begin{proof}
 Die Aussage folgt durch Einsetzen der Definitionen sowie Anwendung des vorangegangenen Lemmas unmittelbar.
+\end{proof}
+
+Torsion $T$ und Konnektor $\kappa$ sind beides $(1,2)$-Tensoren.\footnote{
+	$\kappa$ ist im Gegensatz zu Christoffelsymbolen, die im Allgemeinen keine Tensoren sind, nicht in einer Karte, sondern global erklärt.
+	Dass $\kappa$ ein Tensor ist, folgt auch daraus, dass Differenzen kovarianter Ableitungen Tensoren sind und die Wahl $\kappa=0$ bereits einen linearen Zusammenhang definiert.
+}
+Durch Addition von Vielfachen von $T^\fg$ zu $\kappa$ gewinnt man eine Familie von Zusammenhängen mit gleichen Geodätischen.
+\begin{proposition}
+Es sei auf einer Lie-Gruppe $G$ der Zusammenhang $\nabla$ mit Konnektor $\kappa$ und mit Torsion $T$ gegeben.
+Sei $\alpha\in\mathbb{R}$.
+Für den Zusammenhang $\nabla^\alpha$ mit Konnektor $\kappa^\alpha=\kappa+\alpha\,T^\fg$ gelten folgende Aussagen:
+\begin{enumerate}
+\item Die Torsion von $\nabla^\alpha$ ist $T^\alpha=(1+2\alpha)\,T$.
+\item Die Zusammenhänge $\nabla$ und $\nabla^\alpha$ besitzen dieselben Geodätischen.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Die erste Aussage folgt aus Satz \ref{th:lieTorsion} nach Einsetzen von $\kappa^\alpha$.
+Für die zweite Aussage betrachten wir die Geodätischen\-gleichung
+\begin{align*}
+	\ddot{\gamma}^\fg(t)
+	&=
+	-\kappa|_{\gamma(t)}
+	(\dot{\gamma}^\fg(t), \dot{\gamma}^\fg(t))
+\end{align*}
+in den trivialisierten Feldern $\dot{\gamma}^\fg(t)=\Tt R_{\gamma(t)}|_e^{-1}\cdot \dot{\gamma}(t)$ und $\ddot{\gamma}^\fg(t)=\dt\dot{\gamma}^\fg(t)/\dt t$.
+Addition des schiefsymmetrischen Tensors $\alpha\,T^\fg$ zum Tensor $\kappa$ lässt die rechte Seite der Gleichung unverändert.
+\end{proof}
+
+\begin{corollary}
+Hat auf einer Lie-Gruppe $G$ der Zusammenhang $\nabla$ mit Konnektor $\kappa$ die Torsion $T$, so ist der Zusammenhang zum Konnektor $\kappa-T^\fg/2$ torsionsfrei und besitzt die gleichen Geodätischen wie $\nabla$.
+\end{corollary}
+
+Den mittels $\kappa-T^\fg/2$ gewonnenen Zusammenhang nennen wir die \mydef{Symmetrisierung} des Zusammenhangs $\nabla$.
+Es gilt zu diesem Korollar in gewissem Sinne eine hier ohne Beweis genannte Umkehrung:
+\emph{Besitzen zwei Zusammenhänge die gleichen Geodätischen, so stimmen ihre Symmetrisierungen überein}.
+
+\subsubsection{Krümmung}
+
+Zur Motivation des Krümmungsbegriffs betrachten wir in folgendem Beispiel noch einmal die Situation aus Beispiel \ref{ex:liebracketflow},
+in dem wir die Nichtkommutativität des abwechselnden Fortschreitens längs der Flusslinien zweier Vektorfelder mittels der Lie-Klammer angegeben haben.
+
+\begin{example}
+\label{ex:curvatureMotivation}
+Wir betrachten allgemein eine Mannigfaltigkeit $M$, auf der die kovariante Ableitung $\nabla$ erklärt ist.
+Wie in Beispiel~\ref{ex:torsionMotivation} nehmen wir für die folgende \emph{lokale} Untersuchung an, dass $M=\mathbb{R}^n$ ist und die kovariante Ableitung die Form
+\begin{align*}
+	\nabla_XY\big|_p
+	&= \Dt Y|_p\cdot X|_p
+	+ \Gamma|_p(X|_p, Y|_p)
+\end{align*}
+hat.
+
+Wie in Beispiel~\ref{ex:liebracketflow} sei $p\in M$ der Anfangspunkt zweier stückweise definierter Kurven $\gamma_1$ und $\gamma_2$:
+Die erste Kurve $\gamma_1$ folge zuerst für die Dauer $\varepsilon$ dem Fluss zum Vektorfeld $X$ und danach genauso lange jenem zum Vektorfeld $Y$.
+Bei $\gamma_2$ verhalte es sich umgekehrt.
+
+Da sich die Kurven in zweiter Ordnung um $\varepsilon^2[X,Y]|_p$ verfehlen, erweitern wir die erste Kurve $\gamma_1$ um ein drittes Kurvenstück derselben Dauer $\varepsilon$ längs des Flusses zum Vektorfeld $(\varepsilon/2)[X,Y]$ und die Kurve $\gamma_2$ über die gleiche Dauer um ein Stück längs des Flusses zum Vektorfeld $-(\varepsilon/2)[X,Y]$.
+Die so konstruierten Kurven $\gamma_1$ und $\gamma_2$ treffen sich also zum Zeitpunkt $3\varepsilon$ bis auf Abweichungen von höherer als zweiter Ordnung.
+
+Sei $\zeta_p\in\Tt_pM\cong\mathbb{R}^n$ ein Tangentialvektor am Punkt $p$.
+Über Paralleltransport überführen wir ihn einmal längs $\gamma_1$ und einmal längs $\gamma_2$ und überprüfen, inwiefern dies zu unterschiedlichen Ergebnissen führt.
+Wir bezeichnen mit $\tilde{Z}_1$ das mit $\gamma_1$ mitgeführte stückweise glatte Vektorfeld mit $\tilde{Z}_1(0)=\zeta_p$.
+Für den Paralleltransport über ein einzelnes Segment liefert die Parallelität die Gleichung
+\begin{align*}
+	\tilde{Z}_1(t_0 + \tau)
+	&= 
+	\tilde{Z}_1(t_0)
+	-\tau\,
+	\Gamma|_{\gamma_1(t_0)}(W|_{\gamma_1(t_0)}, \tilde{Z}_1(t_0))
+	\nonumber\\
+	&\quad
+	-\frac{\tau^2}{2}
+	\Big[
+		\big(
+			\Dt_W\Gamma
+		\big)\big|_{\gamma_1(t_0)}
+		(W|_{\gamma_1(t_0)},
+		\tilde{Z}_1(t_0))
+		+ \Gamma|_{\gamma_1(t_0)}
+		(\Dt W|_{\gamma_1(t_0)}\cdot W|_{\gamma_1(t_0)},
+		\tilde{Z}_1(t_0))
+	\nonumber\\
+	&\qquad\qquad
+		- \Gamma|_{\gamma_1(t_0)}
+		(W|_{\gamma_1(t_0)}, 
+		\Gamma|_{\gamma_1(t_0)}(
+			W|_{\gamma_1(t_0)}
+			, \tilde{Z}_1(t_0))
+		)
+	\Big] + \mathrm{O}(\tau^3)
+	\ .
+\end{align*}
+Diese Formel wenden wir zuerst an für $t_0=0$, $\tilde{Z}_1(0)=\zeta_p$ und $W=X$,
+um $\tilde{Z}_1(\varepsilon)$ zu berechnen.
+Für $\gamma_1$ setzen wir dabei die Formeln aus Beispiel~\ref{ex:liebracketflow} ein.
+Anschließend bestimmen wir für $t_0=\varepsilon$ und $W=Y$ mit dem zuvor berechneten $\tilde{Z}_1(\varepsilon)$ den Wert $\tilde{Z}_1(2\varepsilon)$.
+Da das Vektorfeld des dritten Segments bereits von erster Ordnung in $\varepsilon$ ist, finden wir schließlich $\tilde{Z}_1(3\varepsilon)=\tilde{Z}_1(2\varepsilon)-(\varepsilon^2/2)\,\Gamma|_{p}([X, Y]|_{p}, \zeta_p)+\mathrm{O}(\varepsilon^3)$.
+
+Indem wir dieselben Schritte längs $\gamma_2$ für das entsprechend $\tilde{Z}_2$ genannte Vektorfeld durchführen, finden wir
+\begin{align*}
+	\tilde{Z}_2(3\varepsilon)
+	- \tilde{Z}_1(3\varepsilon)
+	&=
+	\varepsilon^2\,
+	R|_p(X|_p, Y|_p)\cdot\zeta_p
+	+ \mathrm{O}(\varepsilon^3)
+\end{align*}
+mit 
+\begin{align*}
+	R|_p(X|_p, Y|_p)\cdot\zeta_p
+	&=
+	\big(
+		\Dt_X\Gamma
+	\big)\big|_{p}
+	(Y|_{p}, \zeta_p)
+	-\big(
+		\Dt_Y\Gamma
+	\big)\big|_{p}
+	(X|_{p}, \zeta_p)
+	\nonumber\\
+	&\quad
+	+\Gamma|_{p}
+	(X|_{p}, \Gamma|_{p}(
+		Y|_{p}, \zeta_p
+	))
+	-\Gamma|_{p}
+	(Y|_{p}, \Gamma|_{p}(
+		X|_{p}, \zeta_p
+	))
+	\ .
+\end{align*}
+Der lokal definierte $(1,3)$-Tensor $R$ misst demnach,
+\emph{inwiefern der Paralleltransport eines Vektors längs abwechselnder Flusslinien zu zwei Vektorfeldern nicht kommutiert}.
+\end{example}
+
+\begin{definition}
+Sei auf einer Lie-Gruppe $G$ (oder allgemeiner auf einer Mannigfaltigkeit) der Zusammenhang mit kovarianter Ableitung $\nabla$ vorgegeben.
+Der für $g\in G$ durch
+\begin{align*}
+	R|_g(X|_g, Y|_g)\cdot Z|_g
+	&= 
+	\nabla_X(\nabla_YZ)\big|_g
+	-
+	\nabla_Y(\nabla_XZ)\big|_g
+	+
+	\nabla_{[X,Y]}Z\big|_g	
+\end{align*}
+definierte $(1,3)$-Tensor heißt der \mydef{Krümmungstensor} zu $\nabla$.\footnotemark
+\end{definition}
+\footnotetext{Auch hier ist das Vorzeichen vor der Lie-Klammer an die Konvention aus Definition~\ref{def:liebracket} angepasst.}
+Wie zuvor die Torsion, ist der Krümmungstensor kartenunabhängig definiert worden.
+In einer Karte hat er die in dem vorangegangenen Beispiel hergeleitete Form.
+Die für einen Tensor erforderliche Funktionenlinearität bezüglich aller drei Argumente ist dort offensichtlich, da alle Terme nur punktweise von den Vektorfeldern abhängen.
+\emph{Für festes $Z|_g$ ist $R|_g(-, -)\cdot Z|_g$ ein schiefsymmetrischer Tensor.}
+
+\begin{theorem}
+Für einen Zusammenhang auf der Lie-Gruppe $G$ mit Konnektor $\kappa$ ist der Krümmungstensor an einer Stelle $g\in G$ durch
+\begin{align*}
+	R|_g(X|_g, Y|_g)\cdot Z|_g
+	&= \Psi_1(g, R^\fg|_g(X^\fg|_g, Y^\fg|_g)\cdot Z^\fg|_g)
+\end{align*}
+mit
+\begin{align*}
+	R^\fg|_g(X^\fg|_g, Y^\fg|_g)\cdot Z^\fg|_g
+	&= 
+	(\Dt_X\kappa)|_g(Y^\fg|_g, Z^\fg|_g)
+	- (\Dt_Y\kappa)|_g(X^\fg|_g, Z^\fg|_g)
+	\nonumber\\
+	&\quad
+	+ \kappa|_g(
+		X^\fg|_g,
+		\kappa|_g(
+			Y^\fg|_g,
+			Z^\fg|_g
+	))
+	- \kappa|_g(
+		Y^\fg|_g,
+		\kappa|_g(
+			X^\fg|_g,
+			Z^\fg|_g
+	))
+	\nonumber\\
+	&\quad
+	+ \kappa|_g(
+		[X^\fg|_g, Y^\fg|_g]^\fg,
+		Z^\fg|_g
+	)
+\end{align*}
+gegeben.
+Bei den mit oberen Indizes $\fg$ markierten Feldern handelt es sich dabei um die gemäß Definition~\ref{def:trivializedFields} trivialisierten Vektorfelder.
+(Man beachte in den Richtungsableitungen des Konnektors~$\kappa$ die nicht\-trivialisierten Felder $X|_g=\Tt R_g|_e\cdot X^\fg|_g$ und $Y|_g=\Tt R_g|_e\cdot Y^\fg|_g$.)
+\end{theorem}
+\begin{proof}
+Da $R$ ein Tensor ist und es somit nur auf die Werte der Vektorfelder an der Stelle $g$ ankommt, können wir ohne Einschränkung annehmen, dass $X$, $Y$ und $Z$ rechtsinvariant sind.
+Somit verschwinden nach Annahme alle Ableitungen von $X^\fg$, $Y^\fg$ und $Z^\fg$ und es gilt
+\begin{align*}
+	\nabla_YZ\big|_g
+	&= \Psi_1(g,\,\kappa|_g(Y^\fg|_g, Z^\fg|_g))
+	\ .
+\end{align*}
+Es folgt
+\begin{align*}
+	\nabla_X\big(\nabla_YZ\big)\big|_g
+	&= \Psi_1\big(
+		g,\,
+		\Dt_X\,\kappa(Y^\fg, Z^\fg)\big|_g
+		+ \kappa|_g(
+			X^\fg|_g,\,
+			\kappa|_g(Y^\fg|_g, Z^\fg|_g)
+		)	
+	\big)
+	\ ,
+\end{align*}
+was mit analoger Rechnung für $-\nabla_Y(\nabla_XZ)|_g$ die ersten vier Summanden liefert.
+Da für rechtsinvariante Felder ferner $[X,Y]|_g=\Psi_1(g,\,[X^\fg|_g,Y^\fg|_g]^\fg)$ ist, folgt der letzte Term gemäß der Definition des Krümmungstensors.
 \end{proof}
 
 \subsection{$\nabla^+$-Zusammenhang}
