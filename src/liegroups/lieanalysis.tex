@@ -1458,6 +1458,40 @@ Es ist für $t,s\in\mathbb{R}$ und mit Hilfe von \ref{th:PhiFromExp}
 worin $X_\xi$ wiederum das rechtsinvariante Vektorfeld mit $X_\xi|_e=\xi$ bezeichnet.
 \end{proof}
 
+\begin{lemma}
+\label{th:conjugationExp}
+Sei $g\in G$ und $\xi\in\fg$.
+Dann gilt
+\begin{align*}
+	g\,\exp(\xi)\,g^{-1}
+	&= \exp(\Ad(g)\cdot\xi)
+	\ .
+\end{align*}
+\end{lemma}
+Für den Fall der Matrix\-exponential\-funktion $\exp_\mathsf{M}$ ist dieses Lemma offensichtlich.
+\begin{proof}
+Wir betrachten die Abbildung
+\begin{align*}
+	\gamma:
+	t &\mapsto g\,\exp(t\xi)\,g^{-1}
+	\ .
+\end{align*}
+Wegen $\gamma(t+s)=g\,\exp(t\xi)\,g^{-1}g\,\exp(s\xi)\,g^{-1}=\gamma(t)\gamma(s)$ definiert $\gamma$ eine Einparametergruppe.
+Mit
+\begin{align*}
+	\dot{\gamma}(0)
+	&= \Tt(L_g\circ R_{g^{-1}})\big|_e
+	\cdot\xi = \Ad(g)\cdot\xi
+\end{align*}
+erhalten wir aus $\dt\gamma(t+s)/\dt s|_{s=0}$ die gewöhnliche Differenzialgleichung
+\begin{align*}
+	\dot{\gamma}(t)
+	&= \Tt R_{\gamma(t)}|_e\cdot \Ad(g)\cdot\xi
+	\ .
+\end{align*}
+Die Abbildung $t\mapsto\exp(t\,\Ad(g)\cdot\xi)$ erfüllt dieselbe Differenzialgleichung mit dem gleichen Anfangswert $e$.
+Es folgt für $t=1$, dass $\exp(\Ad(g)\cdot\xi)=\gamma(1)$, und damit die Aussage.
+\end{proof}
 
 \begin{lemma}
 \label{th:DExp0}
@@ -1933,8 +1967,96 @@ und mit $\dot{h}_{\xi, \upsilon}(0, 1)=\Dt\exp|_{\xi}\cdot\upsilon$ schließlich
 Durch Rechtsmultiplikation folgt entsprechend die Formel für $\Tt\exp$.
 \end{proof}
 
-Mit Satz~\ref{th:DExp} können in der Folge Formeln wie jene von Baker-Campbell-Hausdorff hergeleitet werden.
-In diesem Aufsatz nutzen wir ihn für einen in der Navigation interessantes Ergebnis.
+Mit Satz~\ref{th:DExp} können Formeln wie jene von \mydef{Baker-Campbell-Hausdorff} hergeleitet werden.
+Wir geben hier nur die Terme der ersten drei Ordnungen an.
+\begin{proposition}
+Es seien $\xi$, $\upsilon\in\fg$ hinreichend nahe an $0$.
+Dann gilt
+\begin{align*}
+	\exp(\xi)\exp(\upsilon)
+	&= \exp(\zeta)
+\end{align*}
+mit
+\begin{align*}
+	\zeta = 
+		z_0(\xi,\upsilon)
+		+ z_1(\xi,\upsilon)
+		+ z_2(\xi,\upsilon)
+		+ \mathrm{O}((|\xi|+|\upsilon|)^4)
+	\ ,
+	\end{align*}
+worin
+\begin{align*}
+	z_0(\xi,\upsilon)
+	&= \xi + \upsilon
+	\ ,\nonumber\\
+	z_1(\xi,\upsilon)
+	&= \frac{1}{2}[\xi,\upsilon]^\fg
+	\ ,\nonumber\\
+	z_2(\xi,\upsilon)
+	&= \frac{1}{12}[\xi,[\xi,\upsilon]^\fg]^\fg
+	- \frac{1}{12}[\upsilon,[\xi,\upsilon]^\fg]^\fg
+	\ .
+\end{align*}
+(Die im Landau-Symbol verwendete Norm $|-|$ im endlich\-dimensionalen Vektorraum $\fg$ kann beliebig gewählt werden.)
+\end{proposition}
+\begin{proof}
+Wir fassen $\zeta$ als von $t$ abhängiges Element von $\fg$ auf, das der Gleichung
+\begin{align*}
+	\exp(t\,\xi)\exp(t\,\upsilon)
+	&= \exp(\zeta)
+\end{align*}
+genügt.
+Für $t=0$ verschwindet auch $\zeta$.
+Ableitung der linken Seite liefert nach der Produktregel
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\big(
+		\exp(t\,\xi)\exp(t\,\upsilon)
+	\big)
+	&= \Tt R_{\exp(\zeta)}|_e\cdot
+	\big(
+		\xi + \Ad(\exp(t\xi))\cdot\upsilon
+	\big)
+	\ ,
+\end{align*}
+für die rechte Seite erhalten wir mit Satz~\ref{th:DExp}
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\big(
+		\exp(\zeta)
+	\big)
+	&= \Tt R_{\exp(\zeta)}|_e\cdot
+	E(\ad(\zeta))\cdot\dot{\zeta}
+	\ .
+\end{align*}
+Mit $\Ad\circ\exp=\exp\circ\ad$ erhalten wir die Gleichung
+\begin{align*}
+	\xi + \exp(t\,\ad(\xi))\cdot\upsilon
+	&= E(\ad(\zeta))\cdot\dot{\zeta}
+	\ ,
+\end{align*}
+deren iterative Lösung gestattet, alle Terme der Formel von Baker-Campbell-Hausdorff herzuleiten.
+Setzen wir $\zeta=t\,z_0+t^2\,z_1+t^3\,z_2+\mathrm{O}(t^4)$ und entwickeln beide Seiten der Gleichung bis zur quadratischen Ordnung in $t$, erhalten wir
+\begin{align*}
+	\xi
+	+ \upsilon
+	+ t\,[\xi,\upsilon]^\fg
+	+ \frac{1}{2}t^2\,[\xi,[\xi,\upsilon]^\fg]^\fg
+	&= z_0 
+	+ 2t\,z_1 
+	+ t^2\big(
+		3z_2 + \frac{1}{2}[z_0,z_1]^\fg
+	\big)
+	+ \mathrm{O}(t^3)
+	\ .
+\end{align*}
+Durch Koeffizientenvergleich erhalten wir die zu zeigenden Ausdrücke nacheinander für $z_0$, $z_1$ und $z_2$.
+\end{proof}
+
+\subsubsection{Magnus-Entwicklung}
+
+Die Ableitung der Exponentialfunktion nach Satz~\ref{th:DExp} nutzen wir in diesem Abschnitt für ein in der Navigation (und auch in der Quantenmechanik) interessantes Ergebnis \cite{Magnus1954}.
 \begin{example}
 \label{ex:coning1}
 Wir betrachten die bereits in Beispiel \ref{ex:attitude_error} behandelte Kinematik der Lage $C\in\SO(3)$.
@@ -3754,15 +3876,25 @@ Da für rechtsinvariante Felder ferner $[X,Y]|_g=\Psi_1(g,\,[X^\fg|_g,Y^\fg|_g]^
 
 \begin{thebibliography}{9}
 
-\bibitem{Gallot2005}
-Sylvestre Gallot, Dominique Hulin, Jacques Lafontaine:
-\textit{Riemannian Geometry}.
-3rd Edition, Universitext, Springer, Berlin/Heidelberg, 2005.
+%\bibitem{Gallot2005}
+%Sylvestre Gallot, Dominique Hulin, Jacques Lafontaine:
+%\textit{Riemannian Geometry}.
+%3rd Edition, Universitext, Springer, Berlin/Heidelberg, 2005.
 
 \bibitem{StorchWiebe2005}
 Uwe Storch, Hartmut Wiebe:
 \textit{Lehrbuch der Mathematik, Band 4: Analysis auf Mannigfaltigkeiten -- Funktionentheorie -- Funktionalanalysis}.
 Spektrum Akademischer Verlag, Heidelberg, 2005.
+
+\bibitem{Magnus1954}
+W.~Magnus,
+\emph{On the exponential solution of differential equations for a linear operator},
+Communications on Pure and Applied Mathematics \textbf{7} (1954), 649--673.
+
+\bibitem{CartanSchouten1926}
+\'{E}.~Cartan and J.~A.~Schouten,
+\emph{On the geometry of the group-manifold of simple and semi-simple groups},
+Proceedings of the Koninklijke Akademie van Wetenschappen te Amsterdam \textbf{29} (1926), 803--815.
 
 \end{thebibliography}
 

@@ -1458,6 +1458,40 @@ For $t,s\in\mathbb{R}$, using \ref{th:PhiFromExp}, we have
 where $X_\xi$ again denotes the right-invariant vector field with $X_\xi|_e=\xi$.
 \end{proof}
 
+\begin{lemma}
+\label{th:conjugationExp}
+Let $g\in G$ and $\xi\in\fg$.
+Then
+\begin{align*}
+	g\,\exp(\xi)\,g^{-1}
+	&= \exp(\Ad(g)\cdot\xi)
+	\ .
+\end{align*}
+\end{lemma}
+For the matrix exponential $\exp_\mathsf{M}$, this lemma is evident.
+\begin{proof}
+We consider the map
+\begin{align*}
+	\gamma:
+	t &\mapsto g\,\exp(t\xi)\,g^{-1}
+	\ .
+\end{align*}
+Because $\gamma(t+s)=g\,\exp(t\xi)\,g^{-1}g\,\exp(s\xi)\,g^{-1}=\gamma(t)\gamma(s)$, $\gamma$ defines a one-parameter subgroup.
+With
+\begin{align*}
+	\dot{\gamma}(0)
+	&= \Tt(L_g\circ R_{g^{-1}})\big|_e
+	\cdot\xi = \Ad(g)\cdot\xi
+\end{align*}
+we obtain from $\dt\gamma(t+s)/\dt s|_{s=0}$ the ordinary differential equation
+\begin{align*}
+	\dot{\gamma}(t)
+	&= \Tt R_{\gamma(t)}|_e\cdot \Ad(g)\cdot\xi
+	\ .
+\end{align*}
+The map $t\mapsto\exp(t\,\Ad(g)\cdot\xi)$ satisfies the same differential equation with the same initial value $e$.
+For $t=1$, it follows that $\exp(\Ad(g)\cdot\xi)=\gamma(1)$, and hence the claim.
+\end{proof}
 
 \begin{lemma}
 \label{th:DExp0}
@@ -1934,8 +1968,96 @@ and with $\dot{h}_{\xi, \upsilon}(0, 1)=\Dt\exp|_{\xi}\cdot\upsilon$, we finally
 By right multiplication, the formula for $\Tt\exp$ follows accordingly.
 \end{proof}
 
-With Theorem~\ref{th:DExp}, formulas such as the Baker--Campbell--Hausdorff formula can subsequently be derived.
-In this paper, we use it for a result of interest in navigation.
+Theorem~\ref{th:DExp} allows us to derive formulas such as the \mydef{Baker--Campbell--Hausdorff formula}.
+Here we state only the terms up to third order.
+\begin{proposition}
+Let $\xi$, $\upsilon\in\fg$ be sufficiently close to $0$.
+Then
+\begin{align*}
+	\exp(\xi)\exp(\upsilon)
+	&= \exp(\zeta)
+\end{align*}
+with
+\begin{align*}
+	\zeta = 
+		z_0(\xi,\upsilon)
+		+ z_1(\xi,\upsilon)
+		+ z_2(\xi,\upsilon)
+		+ \mathrm{O}((|\xi|+|\upsilon|)^4)
+	\ ,
+	\end{align*}
+where
+\begin{align*}
+	z_0(\xi,\upsilon)
+	&= \xi + \upsilon
+	\ ,\nonumber\\
+	z_1(\xi,\upsilon)
+	&= \frac{1}{2}[\xi,\upsilon]^\fg
+	\ ,\nonumber\\
+	z_2(\xi,\upsilon)
+	&= \frac{1}{12}[\xi,[\xi,\upsilon]^\fg]^\fg
+	- \frac{1}{12}[\upsilon,[\xi,\upsilon]^\fg]^\fg
+	\ .
+\end{align*}
+(The norm $|-|$ used in the Landau symbol on the finite-dimensional vector space $\fg$ may be chosen arbitrarily.)
+\end{proposition}
+\begin{proof}
+We regard $\zeta$ as a $t$-dependent element of $\fg$ satisfying the equation
+\begin{align*}
+	\exp(t\,\xi)\exp(t\,\upsilon)
+	&= \exp(\zeta)
+\end{align*}
+for sufficiently small $t$.
+For $t=0$, $\zeta$ vanishes as well.
+Differentiating the left-hand side via the product rule yields
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\big(
+		\exp(t\,\xi)\exp(t\,\upsilon)
+	\big)
+	&= \Tt R_{\exp(\zeta)}|_e\cdot
+	\big(
+		\xi + \Ad(\exp(t\xi))\cdot\upsilon
+	\big)
+	\ ,
+\end{align*}
+whereas for the right-hand side we obtain from Theorem~\ref{th:DExp} that
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\big(
+		\exp(\zeta)
+	\big)
+	&= \Tt R_{\exp(\zeta)}|_e\cdot
+	E(\ad(\zeta))\cdot\dot{\zeta}
+	\ .
+\end{align*}
+Using $\Ad\circ\exp=\exp\circ\ad$, we obtain the equation
+\begin{align*}
+	\xi + \exp(t\,\ad(\xi))\cdot\upsilon
+	&= E(\ad(\zeta))\cdot\dot{\zeta}
+	\ ,
+\end{align*}
+whose iterative solution makes it possible to derive all terms of the Baker--Campbell--Hausdorff formula.
+Substituting $\zeta=t\,z_0+t^2\,z_1+t^3\,z_2+\mathrm{O}(t^4)$ and expanding both sides of the equation up to quadratic order in $t$, we obtain
+\begin{align*}
+	\xi
+	+ \upsilon
+	+ t\,[\xi,\upsilon]^\fg
+	+ \frac{1}{2}t^2\,[\xi,[\xi,\upsilon]^\fg]^\fg
+	&= z_0 
+	+ 2t\,z_1 
+	+ t^2\big(
+		3z_2 + \frac{1}{2}[z_0,z_1]^\fg
+	\big)
+	+ \mathrm{O}(t^3)
+	\ .
+\end{align*}
+Comparing coefficients successively yields the stated expressions for $z_0$, $z_1$, and $z_2$.
+\end{proof}
+
+\subsubsection{Magnus Expansion}
+
+In this section, we use the derivative of the exponential map given by Theorem~\ref{th:DExp} to derive a result of interest in navigation (and also quantum mechanics) \cite{Magnus1954}.
 \begin{example}
 \label{ex:coning1}
 We consider the kinematics of attitude $C\in\SO(3)$ already treated in Example~\ref{ex:attitude_error}.
@@ -3757,15 +3879,25 @@ Since for right-invariant fields we furthermore have $[X,Y]|_g=\Psi_1(g,\,[X^\fg
 
 \begin{thebibliography}{9}
 
-\bibitem{Gallot2005}
-Sylvestre Gallot, Dominique Hulin, Jacques Lafontaine:
-\textit{Riemannian Geometry}.
-3rd Edition, Universitext, Springer, Berlin/Heidelberg, 2005.
+%\bibitem{Gallot2005}
+%Sylvestre Gallot, Dominique Hulin, Jacques Lafontaine:
+%\textit{Riemannian Geometry}.
+%3rd Edition, Universitext, Springer, Berlin/Heidelberg, 2005.
 
 \bibitem{StorchWiebe2005}
 Uwe Storch, Hartmut Wiebe:
 \textit{Lehrbuch der Mathematik, Band 4: Analysis auf Mannigfaltigkeiten -- Funktionentheorie -- Funktionalanalysis}.
 Spektrum Akademischer Verlag, Heidelberg, 2005.
+
+\bibitem{Magnus1954}
+W.~Magnus,
+\emph{On the exponential solution of differential equations for a linear operator},
+Communications on Pure and Applied Mathematics \textbf{7} (1954), 649--673.
+
+\bibitem{CartanSchouten1926}
+\'{E}.~Cartan and J.~A.~Schouten,
+\emph{On the geometry of the group-manifold of simple and semi-simple groups},
+Proceedings of the Koninklijke Akademie van Wetenschappen te Amsterdam \textbf{29} (1926), 803--815.
 
 \end{thebibliography}
 
