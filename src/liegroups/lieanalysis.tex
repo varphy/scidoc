@@ -108,6 +108,7 @@
 \newcommand{\fg}{\mathfrak{g}}
 
 \newcommand{\Tr}{\mathrm{Sp}}
+\newcommand{\expM}{\exp_\mathsf{M}}
 
 \newcommand{\cZ}{\mathcal{Z}}
 \newcommand{\cS}{\mathcal{S}}
@@ -1077,24 +1078,24 @@ und $L_{\gamma(0)}=L_{e}=\mathrm{id}$.
 
 \begin{example}
 \label{ex:flowSOn}
-Auf $\SO(n)$ für $n\geq 2$ sei die Kurve $C(t)=\exp_\mathsf{M}(tA)$ mit $A\in\fso(n)$ vorgegeben.
-$\exp_\mathsf{M}$ ist hier die durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte Matrixexponentialfunktion.\footnotemark
-Offenbar ist $C(0)=I$ und $\dot{C}(t)=A\exp_\mathsf{M}(tA)=AC(t)$. Der Ausdruck $AC(t)$ ist gleich dem Wert des durch $A$ definierten rechtsinvarianten Feld~$X_A$ an der Stelle $C(t)$.
+Auf $\SO(n)$ für $n\geq 2$ sei die Kurve $C(t)=\expM(tA)$ mit $A\in\fso(n)$ vorgegeben.
+$\expM$ ist hier die durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte Matrixexponentialfunktion.\footnotemark
+Offenbar ist $C(0)=I$ und $\dot{C}(t)=A\expM(tA)=AC(t)$. Der Ausdruck $AC(t)$ ist gleich dem Wert des durch $A$ definierten rechtsinvarianten Feld~$X_A$ an der Stelle $C(t)$.
 
 Der Fluss zu $X_A$ mit $X_A|_I=A$ hat damit die Form
 \begin{align*}
-	\Phi_{X_A}(t; Q) &= \exp_\mathsf{M}(tA)\,Q
+	\Phi_{X_A}(t; Q) &= \expM(tA)\,Q
 	\ .
 \end{align*}
 \end{example}
 \footnotetext{
-Dass $\exp_\mathsf{M}(tA)\in\SO(n)$ ist folgt aus
+Dass $\expM(tA)\in\SO(n)$ ist folgt aus
 \begin{align*}
-	\exp_\mathsf{M}(tA)[\exp_\mathsf{M}(tA)]\trans
-	&= \exp_\mathsf{M}(tA)\exp_\mathsf{M}(tA\trans)
-	= \exp_\mathsf{M}(tA)\exp_\mathsf{M}(-tA)=I
+	\expM(tA)[\expM(tA)]\trans
+	&= \expM(tA)\expM(tA\trans)
+	= \expM(tA)\expM(-tA)=I
 \end{align*}
-und daraus, dass das Vorzeichen von $\det[\exp_\mathsf{M}(tA)]$ aus Stetigkeitsgründen mit jenem von $\det[\exp_\mathsf{M}(0)]=1$ übereinstimmt.
+und daraus, dass das Vorzeichen von $\det[\expM(tA)]$ aus Stetigkeitsgründen mit jenem von $\det[\expM(0)]=1$ übereinstimmt.
 }
 
 \subsubsection{Lie-Klammer auf $\mathfrak{g}$}
@@ -1161,7 +1162,7 @@ Ihre Lie-Klammer berechnen wir nach
 Einsetzen des Flusses aus Beispiel~\ref{ex:flowSOn} gibt
 \begin{align*}
 	[\Phi_{X_{A_1}}(t)]_* X_{A_2}
-	&= \exp_\mathsf{M}(tA_1)\,A_2\,\exp_\mathsf{M}(-tA_1)
+	&= \expM(tA_1)\,A_2\,\expM(-tA_1)
 	\ ,
 \end{align*}
 woraus nach Ableiten an der Stelle $t=0$ folgt
@@ -1348,13 +1349,13 @@ Darin bezeichnet $X_\xi$ das rechtsinvariante Vektorfeld zu $\xi$.
 
 \begin{example}
 Wir betrachten wieder $\SO(n)$.
-Der Fluss eines rechtsinvarianten Vektorfelds $X_A$ zum Tangentialvektor $X_A|_I=A\in\fso(n)$ ist in Beispiel \ref{ex:flowSOn} durch $\Phi_{X_A}:(t,Q)\mapsto\exp_\mathsf{M}(tA)\,Q$ angegeben worden.
+Der Fluss eines rechtsinvarianten Vektorfelds $X_A$ zum Tangentialvektor $X_A|_I=A\in\fso(n)$ ist in Beispiel \ref{ex:flowSOn} durch $\Phi_{X_A}:(t,Q)\mapsto\expM(tA)\,Q$ angegeben worden.
 Wir finden somit für $\exp:\fso(n)\rightarrow\SO(n)$, dass
 \begin{align*}
-	\exp A &= \Phi_{X_A}(1; I) = \exp_\mathsf{M}(A)
+	\exp A &= \Phi_{X_A}(1; I) = \expM(A)
 	\ .
 \end{align*}
-Die liesche Exponentialfunktion auf $\SO(n)$ stimmt also mit der Matrixexponentialfunktion $\exp_\mathsf{M}$ überein.
+Die liesche Exponentialfunktion auf $\SO(n)$ stimmt also mit der Matrixexponentialfunktion $\expM$ überein.
 \end{example}
 
 Mit Hilfe der Exponentialabbildung kann man umgekehrt den Fluss eines \emph{rechtsinvarianten} Vektorfelds $X_\xi$ mit $\xi\in\mathfrak{g}$ übersichtlich darstellen.
@@ -1468,7 +1469,7 @@ Dann gilt
 	\ .
 \end{align*}
 \end{lemma}
-Für den Fall der Matrix\-exponential\-funktion $\exp_\mathsf{M}$ ist dieses Lemma offensichtlich.
+Für den Fall der Matrix\-exponential\-funktion $\expM$ ist dieses Lemma offensichtlich.
 \begin{proof}
 Wir betrachten die Abbildung
 \begin{align*}
@@ -1537,23 +1538,23 @@ Sei $a\in\mathbb{R}^3$ ein (Koordinaten-)Vektor, den wir mit $A\in\fso(3)$ verm�
 Mit $|a|=\sqrt{(a^x)^2+(a^y)^2+(a^z)^2}$ bezeichnen wir die standard\-euklidische Norm von $a$.
 Die \mydef{Formel von Rodrigues} besagt, dass
 \begin{align*}
-	\exp_\mathsf{M}(A)
+	\expM(A)
 	&=
 	I + \frac{\sin(|a|)}{|a|}\,A + \frac{1 - \cos(|a|)}{|a|^2}\,A^2
 	\ .
 \end{align*}
-$\exp_\mathsf{M}(A)$ beschreibt eine (rechtshändige) Rotation um den Winkel $|a|$ um die Achse $a/|a|$.\footnotemark
-Damit ist $\exp_\mathsf{M}:\fso(3)\rightarrow \SO(3)$ in jedem Fall surjektiv.
-Jedoch ist die Abbildung nicht global injektiv, weil zum Beispiel für $|a|=\pi$ die Werte $\exp_\mathsf{M}(A)$ und $\exp_\mathsf{M}(-A)$ übereinstimmen.
+$\expM(A)$ beschreibt eine (rechtshändige) Rotation um den Winkel $|a|$ um die Achse $a/|a|$.\footnotemark
+Damit ist $\expM:\fso(3)\rightarrow \SO(3)$ in jedem Fall surjektiv.
+Jedoch ist die Abbildung nicht global injektiv, weil zum Beispiel für $|a|=\pi$ die Werte $\expM(A)$ und $\expM(-A)$ übereinstimmen.
 
-Da $t\mapsto\exp_\mathsf{M}(tA)$ eine Flusslinie zum durch $A$ definierten (rechtsinvarianten) Vektorfeld ist und da sich solche Flusslinien nicht schneiden, impliziert eine Gleichheit $\exp_\mathsf{M}(A)=\exp_\mathsf{M}(B)$ mit $B=[b]_\times\in\fso(3)$, dass $A$ ein $\mathbb{R}$-Vielfaches von $B$ ist.
-Ist $|a|<\pi$ und $|b|<\pi$, impliziert die Gleichheit ihrer $\exp_\mathsf{M}$-Bilder sogar $a=b$, wie man anhand der Formel von Rodrigues unmittelbar sieht.
+Da $t\mapsto\expM(tA)$ eine Flusslinie zum durch $A$ definierten (rechtsinvarianten) Vektorfeld ist und da sich solche Flusslinien nicht schneiden, impliziert eine Gleichheit $\expM(A)=\expM(B)$ mit $B=[b]_\times\in\fso(3)$, dass $A$ ein $\mathbb{R}$-Vielfaches von $B$ ist.
+Ist $|a|<\pi$ und $|b|<\pi$, impliziert die Gleichheit ihrer $\expM$-Bilder sogar $a=b$, wie man anhand der Formel von Rodrigues unmittelbar sieht.
 
-Für $a\in\mathrm{B}^3_\pi=\{a\in\mathbb{R}^3\,|\,|a|<\pi\}$ ist also $a\mapsto\exp_\mathsf{M}([a]_\times)$ eine glatte Bijektion auf sein Bild.
-Auf $\exp_\mathsf{M}([\mathrm{B}^3_{\pi/2}]_\times)$ können wir die Umkehrung
+Für $a\in\mathrm{B}^3_\pi=\{a\in\mathbb{R}^3\,|\,|a|<\pi\}$ ist also $a\mapsto\expM([a]_\times)$ eine glatte Bijektion auf sein Bild.
+Auf $\expM([\mathrm{B}^3_{\pi/2}]_\times)$ können wir die Umkehrung
 \begin{align*}
 	\ln_\mathsf{M}:
-	\exp_\mathsf{M}([\mathrm{B}^3_{\pi/2}]_\times)
+	\expM([\mathrm{B}^3_{\pi/2}]_\times)
 	&\rightarrow \fso(3)
 	\ ,\nonumber\\
 	C 
@@ -1570,7 +1571,7 @@ Sie sind damit Normalkoordinaten von $\SO(3)$ im Sinne der Definition~\ref{def:n
 \footnotetext{
 	Für $a=\theta\,e_x$ mit $\theta>0$ finden wir etwa
 	\begin{align*}
-		\exp_\mathsf{M}([\theta\,e_x]_\times)
+		\expM([\theta\,e_x]_\times)
 		&=
 		\begin{pmatrix}
 			1 & 0 & 0 \\
@@ -1581,7 +1582,7 @@ Sie sind damit Normalkoordinaten von $\SO(3)$ im Sinne der Definition~\ref{def:n
 	\end{align*}		
 	Für ein beliebiges $a$ existieren Drehmatrizen $Q$ mit $Qa=|a|e_x$.
 	In diesem Fall ist
-	$\exp_\mathsf{M}([a]_\times)=Q\exp_\mathsf{M}(|a|[e_x]_\times)Q^{-1}$
+	$\expM([a]_\times)=Q\expM(|a|[e_x]_\times)Q^{-1}$
 	eine Drehung um die Achse $a/|a|$ um den Winkel $|a|$.
 }
 
@@ -1593,7 +1594,7 @@ Wir setzen
 	+ \frac{\sin(t|a|)}{|a|}\,A
 	+ \frac{1 - \cos(t|a|)}{|a|^2}\,A^2
 \end{align*} 
-und zeigen die Gleichheit $F(t,A)=\exp_\mathsf{M}(tA)$.
+und zeigen die Gleichheit $F(t,A)=\expM(tA)$.
 
 Für $A=[a]_\times$ folgt aus der Graßmannschen Vektorproduktidentität, dass $A^2=aa\trans - |a|^2I$.
 Daraus folgt wiederum $A^3=-|a|^2A$.
@@ -1608,7 +1609,7 @@ Es ist somit
 \end{align*}
 Denselben Ausdruck erhält man für die Ableitung $\dt F(t,A)/\dt t$.
 
-$F(t,A)$ erfüllt damit dieselbe Differenzialgleichung wie $\exp_\mathsf{M}(tA)$ und hat überdies den gleichen Anfangswert $F(0,A)=I$.
+$F(t,A)$ erfüllt damit dieselbe Differenzialgleichung wie $\expM(tA)$ und hat überdies den gleichen Anfangswert $F(0,A)=I$.
 \end{proof}
 
 \begin{definition}
@@ -1652,10 +1653,10 @@ In diesem Fall ist
 \begin{align*}
 	(\Ad\circ\exp)(A): 
 	B &\mapsto
-	\exp_\mathsf{M}(A)\,B\,\exp_\mathsf{M}(-A)
+	\expM(A)\,B\,\expM(-A)
 	= 
 	\big[	
-		\exp_\mathsf{M}(A)\,b
+		\expM(A)\,b
 	\big]_\times
 \end{align*}
 für $B=[b]_\times\in\fso(3)$ mit $b\in\mathbb{R}^3$.
@@ -1669,10 +1670,10 @@ Andererseits ist
 	\nonumber\\
 	&=
 	\big[
-		\exp_\mathsf{M}([a]_\times)\,b
+		\expM([a]_\times)\,b
 	\big]_\times
 	= \big[
-		\exp_\mathsf{M}(A)\,b
+		\expM(A)\,b
 	\big]_\times	
 	\ .
 \end{align*}
@@ -2072,7 +2073,7 @@ In der Praxis liegen die Winkelgeschwindigkeiten in Form von über einem Interva
 \end{align*}
 vor, aus denen man in erster Näherung die Lageänderung durch
 \begin{align*}
-	C(t) &\simeq C(t - \Delta t)\,\exp_\mathsf{M}([\theta(t)]_\times)
+	C(t) &\simeq C(t - \Delta t)\,\expM([\theta(t)]_\times)
 \end{align*}
 bestimmt.
 Diese Näherungsformel ist exakt für den Fall, dass $\omega$ über das Messintervall seine Richtung beibehält.
@@ -2080,7 +2081,7 @@ Rotiert diese Drehachse über das Intervall $(t-\Delta t, t)$ unterliegt die ang
 Zur Verbesserung kann man zum Winkelinkrement eine \mydef{Konusbewegungskorrektur} (\emph{Coning}-Korrektur) $\Delta\theta^c$ addieren,
 \begin{align*}
 	C(t) &\simeq C(t - \Delta t)\,
-	\exp_\mathsf{M}([\theta(t) + \Delta\theta^c(t)]_\times)
+	\expM([\theta(t) + \Delta\theta^c(t)]_\times)
 	\ .
 \end{align*}
 Die \mydef{Magnus-Entwicklung} liefert eines systematische Näherung für $\Delta\theta^c$.\footnotemark
@@ -2096,8 +2097,8 @@ Dies ist heutzutage zunehmend der Fall.
 Sei $T>0$ die Länge eines Intervalls und $\Omega: (0,T)\rightarrow\fso(n)$ eine glatte Kurve.
 Die Differenzialgleichung 
 \begin{align*}
-	\frac{\dt}{\dt t}\exp_\mathsf{M}(\Theta)
-	&= \exp_\mathsf{M}(\Theta)\,\Omega
+	\frac{\dt}{\dt t}\expM(\Theta)
+	&= \expM(\Theta)\,\Omega
 \end{align*}
 für die $\fso(n)$-wertige Abbildung $t\mapsto\Theta(t)$ lässt sich in der Form
 \begin{align*}
@@ -2112,20 +2113,20 @@ Wir bemerken, dass das obige Lemma für alle (Matrix-)Lie-Gruppen und ihre Lie-A
 \begin{proof}
 Durchführen der Ableitung liefert mit Satz~\ref{th:DExp}
 \begin{align*}
-	\frac{\dt}{\dt t}\exp_\mathsf{M}(\Theta)
+	\frac{\dt}{\dt t}\expM(\Theta)
 	&= \Tt \exp|_\Theta\cdot\dot{\Theta}
 	= \big(
 		E(\ad(\Theta))\,\dot{\Theta}
-	\big)\,\exp_\mathsf{M}(\Theta)
+	\big)\,\expM(\Theta)
 	\ .
 \end{align*}
 Es folgt mit Satz \ref{th:AdExp}
 \begin{align*}
 	E(\ad(\Theta))\,\dot{\Theta}
 	&=
-	\exp_\mathsf{M}(\Theta)\,\Omega\,\exp_\mathsf{M}(-\Theta)
-	= \Ad(\exp_\mathsf{M}(\Theta))\,\Omega
-	= \exp_\mathsf{M}(\ad(\Theta))\,\Omega
+	\expM(\Theta)\,\Omega\,\expM(-\Theta)
+	= \Ad(\expM(\Theta))\,\Omega
+	= \expM(\ad(\Theta))\,\Omega
 \end{align*}
 und damit
 \begin{align*}
@@ -3138,6 +3139,7 @@ wobei $\kappa(g, \upsilon)$ ein glatt von $g$ und $\upsilon$ abhängiger Operato
 Im Folgenden interessieren uns nur die sogenannten affinen Zusammenhänge,
 für die $\kappa(g, \upsilon)$ für alle $g$ linear in $\upsilon$ ist.
 \begin{definition}
+\label{def:linearConnection}
 Ein Zusammenhang auf $G$ ist ein \mydef{linearer Zusammenhang}, wenn
 \begin{align*}
 	\kappa|_g(\xi, \upsilon) &:= \kappa(g, \upsilon)\cdot\xi
@@ -3149,6 +3151,7 @@ Im gegebenen Kontext des Tangentialbündels spricht man speziell von einem \myde
 Mit Hilfe des Konnektors $K$ können wir aus der in Satz~\ref{th:TY} berechneten Ableitung wiederum ein Vektorfeld gewinnen.
 Im Falle eines linearen Zusammenhangs führt dies zum Begriff der kovarianten Ableitung.
 \begin{definition}
+\label{def:covariantDerivative}
 Seien $X$ und $Y$ (mit Trivialisierung $Y^\fg$) zwei Vektorfelder auf $G$.
 Für den durch den $(1,2)$-Tensor $\kappa|_g$ auf $G$ gegebenen affinen Zusammenhang nennen wir das durch
 \begin{align*}
@@ -3798,6 +3801,7 @@ Die für einen Tensor erforderliche Funktionenlinearität bezüglich aller drei 
 \emph{Für festes $Z|_g$ ist $R|_g(-, -)\cdot Z|_g$ ein schiefsymmetrischer Tensor.}
 
 \begin{theorem}
+\label{th:lieCurvature}
 Für einen Zusammenhang auf der Lie-Gruppe $G$ mit Konnektor $\kappa$ ist der Krümmungstensor an einer Stelle $g\in G$ durch
 \begin{align*}
 	R|_g(X|_g, Y|_g)\cdot Z|_g
@@ -3860,6 +3864,160 @@ Da für rechtsinvariante Felder ferner $[X,Y]|_g=\Psi_1(g,\,[X^\fg|_g,Y^\fg|_g]^
 \end{proof}
 
 \subsection{$\nabla^+$-Zusammenhang}
+
+Als nach den Definitionen \ref{def:linearConnection} und \ref{def:covariantDerivative} naheliegendsten Zusammenhang auf einer Lie-Gruppe $G$ mag man jenen betrachten, für den der Konnektor $\kappa$ verschwindet.
+
+\begin{definition}
+Den Zusammenhang mit Konnektor $\kappa=0$ nennen wir den \mydef{Cartan-Schouten-Zusammenhang}~$\nabla^+$.
+\end{definition}
+Dass wir den Zusammenhang $\nabla^+$ und nicht etwa den Zusammenhang $\nabla^-$ als ersten konkreten Zusammenhang \cite{CartanSchouten1926} auf einer Lie-Gruppe $G$ betrachten, ist der Tatsache geschuldet, dass wir in diesem Aufsatz $G$ über rechtsinvariante Vektorfelder parallelisieren.
+
+Explizit lautet für zwei Vektorfelder $X$ und $Y$ auf $G$ die kovariante Ableitung
+\begin{align*}
+	\nabla^+_{X} Y|_g
+	&=
+	\Psi_1\big(
+		g\,,\  
+		\Dt Y^\mathfrak{g}|_{g}\cdot X|_g
+		)
+	\big)
+	\ ,
+\end{align*}
+und für ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ hat die kovariante Zeitableitung die Form
+\begin{align*}
+	\frac{\nabla}{\dt t'}
+	\tilde{Y}(t')
+	\Big|_{t'=t}
+	&:=
+	\Psi_1(
+		\gamma(t)
+	,
+	\dot{\tilde{Y}}^\fg(t)
+	)
+	\ .
+\end{align*}
+
+\begin{proposition}
+Für den Cartan-Schouten-Zusammenhang $\nabla^+$ gelten folgende Aussagen:
+\begin{enumerate}
+\item Ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ ist genau dann parallel, wenn es sich zu einem rechtsinvarianten Vektorfeld auf $G$ fortsetzen lässt, wenn es also in der Form
+\begin{align*}
+	\tilde{Y}(t) &= \Psi_1(\gamma(t),\,\upsilon)
+\end{align*}
+für ein festes $\upsilon\in\fg$ darstellbar ist.
+
+\item Die Geodätischen entsprechen den Integralkurven der rechtsinvarianten Vektorfelder.
+Eine Geodätische $\gamma:\mathbb{R}\rightarrow G$, die zum Zeitpunkt $t=0$ den Punkt $\gamma(0)=g$ mit Geschwindigkeit $\dot{\gamma}(0)=\xi$ passiert, hat die Form
+\begin{align*}
+	\gamma(t) &= \exp(t\xi)\,g
+	\ .
+\end{align*}
+Insbesondere ist $G$ bezüglich $\nabla^+$ geodätisch vollständig.
+
+\item Die Torsion ist in der Trivialisierung gleich der Lie-Klammer der trivialisierten Vektorfelder,
+\begin{align*}
+	T|_g(X|_g, Y|_g)
+	&= \Psi_1(g,\,
+	[X^\fg|_g, Y^\fg|_g]^\fg)
+	\ .
+\end{align*}
+
+\item $\nabla^+$ ist krümmungsfrei, d.~h. der Krümmungstensor verschwindet identisch, $R=0$.
+\end{enumerate}
+\end{proposition}
+Wir erinnern daran, dass ein affiner Zusammenhang genau dann \mydef{geodätisch vollständig} genannt wird, 
+wenn sich jede Geodätische auf ganz $\mathbb{R}$ fortsetzen lässt.
+\begin{proof}
+Die erste Aussage folgt daraus, dass ein Vektorfeld $\tilde{Y}$ längs einer Kurve genau dann parallel ist, wenn $\dot{\tilde{Y}}^\fg=0$, also $\tilde{Y}^\fg$ konstant gleich einem $\nu\in G$ ist.
+
+Da das Geschwindigkeitsfeld längs einer Geodätischen parallel ist, entspricht es nach der ersten Aussage einem rechtsinvarianten Vektorfeld.
+Dies zeigt den Kern der zweiten Aussage.
+Die geodätische Vollständigkeit folgt somit aus Satz~\ref{th:PhiGlobal}.
+
+Die verbleibenden Aussagen zu Torsion und Krümmung ergeben sich unmittelbar aus \ref{th:lieTorsion} und \ref{th:lieCurvature} durch Einsetzen von $\kappa=0$.
+\end{proof}
+
+\begin{example}
+Wir kehren zurück zur Geometrie der Lageschätzung in der Navigation und erweitern die Betrachtungen aus Beispiel \ref{ex:attitude_mult} im Lichte des $\nabla^+$-Zusammenhangs.
+
+Es liege zu einem Zeitpunkt $t$ die Lageschätzung $\hat{C}(t)\in\SO(3)$ vor, die von der wahren Lage $C(t)$ durch einen Schätzfehler abweicht.
+Den Lagefehler interpretieren wir, wie in Beispiel~\ref{ex:attitude_mult} erläutert, als auf der raumfesten Seite liegend --- er soll angeben, inwiefern das System, das durch unsere Schätzung als raumfestes System relativ zum körperfesten System bestimmt ist, vom tatsächlichen raumfesten System, etwa einem einem erdfesten System, abweicht.
+
+Der der Lageschätzung $\hat{C}(t)$ innewohnende Fehler muss demnach invariant bleiben unter der zeitlichen Propagation, die auf der körperfesten Seite durch Rechtsmultiplikation mit kontinuierlich gemessenen Winkelinkrementen erfolgt.
+\emph{Dies entspricht dem Paralleltransport unter $\nabla^+$.}
+Explizit stellen wir den Lagefehler durch einen (Eulerschen) Vektor $a\in\mathbb{R}^3$ bzw. durch die schiefsymmetrische Matrix $A=[a]_\times\in\fso(3)$ da.
+Ist 
+\begin{align*}
+	C(t) &= \expM([a]_\times)\,\hat{C}(t)
+	\ ,
+\end{align*}
+so bleibt $[a]_\times$ unverändert, wenn der Schätzwert $\hat{C}$ gemäß $\dot{\hat{C}}=\hat{C}\,\Omega$ mit der \emph{wahren} Winkel\-geschwindigkeit $\Omega$ propagiert wird.
+In der Tat ist
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\exp([a]_\times)
+	&=	
+	\frac{\dt}{\dt t}
+	\big(
+		C(t)\hat{C}\trans(t)
+	\big)
+	= 
+	C(t)\,\Omega(t)\,\hat{C}\trans(t)
+	+
+	C(t)\,[\hat{C}(t)\,\Omega(t)]\trans
+	= 0
+\end{align*}
+auf Grund der Schiefsymmetrie von $\Omega\in\fso(3)$.
+
+Der Paralleltransport des Lagefehlers zwischen zwei Zeitpunkten $t_0$ und $t_1$ hängt nur von Anfangspunkte $C(t_0)$ und Endpunkt $C(t_1)$.
+\emph{Dies entspricht der Krümmungsfreiheit von $\nabla^+$.}
+
+Als Geodätische, liegt es nahe, solche Kurven zu betrachten,
+deren körperfest gemessene Winkelgeschwindigkeit $\Omega$ konstant ist.
+Dieses $\Omega$ ist unabhängig von der Wahl der raumfesten Achsen und daher invariant gegenüber Linksmultiplikation.\footnotemark
+Rechnet man die körperfeste Winkelgeschwindigkeit um in das raumfeste System,
+$\Omega^\nav=C\,\Omega\, C\trans$ bzw. $\omega^\nav=C\,\omega$ für $\omega\in\mathbb{R}^3$ mit $[\omega]_\times=\Omega$, erhält die Bewegungsgleichung die Form
+\begin{align*}
+	\dot{C} &= \Omega^\nav\,C
+	\ .
+\end{align*}
+Wegen $\dot{\Omega}^\nav=C\dot{\Omega} C\trans$ ist die raumfeste Winkelgeschwindigkeit $\Omega^\nav$ genau dann konstant, wenn es die körperfeste Winkelgeschwindigkeit $\Omega$ ist.
+Dies ist physikalisch unmittelbar einleuchtend, da die Rotation um eine Achse diese Achse invariant lässt.
+Für konstantes $\Omega^\nav\in\fso(3)$ und Anfangswert $C(0)$ 
+\emph{entsprechen also die Geodätischen}
+\begin{align*}
+	\expM(t\,\Omega^\nav)\,C(0)
+\end{align*}
+\emph{zu $\nabla^+$ genau den physikalisch erwarteten Geodätischen mit konstanter körperfester Winkelgeschwindigkeit}.\footnotemark
+
+\emph{Der Zusammenhang $\nabla^+$ stellt somit hinsichtlich Paralleltransport, Geodätischer und Krümmung(sfreiheit) eine geeignete Geometrie für die Lageschätzung bereit.}
+\end{example}
+\addtocounter{footnote}{-1}\footnotetext{
+Diese Aussage entspricht der Aussage, dass die Bewegungsgleichung $\dot{C}=C\,\Omega$ unabhängig vom Startwert einer möglichen Lösung ist.
+}
+\stepcounter{footnote}\footnotetext{
+Parallelisiert man Lie-Gruppen über linksinvariante Vektorfelder, 
+so führt der triviale Konnektor $\kappa=0$ zum Cartan-Schouten-Zusammenhang $\nabla^-$. 
+Dass Kurven mit konstantem $\Omega$ jenen mit konstantem $\Omega^\nav$ entsprechen, veranschaulicht, dass $\nabla^+$ und $\nabla^-$ dieselben Geodätischen besitzen.
+}
+
+\begin{example}
+Zum Schätzwert der Lage $\hat{C}\in\SO(3)$ liege im Fehlerraum $\fso(3)$ eine Korrektur $A$ vor.
+Wir könnten diese Korrektur zunächst in diesem Fehlerraum halten und über den (trivialen) Paralleltransport für spätere Zeiten mitführen oder sie über die Exponentialabbildung $\exp=\expM$ sofort in den Schätzwert übertragen.
+Dies führt zum A-Posteriori-Schätzwert
+\begin{align*}
+	\hat{C}^{(1)} &= \expM(A)\,\hat{C}
+	\ .
+\end{align*}
+Erhält man unmittelbar nach Übertragung der Korrektur $A$ eine zweite Korrektur $B$
+
+Torsion durch $A$, $B$ mit Verweis auf CBH-Formel
+
+$\nabla^+$ gibt Torsion richtig wieder
+
+Winkelmessung fehlt noch, Korrektur soll Zustand genau um richtigen Winkel verdrehen. Ausblick auf nächsten Abschnitt
+
+\end{example}
 
 \section{Lie-Gruppen als riemannsche Mannigfaltigkeiten}
 

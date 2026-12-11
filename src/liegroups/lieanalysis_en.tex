@@ -109,6 +109,7 @@
 \newcommand{\fg}{\mathfrak{g}}
 
 \newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\expM}{\exp_\mathsf{M}}
 
 \newcommand{\cZ}{\mathcal{Z}}
 \newcommand{\cS}{\mathcal{S}}
@@ -1076,24 +1077,24 @@ and $L_{\gamma(0)}=L_{e}=\mathrm{id}$.
 
 \begin{example}
 \label{ex:flowSOn}
-On $\SO(n)$ for $n\geq 2$, consider the curve $C(t)=\exp_\mathsf{M}(tA)$ with $A\in\fso(n)$.
-Here, $\exp_\mathsf{M}$ denotes the matrix exponential defined by the power series of $x\mapsto\mathrm{e}^x$.\footnotemark
-Evidently, $C(0)=I$ and $\dot{C}(t)=A\exp_\mathsf{M}(tA)=AC(t)$. The expression $AC(t)$ equals the value of the right-invariant vector field~$X_A$ defined by $A$ at the point $C(t)$.
+On $\SO(n)$ for $n\geq 2$, consider the curve $C(t)=\expM(tA)$ with $A\in\fso(n)$.
+Here, $\expM$ denotes the matrix exponential defined by the power series of $x\mapsto\mathrm{e}^x$.\footnotemark
+Evidently, $C(0)=I$ and $\dot{C}(t)=A\expM(tA)=AC(t)$. The expression $AC(t)$ equals the value of the right-invariant vector field~$X_A$ defined by $A$ at the point $C(t)$.
 
 Thus, the flow of $X_A$ with $X_A|_I=A$ has the form
 \begin{align*}
-	\Phi_{X_A}(t; Q) &= \exp_\mathsf{M}(tA)\,Q
+	\Phi_{X_A}(t; Q) &= \expM(tA)\,Q
 	\ .
 \end{align*}
 \end{example}
 \footnotetext{
-That $\exp_\mathsf{M}(tA)\in\SO(n)$ follows from
+That $\expM(tA)\in\SO(n)$ follows from
 \begin{align*}
-	\exp_\mathsf{M}(tA)[\exp_\mathsf{M}(tA)]\trans
-	&= \exp_\mathsf{M}(tA)\exp_\mathsf{M}(tA\trans)
-	= \exp_\mathsf{M}(tA)\exp_\mathsf{M}(-tA)=I
+	\expM(tA)[\expM(tA)]\trans
+	&= \expM(tA)\expM(tA\trans)
+	= \expM(tA)\expM(-tA)=I
 \end{align*}
-and from the fact that, by continuity, the sign of $\det[\exp_\mathsf{M}(tA)]$ agrees with that of $\det[\exp_\mathsf{M}(0)]=1$.
+and from the fact that, by continuity, the sign of $\det[\expM(tA)]$ agrees with that of $\det[\expM(0)]=1$.
 }
 
 \subsubsection{Lie Bracket on $\mathfrak{g}$}
@@ -1160,7 +1161,7 @@ We compute their Lie bracket according to
 Substituting the flow from Example~\ref{ex:flowSOn} yields
 \begin{align*}
 	[\Phi_{X_{A_1}}(t)]_* X_{A_2}
-	&= \exp_\mathsf{M}(tA_1)\,A_2\,\exp_\mathsf{M}(-tA_1)
+	&= \expM(tA_1)\,A_2\,\expM(-tA_1)
 	\ ,
 \end{align*}
 from which differentiating at $t=0$ gives
@@ -1349,13 +1350,13 @@ Here, $X_\xi$ denotes the right-invariant vector field associated with $\xi$.
 
 \begin{example}
 We consider $\SO(n)$ again.
-In Example~\ref{ex:flowSOn}, the flow of a right-invariant vector field $X_A$ associated with the tangent vector $X_A|_I=A\in\fso(n)$ was given by $\Phi_{X_A}:(t,Q)\mapsto\exp_\mathsf{M}(tA)\,Q$.
+In Example~\ref{ex:flowSOn}, the flow of a right-invariant vector field $X_A$ associated with the tangent vector $X_A|_I=A\in\fso(n)$ was given by $\Phi_{X_A}:(t,Q)\mapsto\expM(tA)\,Q$.
 For $\exp:\fso(n)\rightarrow\SO(n)$, we thus find that
 \begin{align*}
-	\exp A &= \Phi_{X_A}(1; I) = \exp_\mathsf{M}(A)
+	\exp A &= \Phi_{X_A}(1; I) = \expM(A)
 	\ .
 \end{align*}
-Hence, the Lie exponential map on $\SO(n)$ coincides with the matrix exponential $\exp_\mathsf{M}$.
+Hence, the Lie exponential map on $\SO(n)$ coincides with the matrix exponential $\expM$.
 \end{example}
 
 Conversely, using the exponential map, the flow of a \emph{right-invariant} vector field $X_\xi$ with $\xi\in\mathfrak{g}$ can be represented transparently.
@@ -1468,7 +1469,7 @@ Then
 	\ .
 \end{align*}
 \end{lemma}
-For the matrix exponential $\exp_\mathsf{M}$, this lemma is evident.
+For the matrix exponential $\expM$, this lemma is evident.
 \begin{proof}
 We consider the map
 \begin{align*}
@@ -1537,23 +1538,23 @@ Let $a\in\mathbb{R}^3$ be a (coordinate) vector, which we identify with $A\in\fs
 By $|a|=\sqrt{(a^x)^2+(a^y)^2+(a^z)^2}$ we denote the standard Euclidean norm of $a$.
 \mydef{Rodrigues' formula} states that
 \begin{align*}
-	\exp_\mathsf{M}(A)
+	\expM(A)
 	&=
 	I + \frac{\sin(|a|)}{|a|}\,A + \frac{1 - \cos(|a|)}{|a|^2}\,A^2
 	\ .
 \end{align*}
-$\exp_\mathsf{M}(A)$ describes a (right-handed) rotation by the angle $|a|$ around the axis $a/|a|$.\footnotemark
-Hence, $\exp_\mathsf{M}:\fso(3)\rightarrow \SO(3)$ is in any case surjective.
-However, the map is not globally injective because, for instance, for $|a|=\pi$ the values $\exp_\mathsf{M}(A)$ and $\exp_\mathsf{M}(-A)$ coincide.
+$\expM(A)$ describes a (right-handed) rotation by the angle $|a|$ around the axis $a/|a|$.\footnotemark
+Hence, $\expM:\fso(3)\rightarrow \SO(3)$ is in any case surjective.
+However, the map is not globally injective because, for instance, for $|a|=\pi$ the values $\expM(A)$ and $\expM(-A)$ coincide.
 
-Since $t\mapsto\exp_\mathsf{M}(tA)$ is an integral curve of the (right-invariant) vector field defined by $A$ and since such integral curves do not intersect, an equality $\exp_\mathsf{M}(A)=\exp_\mathsf{M}(B)$ with $B=[b]_\times\in\fso(3)$ implies that $A$ is a real multiple of $B$.
-If $|a|<\pi$ and $|b|<\pi$, the equality of their $\exp_\mathsf{M}$-images even implies $a=b$, as can be seen directly from Rodrigues' formula.
+Since $t\mapsto\expM(tA)$ is an integral curve of the (right-invariant) vector field defined by $A$ and since such integral curves do not intersect, an equality $\expM(A)=\expM(B)$ with $B=[b]_\times\in\fso(3)$ implies that $A$ is a real multiple of $B$.
+If $|a|<\pi$ and $|b|<\pi$, the equality of their $\expM$-images even implies $a=b$, as can be seen directly from Rodrigues' formula.
 
-For $a\in\mathrm{B}^3_\pi=\{a\in\mathbb{R}^3\,|\,|a|<\pi\}$, the map $a\mapsto\exp_\mathsf{M}([a]_\times)$ is thus a smooth bijection onto its image.
-On $\exp_\mathsf{M}([\mathrm{B}^3_{\pi/2}]_\times)$, we can write down the inverse explicitly as
+For $a\in\mathrm{B}^3_\pi=\{a\in\mathbb{R}^3\,|\,|a|<\pi\}$, the map $a\mapsto\expM([a]_\times)$ is thus a smooth bijection onto its image.
+On $\expM([\mathrm{B}^3_{\pi/2}]_\times)$, we can write down the inverse explicitly as
 \begin{align*}
 	\ln_\mathsf{M}:
-	\exp_\mathsf{M}([\mathrm{B}^3_{\pi/2}]_\times)
+	\expM([\mathrm{B}^3_{\pi/2}]_\times)
 	&\rightarrow \fso(3)
 	\ ,\nonumber\\
 	C 
@@ -1570,7 +1571,7 @@ They are thus normal coordinates of $\SO(3)$ in the sense of Definition~\ref{def
 \footnotetext{
 	For $a=\theta\,e_x$ with $\theta>0$, for instance, we find
 	\begin{align*}
-		\exp_\mathsf{M}([\theta\,e_x]_\times)
+		\expM([\theta\,e_x]_\times)
 		&=
 		\begin{pmatrix}
 			1 & 0 & 0 \\
@@ -1581,7 +1582,7 @@ They are thus normal coordinates of $\SO(3)$ in the sense of Definition~\ref{def
 	\end{align*}		
 	For an arbitrary $a$, there exist rotation matrices $Q$ satisfying $Qa=|a|e_x$.
 	In this case,
-	$\exp_\mathsf{M}([a]_\times)=Q\exp_\mathsf{M}(|a|[e_x]_\times)Q^{-1}$
+	$\expM([a]_\times)=Q\expM(|a|[e_x]_\times)Q^{-1}$
 	is a rotation around the axis $a/|a|$ by the angle $|a|$.
 }
 
@@ -1593,7 +1594,7 @@ We set
 	+ \frac{\sin(t|a|)}{|a|}\,A
 	+ \frac{1 - \cos(t|a|)}{|a|^2}\,A^2
 \end{align*} 
-and show the equality $F(t,A)=\exp_\mathsf{M}(tA)$.
+and show the equality $F(t,A)=\expM(tA)$.
 
 For $A=[a]_\times$, the Grassmann vector triple product identity yields $A^2=aa\trans - |a|^2I$.
 From this, it follows in turn that $A^3=-|a|^2A$.
@@ -1608,7 +1609,7 @@ Hence,
 \end{align*}
 The same expression is obtained for the derivative $\dt F(t,A)/\dt t$.
 
-Thus, $F(t,A)$ satisfies the same differential equation as $\exp_\mathsf{M}(tA)$ and, moreover, has the same initial value $F(0,A)=I$.
+Thus, $F(t,A)$ satisfies the same differential equation as $\expM(tA)$ and, moreover, has the same initial value $F(0,A)=I$.
 \end{proof}
 
 \begin{definition}
@@ -1651,10 +1652,10 @@ In this case,
 \begin{align*}
 	(\Ad\circ\exp)(A): 
 	B &\mapsto
-	\exp_\mathsf{M}(A)\,B\,\exp_\mathsf{M}(-A)
+	\expM(A)\,B\,\expM(-A)
 	= 
 	\big[	
-		\exp_\mathsf{M}(A)\,b
+		\expM(A)\,b
 	\big]_\times
 \end{align*}
 for $B=[b]_\times\in\fso(3)$ with $b\in\mathbb{R}^3$.
@@ -1668,10 +1669,10 @@ On the other hand,
 	\nonumber\\
 	&=
 	\big[
-		\exp_\mathsf{M}([a]_\times)\,b
+		\expM([a]_\times)\,b
 	\big]_\times
 	= \big[
-		\exp_\mathsf{M}(A)\,b
+		\expM(A)\,b
 	\big]_\times	
 	\ .
 \end{align*}
@@ -2074,7 +2075,7 @@ In practice, angular velocities are available in the form of angular increments 
 \end{align*}
 from which the change in attitude is determined to first approximation by
 \begin{align*}
-	C(t) &\simeq C(t - \Delta t)\,\exp_\mathsf{M}([\theta(t)]_\times)
+	C(t) &\simeq C(t - \Delta t)\,\expM([\theta(t)]_\times)
 	\ .
 \end{align*}
 This approximation formula is exact in the case where $\omega$ maintains its direction over the measurement interval.
@@ -2082,7 +2083,7 @@ If this axis of rotation rotates over the interval $(t-\Delta t, t)$, the given 
 To improve accuracy, a \mydef{coning correction} $\Delta\theta^c$ can be added to the angular increment,
 \begin{align*}
 	C(t) &\simeq C(t - \Delta t)\,
-	\exp_\mathsf{M}([\theta(t) + \Delta\theta^c(t)]_\times)
+	\expM([\theta(t) + \Delta\theta^c(t)]_\times)
 	\ .
 \end{align*}
 The \mydef{Magnus expansion} provides a systematic approximation for $\Delta\theta^c$.\footnotemark
@@ -2098,8 +2099,8 @@ Nowadays, this is increasingly the case.
 Let $T>0$ be the length of an interval and $\Omega: (0,T)\rightarrow\fso(n)$ be a smooth curve.
 The differential equation
 \begin{align*}
-	\frac{\dt}{\dt t}\exp_\mathsf{M}(\Theta)
-	&= \exp_\mathsf{M}(\Theta)\,\Omega
+	\frac{\dt}{\dt t}\expM(\Theta)
+	&= \expM(\Theta)\,\Omega
 \end{align*}
 for the $\fso(n)$-valued map $t\mapsto\Theta(t)$ can be written in the form
 \begin{align*}
@@ -2114,20 +2115,20 @@ We note that the above lemma holds for all (matrix) Lie groups and their Lie alg
 \begin{proof}
 Carrying out the differentiation yields, via Theorem~\ref{th:DExp},
 \begin{align*}
-	\frac{\dt}{\dt t}\exp_\mathsf{M}(\Theta)
+	\frac{\dt}{\dt t}\expM(\Theta)
 	&= \Tt \exp|_\Theta\cdot\dot{\Theta}
 	= \big(
 		E(\ad(\Theta))\,\dot{\Theta}
-	\big)\,\exp_\mathsf{M}(\Theta)
+	\big)\,\expM(\Theta)
 	\ .
 \end{align*}
 It follows with Theorem~\ref{th:AdExp} that
 \begin{align*}
 	E(\ad(\Theta))\,\dot{\Theta}
 	&=
-	\exp_\mathsf{M}(\Theta)\,\Omega\,\exp_\mathsf{M}(-\Theta)
-	= \Ad(\exp_\mathsf{M}(\Theta))\,\Omega
-	= \exp_\mathsf{M}(\ad(\Theta))\,\Omega
+	\expM(\Theta)\,\Omega\,\expM(-\Theta)
+	= \Ad(\expM(\Theta))\,\Omega
+	= \expM(\ad(\Theta))\,\Omega
 \end{align*}
 and hence
 \begin{align*}
@@ -3146,6 +3147,7 @@ where $\kappa(g, \upsilon)$ is an operator on $\fg$, the \mydef{connector} of $K
 In the following, we are interested only in the so-called affine connections,
 for which $\kappa(g, \upsilon)$ is linear in $\upsilon$ for all $g$.
 \begin{definition}
+\label{def:linearConnection}
 A connection on $G$ is a \mydef{linear connection} if
 \begin{align*}
 	\kappa|_g(\xi, \upsilon) &:= \kappa(g, \upsilon)\cdot\xi
@@ -3157,6 +3159,7 @@ In the given context of the tangent bundle, one speaks specifically of an \mydef
 With the help of the connector $K$, we can in turn obtain a vector field from the derivative computed in Proposition~\ref{th:TY}.
 In the case of a linear connection, this leads to the notion of the covariant derivative.
 \begin{definition}
+\label{def:covariantDerivative}
 Let $X$ and $Y$ (with trivialization $Y^\fg$) be two vector fields on $G$.
 For the affine connection on $G$ given by the $(1,2)$-tensor $\kappa|_g$, we call the vector field defined by
 \begin{align*}
@@ -3803,6 +3806,7 @@ The $C^\infty$-linearity in all three arguments required for a tensor is obvious
 \emph{For a fixed $Z|_g$, $R|_g(-, -)\cdot Z|_g$ is a skew-symmetric tensor.}
 
 \begin{theorem}
+\label{th:lieCurvature}
 For a connection on the Lie group $G$ with connector $\kappa$, the curvature tensor at a point $g\in G$ is given by
 \begin{align*}
 	R|_g(X|_g, Y|_g)\cdot Z|_g
