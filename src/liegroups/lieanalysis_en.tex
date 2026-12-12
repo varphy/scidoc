@@ -1972,6 +1972,7 @@ By right multiplication, the formula for $\Tt\exp$ follows accordingly.
 Theorem~\ref{th:DExp} allows us to derive formulas such as the \mydef{Baker--Campbell--Hausdorff formula}.
 Here we state only the terms up to third order.
 \begin{proposition}
+\label{th:CBH}
 Let $\xi$, $\upsilon\in\fg$ be sufficiently close to $0$.
 Then
 \begin{align*}
@@ -3868,7 +3869,181 @@ which, together with an analogous calculation for $-\nabla_Y(\nabla_XZ)|_g$, yie
 Since for right-invariant fields we furthermore have $[X,Y]|_g=\Psi_1(g,\,[X^\fg|_g,Y^\fg|_g]^\fg)$, the last term tensor follows according to the definition of the curvature.
 \end{proof}
 
-\subsection{$\nabla^+$-Connection}
+\subsection{The $\nabla^+$-Connection}
+
+Following Definitions~\ref{def:linearConnection} and~\ref{def:covariantDerivative}, the most natural connection to consider on a Lie group $G$ is the one whose connector $\kappa$ vanishes.
+
+\begin{definition}
+We call the connection with connector $\kappa=0$ the \mydef{Cartan--Schouten connection}~$\nabla^+$.
+\end{definition}
+The fact that we consider the connection $\nabla^+$ rather than $\nabla^-$ as the first concrete connection \cite{CartanSchouten1926} on a Lie group $G$ is due to our parallelizing $G$ via right-invariant vector fields throughout this paper.
+
+Explicitly, for two vector fields $X$ and $Y$ on $G$, the covariant derivative reads
+\begin{align*}
+	\nabla^+_{X} Y|_g
+	&=
+	\Psi_1\big(
+		g\,,\  
+		\Dt Y^\mathfrak{g}|_{g}\cdot X|_g
+	\big)
+	\ ,
+\end{align*}
+and for a vector field $\tilde{Y}$ along a curve $\gamma$, the covariant time derivative takes the form
+\begin{align*}
+	\frac{\nabla^+}{\dt t'}
+	\tilde{Y}(t')
+	\Big|_{t'=t}
+	&:=
+	\Psi_1(
+		\gamma(t)
+	,
+	\dot{\tilde{Y}}^\fg(t)
+	)
+	\ .
+\end{align*}
+
+\begin{proposition}
+For the Cartan--Schouten connection $\nabla^+$, the following statements hold:
+\begin{enumerate}
+\item A vector field $\tilde{Y}$ along a curve $\gamma$ is parallel if and only if it can be extended to a right-invariant vector field on $G$, that is, if it can be represented in the form
+\begin{align*}
+	\tilde{Y}(t) &= \Psi_1(\gamma(t),\,\upsilon)
+\end{align*}
+for a fixed $\upsilon\in\fg$.
+
+\item The geodesics correspond to the integral curves of the right-invariant vector fields.
+A geodesic $\gamma:\mathbb{R}\rightarrow G$ passing through the point $\gamma(0)=g$ at time $t=0$ with velocity $\dot{\gamma}(0)=\Psi_1(g,\xi)$ ($\xi\in\fg$) has the form
+\begin{align*}
+	\gamma(t) &= \exp(t\xi)\,g
+	\ .
+\end{align*}
+In particular, $G$ is geodesically complete with respect to $\nabla^+$.
+
+\item In the trivialization, the torsion equals the Lie bracket of the trivialized vector fields,
+\begin{align*}
+	T^+|_g(X|_g, Y|_g)
+	&= \Psi_1(g,\,
+	[X^\fg|_g, Y^\fg|_g]^\fg)
+	\ .
+\end{align*}
+
+\item $\nabla^+$ is curvature-free, i.e., the curvature tensor vanishes identically, $R^+=0$.
+\end{enumerate}
+\end{proposition}
+Recall that an affine connection is called \mydef{geodesically complete} 
+if every geodesic can be extended to all of $\mathbb{R}$.
+\begin{proof}
+The first statement follows from the fact that a vector field $\tilde{Y}$ along a curve is parallel if and only if $\dot{\tilde{Y}}^\fg=0$, meaning that $\tilde{Y}^\fg$ is constant and equal to some $\upsilon\in\fg$.
+
+Since the velocity vector field along a geodesic is parallel, it corresponds to a right-invariant vector field by the first statement.
+This establishes the core of the second statement.
+Geodesic completeness then follows from Theorem~\ref{th:PhiGlobal}.
+
+The remaining statements on torsion and curvature follow immediately from Theorems~\ref{th:lieTorsion} and~\ref{th:lieCurvature} by setting $\kappa=0$.
+\end{proof}
+
+\begin{example}
+In this and the following examples, we return to the geometry of attitude estimation in navigation and extend the considerations of Example~\ref{ex:attitude_error} in light of the $\nabla^+$-connection.
+
+Suppose that at time $t$, an attitude estimate $\hat{C}(t)\in\SO(3)$ is available, differing from the true attitude $C(t)$ by an estimation error.
+As explained in Example~\ref{ex:attitude_error}, we interpret the attitude error as acting on the space-fixed (navigation) side---it quantifies the deviation between the frame determined by our estimate as the space-fixed frame relative to the body-fixed frame and the actual space-fixed frame, for example an Earth-fixed frame.
+
+Consequently, the error inherent in the attitude estimate $\hat{C}(t)$ must remain invariant under time propagation, which takes place on the body-fixed side via right multiplication by continuously measured angular increments.
+\emph{This corresponds to parallel transport with respect to $\nabla^+$.}
+Explicitly, we represent the attitude error by an (Euler) vector $a\in\mathbb{R}^3$ or, equivalently, by the skew-symmetric matrix $A=[a]_\times\in\fso(3)$.
+If
+\begin{align*}
+	C(t) &= \expM([a]_\times)\,\hat{C}(t)
+	\ ,
+\end{align*}
+then $[a]_\times$ remains unchanged when the estimate $\hat{C}$ is propagated according to $\dot{\hat{C}}=\hat{C}\,\Omega$ using the \emph{true} angular velocity $\Omega$.
+Indeed,
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\expM([a]_\times)
+	&=	
+	\frac{\dt}{\dt t}
+	\big(
+		C(t)\hat{C}\trans(t)
+	\big)
+	= 
+	C(t)\,\Omega(t)\,\hat{C}\trans(t)
+	+
+	C(t)\,[\hat{C}(t)\,\Omega(t)]\trans
+	= 0
+\end{align*}
+due to the skew-symmetry of $\Omega\in\fso(3)$.
+\end{example}
+
+\begin{example}
+The parallel transport of the attitude error between two times $t_0$ and $t_1$ depends only on the initial point $C(t_0)$ and the endpoint $C(t_1)$.
+\emph{This corresponds to the flatness (zero curvature) of $\nabla^+$.}
+If the curve $t\mapsto C(t)$ is closed, $C(t_1)=C(t_0)$, zero curvature implies in particular that the parallel-transported attitude error at time $t_1$ equals that at time $t_0$.\footnotemark
+This, too, matches the physically expected dynamics of the attitude error.
+\end{example}
+\footnotetext{Since $\nabla^+$ is defined via a global parallelization, its holonomy group is not only locally trivial, as implied by $R^+=0$, but globally trivial.}
+
+\begin{example}
+It is natural to regard as geodesics those curves whose body-fixed measured angular velocity $\Omega$ is constant.
+This $\Omega$ is independent of the choice of space-fixed axes and is therefore invariant under left multiplication.\footnotemark
+Transforming the body-fixed angular velocity into the space-fixed frame via $\Omega^\nav=C\,\Omega\, C\trans$ casts the equation of motion into the form
+\begin{align*}
+	\dot{C} &= \Omega^\nav\,C
+	\ .
+\end{align*}
+Since $\dot{\Omega}^\nav=C\dot{\Omega} C\trans$, the space-fixed angular velocity $\Omega^\nav$ is constant if and only if the body-fixed angular velocity $\Omega$ is constant.
+Physically, this is immediately intuitive, since rotation about an axis leaves that very axis invariant.
+For constant $\Omega^\nav\in\fso(3)$ and initial value $C(0)$,
+\emph{the geodesics}
+\begin{align*}
+	\expM(t\,\Omega^\nav)\,C(0)
+\end{align*}
+\emph{of $\nabla^+$ thus correspond precisely to the physically expected geodesics with constant body-fixed angular velocity $\Omega$}.\footnotemark
+\end{example}
+\addtocounter{footnote}{-1}\footnotetext{
+This corresponds to the statement that the equation of motion $\dot{C}=C\,\Omega$ is independent of the initial value of a solution.
+}
+\stepcounter{footnote}\footnotetext{
+If one parallelizes Lie groups via left-invariant vector fields, setting the connector to zero leads to the Cartan--Schouten connection $\nabla^-$.
+The fact that curves with constant $\Omega$ correspond to those with constant $\Omega^\nav$ illustrates that $\nabla^+$ and $\nabla^-$ share the same geodesics.
+}
+
+\begin{example}
+Suppose that for the attitude estimate $\hat{C}\in\SO(3)$, a correction $A$ is given in the error space $\fso(3)$.
+We could either keep this correction in the error space and propagate it to later times via (trivial) parallel transport, or transfer it immediately into the estimate via the exponential map $\exp=\expM$.
+This yields the a posteriori estimate
+\begin{align*}
+	\hat{C}^{(1)} &= \expM(A)\,\hat{C}
+	\ .
+\end{align*}
+In the next section, this formula will be placed on the foundation of a metric, ensuring that a correction of an angular magnitude expressed in a norm on $\fso(3)$ actually results in a rotational correction by the exact same angle on $\SO(3)$.
+
+In a navigation algorithm, alongside the correction~$A$---typically computed from a measurement via Bayes' theorem---the error space also contains the remaining uncertainty.
+Let this uncertainty be given by a zero-mean random variable $B$ taking values in $\fso(3)$.
+In this example, we regard $B$ as a second vector in the error space alongside $A$, which, however, cannot be absorbed into the estimate (precisely because its value is governed by a probability distribution).
+
+The true attitude is related to the estimate by $C=\expM(A+B)\,\hat{C}$.
+By Theorem~\ref{th:CBH}, we have
+\begin{align*}
+	C=\expM\big(
+		B 
+		+ \frac{1}{2}
+		[A, B]^{\fso(3)}
+		+
+		\mathrm{O}
+		((|A|+|B|)^3)
+	\big)
+	\,\hat{C}^{(1)}
+	\ .
+\end{align*}
+Transferring $A$ into the estimate thus induces a correction of the remaining (stochastic) error vector $B$ by half the torsion $T^+|_e(A, B)$ of the connection~$\nabla^+$.
+(As in Example~\ref{ex:torsionMotivation}, the full torsion would arise when comparing this with transferring $A$ and $B$ in the reverse order.)
+
+\emph{The torsion of the connection $\nabla^+$ thus accurately captures how error or correction vectors behave when transferred into the attitude estimate.}
+\end{example}
+
+\emph{In summary, with respect to parallel transport, geodesics, torsion, and flatness (zero curvature), the Cartan--Schouten connection $\nabla^+$ provides a suitable geometry for attitude estimation in navigation.}
+In the next section, as a final aspect, we consider the compatibility of $\nabla^+$ with the natural Riemannian metric on the attitude manifold $\SO(3)$.
 
 \section{Lie Groups as Riemannian Manifolds}
 

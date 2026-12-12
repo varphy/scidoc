@@ -1971,6 +1971,7 @@ Durch Rechtsmultiplikation folgt entsprechend die Formel für $\Tt\exp$.
 Mit Satz~\ref{th:DExp} können Formeln wie jene von \mydef{Baker-Campbell-Hausdorff} hergeleitet werden.
 Wir geben hier nur die Terme der ersten drei Ordnungen an.
 \begin{proposition}
+\label{th:CBH}
 Es seien $\xi$, $\upsilon\in\fg$ hinreichend nahe an $0$.
 Dann gilt
 \begin{align*}
@@ -3879,13 +3880,12 @@ Explizit lautet für zwei Vektorfelder $X$ und $Y$ auf $G$ die kovariante Ableit
 	\Psi_1\big(
 		g\,,\  
 		\Dt Y^\mathfrak{g}|_{g}\cdot X|_g
-		)
 	\big)
 	\ ,
 \end{align*}
 und für ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ hat die kovariante Zeitableitung die Form
 \begin{align*}
-	\frac{\nabla}{\dt t'}
+	\frac{\nabla^+}{\dt t'}
 	\tilde{Y}(t')
 	\Big|_{t'=t}
 	&:=
@@ -3907,7 +3907,7 @@ Für den Cartan-Schouten-Zusammenhang $\nabla^+$ gelten folgende Aussagen:
 für ein festes $\upsilon\in\fg$ darstellbar ist.
 
 \item Die Geodätischen entsprechen den Integralkurven der rechtsinvarianten Vektorfelder.
-Eine Geodätische $\gamma:\mathbb{R}\rightarrow G$, die zum Zeitpunkt $t=0$ den Punkt $\gamma(0)=g$ mit Geschwindigkeit $\dot{\gamma}(0)=\xi$ passiert, hat die Form
+Eine Geodätische $\gamma:\mathbb{R}\rightarrow G$, die zum Zeitpunkt $t=0$ den Punkt $\gamma(0)=g$ mit Geschwindigkeit $\dot{\gamma}(0)=\Psi_1(g,\xi)$ passiert, hat die Form
 \begin{align*}
 	\gamma(t) &= \exp(t\xi)\,g
 	\ .
@@ -3916,36 +3916,36 @@ Insbesondere ist $G$ bezüglich $\nabla^+$ geodätisch vollständig.
 
 \item Die Torsion ist in der Trivialisierung gleich der Lie-Klammer der trivialisierten Vektorfelder,
 \begin{align*}
-	T|_g(X|_g, Y|_g)
+	T^+|_g(X|_g, Y|_g)
 	&= \Psi_1(g,\,
 	[X^\fg|_g, Y^\fg|_g]^\fg)
 	\ .
 \end{align*}
 
-\item $\nabla^+$ ist krümmungsfrei, d.~h. der Krümmungstensor verschwindet identisch, $R=0$.
+\item $\nabla^+$ ist krümmungsfrei, d.~h. der Krümmungstensor verschwindet identisch, $R^+=0$.
 \end{enumerate}
 \end{proposition}
 Wir erinnern daran, dass ein affiner Zusammenhang genau dann \mydef{geodätisch vollständig} genannt wird, 
 wenn sich jede Geodätische auf ganz $\mathbb{R}$ fortsetzen lässt.
 \begin{proof}
-Die erste Aussage folgt daraus, dass ein Vektorfeld $\tilde{Y}$ längs einer Kurve genau dann parallel ist, wenn $\dot{\tilde{Y}}^\fg=0$, also $\tilde{Y}^\fg$ konstant gleich einem $\nu\in G$ ist.
+Die erste Aussage folgt daraus, dass ein Vektorfeld $\tilde{Y}$ längs einer Kurve genau dann parallel ist, wenn $\dot{\tilde{Y}}^\fg=0$, also $\tilde{Y}^\fg$ konstant gleich einem $\upsilon\in\fg$ ist.
 
 Da das Geschwindigkeitsfeld längs einer Geodätischen parallel ist, entspricht es nach der ersten Aussage einem rechtsinvarianten Vektorfeld.
 Dies zeigt den Kern der zweiten Aussage.
 Die geodätische Vollständigkeit folgt somit aus Satz~\ref{th:PhiGlobal}.
 
-Die verbleibenden Aussagen zu Torsion und Krümmung ergeben sich unmittelbar aus \ref{th:lieTorsion} und \ref{th:lieCurvature} durch Einsetzen von $\kappa=0$.
+Die verbleibenden Aussagen zu Torsion und Krümmung ergeben sich unmittelbar aus den Sätzen \ref{th:lieTorsion} und \ref{th:lieCurvature} durch Einsetzen von $\kappa=0$.
 \end{proof}
 
 \begin{example}
-Wir kehren zurück zur Geometrie der Lageschätzung in der Navigation und erweitern die Betrachtungen aus Beispiel \ref{ex:attitude_mult} im Lichte des $\nabla^+$-Zusammenhangs.
+Wir kehren in diesem und den folgenden Beispielen zurück zur Geometrie der Lageschätzung in der Navigation und erweitern die Betrachtungen aus Beispiel \ref{ex:attitude_error} im Lichte des $\nabla^+$-Zusammenhangs.
 
 Es liege zu einem Zeitpunkt $t$ die Lageschätzung $\hat{C}(t)\in\SO(3)$ vor, die von der wahren Lage $C(t)$ durch einen Schätzfehler abweicht.
-Den Lagefehler interpretieren wir, wie in Beispiel~\ref{ex:attitude_mult} erläutert, als auf der raumfesten Seite liegend --- er soll angeben, inwiefern das System, das durch unsere Schätzung als raumfestes System relativ zum körperfesten System bestimmt ist, vom tatsächlichen raumfesten System, etwa einem einem erdfesten System, abweicht.
+Den Lagefehler interpretieren wir, wie in Beispiel~\ref{ex:attitude_error} erläutert, als auf der raumfesten Seite liegend --- er soll angeben, inwiefern das System, das durch unsere Schätzung als raumfestes System relativ zum körperfesten System bestimmt ist, vom tatsächlichen raumfesten System, etwa einem erdfesten System, abweicht.
 
 Der der Lageschätzung $\hat{C}(t)$ innewohnende Fehler muss demnach invariant bleiben unter der zeitlichen Propagation, die auf der körperfesten Seite durch Rechtsmultiplikation mit kontinuierlich gemessenen Winkelinkrementen erfolgt.
 \emph{Dies entspricht dem Paralleltransport unter $\nabla^+$.}
-Explizit stellen wir den Lagefehler durch einen (Eulerschen) Vektor $a\in\mathbb{R}^3$ bzw. durch die schiefsymmetrische Matrix $A=[a]_\times\in\fso(3)$ da.
+Explizit stellen wir den Lagefehler durch einen (Eulerschen) Vektor $a\in\mathbb{R}^3$ bzw. durch die schiefsymmetrische Matrix $A=[a]_\times\in\fso(3)$ dar.
 Ist 
 \begin{align*}
 	C(t) &= \expM([a]_\times)\,\hat{C}(t)
@@ -3955,7 +3955,7 @@ so bleibt $[a]_\times$ unverändert, wenn der Schätzwert $\hat{C}$ gemäß $\do
 In der Tat ist
 \begin{align*}
 	\frac{\dt}{\dt t}
-	\exp([a]_\times)
+	\expM([a]_\times)
 	&=	
 	\frac{\dt}{\dt t}
 	\big(
@@ -3968,36 +3968,41 @@ In der Tat ist
 	= 0
 \end{align*}
 auf Grund der Schiefsymmetrie von $\Omega\in\fso(3)$.
+\end{example}
 
-Der Paralleltransport des Lagefehlers zwischen zwei Zeitpunkten $t_0$ und $t_1$ hängt nur von Anfangspunkte $C(t_0)$ und Endpunkt $C(t_1)$.
+\begin{example}
+Der Paralleltransport des Lagefehlers zwischen zwei Zeitpunkten $t_0$ und $t_1$ hängt nur von Anfangspunkt $C(t_0)$ und Endpunkt $C(t_1)$ ab.
 \emph{Dies entspricht der Krümmungsfreiheit von $\nabla^+$.}
+Handelt es sich bei der Kurve $t\mapsto C(t)$ um eine geschlossene Kurve, $C(t_1)=C(t_0)$, bedeutet Krümmungsfreiheit insbesondere, dass der parallel transportierte Lagefehler zum Zeitpunkt $t_1$ gleich jenem zum Zeitpunkt $t_0$ ist.\footnotemark
+Auch dies entspricht der physikalisch erwarteten Dynamik des Lagefehlers.
+\end{example}
+\footnotetext{Da $\nabla^+$ in einer globalen Parallelisierung definiert ist, ist die Holonomiegruppe zu $\nabla^+$ nicht nur lokal, wie durch $R^+=0$ impliziert, sondern global trivial.}
 
-Als Geodätische, liegt es nahe, solche Kurven zu betrachten,
+\begin{example}
+Es liegt nahe, als Geodätische solche Kurven zu betrachten,
 deren körperfest gemessene Winkelgeschwindigkeit $\Omega$ konstant ist.
 Dieses $\Omega$ ist unabhängig von der Wahl der raumfesten Achsen und daher invariant gegenüber Linksmultiplikation.\footnotemark
 Rechnet man die körperfeste Winkelgeschwindigkeit um in das raumfeste System,
-$\Omega^\nav=C\,\Omega\, C\trans$ bzw. $\omega^\nav=C\,\omega$ für $\omega\in\mathbb{R}^3$ mit $[\omega]_\times=\Omega$, erhält die Bewegungsgleichung die Form
+$\Omega^\nav=C\,\Omega\, C\trans$, erhält die Bewegungsgleichung die Form
 \begin{align*}
 	\dot{C} &= \Omega^\nav\,C
 	\ .
 \end{align*}
 Wegen $\dot{\Omega}^\nav=C\dot{\Omega} C\trans$ ist die raumfeste Winkelgeschwindigkeit $\Omega^\nav$ genau dann konstant, wenn es die körperfeste Winkelgeschwindigkeit $\Omega$ ist.
-Dies ist physikalisch unmittelbar einleuchtend, da die Rotation um eine Achse diese Achse invariant lässt.
+Dies ist physikalisch unmittelbar einleuchtend, da die Rotation um eine Achse eben diese Achse invariant lässt.
 Für konstantes $\Omega^\nav\in\fso(3)$ und Anfangswert $C(0)$ 
 \emph{entsprechen also die Geodätischen}
 \begin{align*}
 	\expM(t\,\Omega^\nav)\,C(0)
 \end{align*}
-\emph{zu $\nabla^+$ genau den physikalisch erwarteten Geodätischen mit konstanter körperfester Winkelgeschwindigkeit}.\footnotemark
-
-\emph{Der Zusammenhang $\nabla^+$ stellt somit hinsichtlich Paralleltransport, Geodätischer und Krümmung(sfreiheit) eine geeignete Geometrie für die Lageschätzung bereit.}
+\emph{zu $\nabla^+$ genau den physikalisch erwarteten Geodätischen mit konstanter körperfester Winkelgeschwindigkeit $\Omega$}.\footnotemark
 \end{example}
 \addtocounter{footnote}{-1}\footnotetext{
 Diese Aussage entspricht der Aussage, dass die Bewegungsgleichung $\dot{C}=C\,\Omega$ unabhängig vom Startwert einer möglichen Lösung ist.
 }
 \stepcounter{footnote}\footnotetext{
 Parallelisiert man Lie-Gruppen über linksinvariante Vektorfelder, 
-so führt der triviale Konnektor $\kappa=0$ zum Cartan-Schouten-Zusammenhang $\nabla^-$. 
+so führt die Wahl eines verschwindenden Konnektors zum Cartan-Schouten-Zusammenhang $\nabla^-$. 
 Dass Kurven mit konstantem $\Omega$ jenen mit konstantem $\Omega^\nav$ entsprechen, veranschaulicht, dass $\nabla^+$ und $\nabla^-$ dieselben Geodätischen besitzen.
 }
 
@@ -4009,15 +4014,34 @@ Dies führt zum A-Posteriori-Schätzwert
 	\hat{C}^{(1)} &= \expM(A)\,\hat{C}
 	\ .
 \end{align*}
-Erhält man unmittelbar nach Übertragung der Korrektur $A$ eine zweite Korrektur $B$
+Diese Formel wird im nächsten Abschnitt noch auf das Fundament einer Metrik gestellt, so dass sichergestellt ist, dass eine Korrektur von einer in einer Norm auf $\fso(3)$ ausgedrückten Winkellänge tatsächlich zu einer rotatorischen Korrektur desselben Winkels auf $\SO(3)$ führt.
 
-Torsion durch $A$, $B$ mit Verweis auf CBH-Formel
+In einem Navigationsalgorithmus liegt im Fehlerraum neben der --- typischerweise aus einer Messung nach dem Satz von Bayes berechneten --- Korrektur~$A$ die verbleibende Unsicherheit vor.
+Diese sei durch eine erwartungs\-wert\-freie Zufallsvariable $B$ mit Werten in $\fso(3)$ gegeben.
+In diesem Beispiel betrachten wir $B$ als neben $A$ weiteren Vektor im Fehlerraum, der jedoch nicht in den Schätzwert übertragen werden kann (da sein Wert eben einer Wahrschein\-lichkeits\-verteilung unterliegt).
 
-$\nabla^+$ gibt Torsion richtig wieder
+Die wahre Lage ist mit dem Schätzwert durch $C=\expM(A+B)\,\hat{C}$ verknüpft.
+Nach Satz \ref{th:CBH} gilt
+\begin{align*}
+	C=\expM\big(
+		B 
+		+ \frac{1}{2}
+		[A, B]^{\fso(3)}
+		+
+		\mathrm{O}
+		((|A|+|B|)^3)
+	\big)
+	\,\hat{C}^{(1)}
+	\ .
+\end{align*}
+Durch den Übertrag von $A$ auf den Schätzwert erfährt also der verbleibende (stochastische) Fehlervektor $B$ eine Korrektur um die halbe Torsion $T^+|_e(A, B)$ des Zusammenhangs~$\nabla^+$.
+(Die volle Torsion ergäbe sich wie in Beispiel~\ref{ex:torsionMotivation} durch Abgleich mit Übertragung von $A$ und $B$ in umgekehrter Reihenfolge.)
 
-Winkelmessung fehlt noch, Korrektur soll Zustand genau um richtigen Winkel verdrehen. Ausblick auf nächsten Abschnitt
-
+\emph{Die Torsion des Zusammenhangs $\nabla^+$ gibt somit das Übertragungsverhalten von Fehler- oder Korrekturvektoren in die Lageschätzung adäquat wieder.}
 \end{example}
+
+\emph{Zusammengefasst stellt der Cartan-Schouten-Zusammenhang $\nabla^+$ hinsichtlich Paralleltransport, Geodätischer, Torsion und Krümmung(sfreiheit) eine geeignete Geometrie für die Lageschätzung in der Navigation bereit.}
+Im nächsten Abschnitt betrachten wir als letzten Aspekt die Kompatibilität von $\nabla^+$ mit der natürlichen Riemannschen Metrik auf der Lagemannigfaltigkeit $\SO(3)$.
 
 \section{Lie-Gruppen als riemannsche Mannigfaltigkeiten}
 
