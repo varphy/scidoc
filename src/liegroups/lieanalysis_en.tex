@@ -69,7 +69,7 @@
   {\bfseries} % Schriftart der Überschrift (fett)
   {}          % Zeichen nach der Überschrift -> LEER (kein Punkt!)
   { }         % Abstand nach der Überschrift (ein Leerzeichen)
-  {\thmname{#1}\thmnumber{ #2}\thmnote{\bfseries\itshape(#3)}}
+  {\thmname{#1}\thmnumber{ #2} \thmnote{\normalfont\itshape(#3)}}
 
 \theoremstyle{mydefinition}
 \newtheorem{definition}[theorem]{Definition}
@@ -174,7 +174,7 @@ are smooth (i.e., $C^\infty$) maps.
 For multiplication, $G\times G$ inherits its $C^\infty$-structure from that of $G$.
 \end{definition}
 
-\begin{example}
+\begin{example}[Attitude of a rigid body]
 \label{ex:attitude}
 We describe the attitude of a rigid body in three-dimensional Euclidean space mathematically by an element $C$ of the group $\SO(3)$ of proper rotation matrices.
 
@@ -344,7 +344,7 @@ holds for all $g\in G$.
 
 A right-invariant vector field~$X$ is uniquely determined by its value $X|_e$ at the identity element and can therefore be identified with the tangent vector $\xi=X|_e\in\mathfrak{g}$.
 
-\begin{example}
+\begin{example}[Attitude Error]
 \label{ex:attitude_error}
 Let the attitude of a body-fixed frame in the space-fixed frame be described by $C\in\SO(3)$ as in Example~\ref{ex:attitude}.
 
@@ -353,7 +353,7 @@ We interpret a tangent vector $A_C$ in $\Tt_C\SO(3)$ as a \mydef{virtual displac
 
 Now suppose the attitude is subject to motion.
 Differentiating $CC\trans=I$ yields $\Omega(t)=C(t)\trans\dot{C}(t)\in\fso(3)$.
-$\Omega(t)$ is the body-fixed angular velocity, measurable for example by a gyroscope. (The assumption is that the space-fixed frame does not rotate.)
+$\Omega(t)$ is the body-fixed angular velocity, measurable for example by a gyroscope. \emph{The assumption is that the space-fixed frame does not rotate.}
 
 If $\Omega(t)$ is the ideal---that is, error-free and as a continuous function of time---measured angular velocity,
 we can track the change in attitude without error by solving the differential equation
@@ -565,7 +565,7 @@ From
 it follows that in $\mathbb{R}^3$, identified with $\fso(3)$ via $[-]_\times$, the adjoint representation corresponds to the matrix-vector product $Ca$.
 \end{example}
 
-\begin{example}
+\begin{example}[Error of Consecutive Attitude Transformations]
 \label{ex:attitude_mult}
 We adopt the interpretation from Example~\ref{ex:attitude_error} of tangent vectors as virtual displacements representing errors.
 In addition to the reference frames $\body$ and $\nav$, suppose there is a further frame $\inert$.
@@ -1533,7 +1533,7 @@ The map $\ln$ is a chart map on $V$.
 \end{definition}
 By composing $\ln\circ R_{g^{-1}}$ with right multiplication, a local chart can be obtained for every $g\in G$.
 
-\begin{example}
+\begin{example}[Normal Coordinates for Attitude]
 Let $a\in\mathbb{R}^3$ be a (coordinate) vector, which we identify with $A\in\fso(3)$ via $A=[a]_\times$.
 By $|a|=\sqrt{(a^x)^2+(a^y)^2+(a^z)^2}$ we denote the standard Euclidean norm of $a$.
 \mydef{Rodrigues' formula} states that
@@ -2060,7 +2060,7 @@ Comparing coefficients successively yields the stated expressions for $z_0$, $z_
 \subsubsection{Magnus Expansion}
 
 In this section, we use the derivative of the exponential map given by Theorem~\ref{th:DExp} to derive a result of interest in navigation (and also quantum mechanics) \cite{Magnus1954}.
-\begin{example}
+\begin{example}[Coning Error]
 \label{ex:coning1}
 We consider the kinematics of attitude $C\in\SO(3)$ already treated in Example~\ref{ex:attitude_error}.
 Let $\omega\in\mathbb{R}^3$, or $\Omega=[\omega]_\times\in\fso(3)$, be the body-fixed (error-free) measured angular velocity.
@@ -2214,7 +2214,7 @@ and the Jacobi identity, can be written symmetrically in the form
 	\ .
 \end{align*}
 
-\begin{example}
+\begin{example}[Coning Correction]
 \label{ex:coning2}
 We continue the discussion of the coning correction from Example~\ref{ex:coning1}.
 For the leading correction, the Magnus expansion yields
@@ -3204,7 +3204,7 @@ Substituting this into the definition of the covariant derivative yields the Lei
 Function linearity with respect to the directional element means 
 that for a fixed vector field $Y$, the covariant derivative $\nabla Y$ is a $(1,1)$-tensor.
 
-\begin{example}
+\begin{example}[Christoffel Symbols]
 \label{ex:christoffel}
 Let $U\subset G$ be an open subset and $F:U\rightarrow V\subset\mathbb{R}^n$ be a chart on $U$.
 In this chart, two vector fields $X$ and $Y$ on $G$ take the form $X^F=F_*X$, i.e., 
@@ -3310,7 +3310,7 @@ Thus, for a vector field along $\gamma$, the following diagram commutes:
 	\arrow{r}{\Psi_1^{-1}}
 	\arrow{d}{\pi}
 & G\times\fg
-	\arrow{d}{(g,\xi)\mapsto g}
+	\arrow{d}{\pi^\fg}
 	\\
 J
 	\arrow{r}{\gamma}
@@ -3319,6 +3319,7 @@ J
 & G
 \end{tikzcd}
 \end{center}
+Herein, $\pi^\fg:(g,\xi)\mapsto g$ is the bundle projection of the trivialized tangent bundle..
 
 \begin{definition}
 We call a map $\tilde{Y}^\fg:J\rightarrow \fg$ a \mydef{trivialized vector field along the curve} $\gamma$ if
@@ -3328,9 +3329,8 @@ We call a map $\tilde{Y}^\fg:J\rightarrow \fg$ a \mydef{trivialized vector field
 \end{align*}
 is a vector field along $\gamma$.
 \end{definition}
-Trivialized and non-trivialized vector fields along $\gamma$ can evidently be identified uniquely with one another.\footnote{
-The parallelization makes the vector bundle over $J$ known as the pullback bundle $\gamma^*\Tt G$ particularly easy to represent.
-}
+Trivialized and non-trivialized vector fields along $\gamma$ can evidently be identified uniquely with one another.
+
 For the derivative of a vector field along $\gamma$, we find
 \begin{align*}
 	\frac{\dt}{\dt t'}\tilde{Y}(t')
@@ -3354,12 +3354,12 @@ For the derivative of a vector field along $\gamma$, we find
 	)
 	\ .
 \end{align*}
-Note the structure of the $\Tt\Tt G$-valued result, which is shared with the formula in Proposition~\ref{th:TY}.
-
-Let $\nabla$ be an affine connection on $G$ given by the connector $\kappa$.
-With the help of $\kappa$, we can project the $\Tt\Tt G$-valued derivative onto the space of vector fields (along $\gamma$).
+Note the structure of the $\Tt\Tt G$-valued derivative, which is shared with the formula in Proposition~\ref{th:TY}.
+With the help of a connector defined on $\Tt\Tt G$, we can project this derivative onto the space of vector fields along $\gamma$.
 \begin{definition}
-Let $t\mapsto \tilde{Y}(t)$ be a vector field along the curve $t\mapsto\gamma(t)$.
+\label{def:nablaTime}
+Let $\nabla$ be an affine connection on $G$ given by the connector $\kappa$
+and let $t\mapsto \tilde{Y}(t)$ be a vector field along the curve $t\mapsto\gamma(t)$.
 The vector field along $\gamma$ defined by
 \begin{align*}
 	\frac{\nabla}{\dt t'}
@@ -3410,6 +3410,25 @@ By assumption, $Y(\gamma(t))=\Psi_1(\gamma(t), (Y^\fg\circ\gamma)(t))$ and $\til
 With this relation, the statement follows by substituting the definitions of both sides of the equation to be shown.
 \end{proof}
 
+For the covariant time derivative, we note the following product rule
+\begin{proposition}
+Let $\tilde{Y}:J\rightarrow\Tt G$ be a vector field along a curve 
+and let $f:J\rightarrow\mathbb{R}$ be a smooth function.
+The covariant time derivative satisfies the product rule.
+\begin{align*}
+	\frac{\nabla}{\dt t}
+	[f(t)\,\tilde{Y}(t)]
+	&= 
+	\dot{f}(t)\,\tilde{Y}(t)
+	+
+	f(t)\,
+	\frac{\nabla}{\dt t}
+	\tilde{Y}(t)
+	\ .
+\end{align*}
+\end{proposition}
+Covariant derivatives of vector fields along curves that satisfy this product rule can be meaningfully defined in a more general way than in Definition~\ref{def:nablaTime}. We will return to this in Section~\ref{ssec:nablaCurve}.
+
 \begin{example}
 \label{ex:christoffel_dt}
 We consider a vector field $\tilde{Y}$ along a curve $\gamma:J\rightarrow U\subset G$ in the chart considered in Example~\ref{ex:christoffel}.
@@ -3446,7 +3465,7 @@ The parallel vector field $\tilde{X}$ with $\tilde{X}(t_0)=\xi_{\gamma(t_0)}$ as
 \begin{proof}
 The curve restricted to the \emph{compact} interval $[t_0,t_1]$ can be represented in coordinates using finitely many charts.
 Without loss of generality, we therefore assume that $\gamma$ can be studied entirely within a single chart.
-In this chart, the equation $\nabla\tilde{X}/\dt t=0$ corresponds by Example~\ref{ex:christoffel_dt} to a linear first-order differential equation whose solution $\tilde{X}$ exists and is unique for a given initial value $\tilde{X}(t_0)$.
+In this chart, the equation $\nabla\tilde{X}/\dt t=0$ corresponds by Example~\ref{ex:christoffel_dt} to a linear first-order differential equation whose solution $\tilde{X}$ exists for all $t\in[t_0,t_1]$ and is unique for a given initial value $\tilde{X}(t_0)$.
 \end{proof}
 
 If the vector field along a curve given by the velocity $\dot{\gamma}$ is parallel with respect to a connection,
@@ -3691,6 +3710,7 @@ In a certain sense, a converse to this corollary holds, which we state here with
 
 To motivate the notion of curvature, we revisit in the following example the situation from Example~\ref{ex:liebracketflow},
 where we quantified the non-commutativity of alternating along the flow lines of two vector fields by means of the Lie bracket.
+Curvature indicates the extent to which the parallel transport of vectors along these flow lines is path-dependent.
 
 \begin{example}
 \label{ex:curvatureMotivation}
@@ -3942,8 +3962,9 @@ Geodesic completeness then follows from Theorem~\ref{th:PhiGlobal}.
 The remaining statements on torsion and curvature follow immediately from Theorems~\ref{th:lieTorsion} and~\ref{th:lieCurvature} by setting $\kappa=0$.
 \end{proof}
 
-\begin{example}
+\begin{example}[Attitude Error Propagation with $\nabla^+$]
 In this and the following examples, we return to the geometry of attitude estimation in navigation and extend the considerations of Example~\ref{ex:attitude_error} in light of the $\nabla^+$-connection.
+We again assume that the inertial frame does not rotate and that the angular velocity measured in the body-fixed frame therefore directly indicates the change in attitude.
 
 Suppose that at time $t$, an attitude estimate $\hat{C}(t)\in\SO(3)$ is available, differing from the true attitude $C(t)$ by an estimation error.
 As explained in Example~\ref{ex:attitude_error}, we interpret the attitude error as acting on the space-fixed (navigation) side---it quantifies the deviation between the frame determined by our estimate as the space-fixed frame relative to the body-fixed frame and the actual space-fixed frame, for example an Earth-fixed frame.
@@ -3975,7 +3996,7 @@ Indeed,
 due to the skew-symmetry of $\Omega\in\fso(3)$.
 \end{example}
 
-\begin{example}
+\begin{example}[Path Independence of the Propagated Attitude Error]
 The parallel transport of the attitude error between two times $t_0$ and $t_1$ depends only on the initial point $C(t_0)$ and the endpoint $C(t_1)$.
 \emph{This corresponds to the flatness (zero curvature) of $\nabla^+$.}
 If the curve $t\mapsto C(t)$ is closed, $C(t_1)=C(t_0)$, zero curvature implies in particular that the parallel-transported attitude error at time $t_1$ equals that at time $t_0$.\footnotemark
@@ -3983,7 +4004,7 @@ This, too, matches the physically expected dynamics of the attitude error.
 \end{example}
 \footnotetext{Since $\nabla^+$ is defined via a global parallelization, its holonomy group is not only locally trivial, as implied by $R^+=0$, but globally trivial.}
 
-\begin{example}
+\begin{example}[Geodesics on the Attitude Manifold]
 It is natural to regard as geodesics those curves whose body-fixed measured angular velocity $\Omega$ is constant.
 This $\Omega$ is independent of the choice of space-fixed axes and is therefore invariant under left multiplication.\footnotemark
 Transforming the body-fixed angular velocity into the space-fixed frame via $\Omega^\nav=C\,\Omega\, C\trans$ casts the equation of motion into the form
@@ -4008,7 +4029,7 @@ If one parallelizes Lie groups via left-invariant vector fields, setting the con
 The fact that curves with constant $\Omega$ correspond to those with constant $\Omega^\nav$ illustrates that $\nabla^+$ and $\nabla^-$ share the same geodesics.
 }
 
-\begin{example}
+\begin{example}[Attitude Correction]
 Suppose that for the attitude estimate $\hat{C}\in\SO(3)$, a correction $A$ is given in the error space $\fso(3)$.
 We could either keep this correction in the error space and propagate it to later times via (trivial) parallel transport, or transfer it immediately into the estimate via the exponential map $\exp=\expM$.
 This yields the a posteriori estimate
@@ -4042,10 +4063,15 @@ Transferring $A$ into the estimate thus induces a correction of the remaining (s
 \emph{The torsion of the connection $\nabla^+$ thus accurately captures how error or correction vectors behave when transferred into the attitude estimate.}
 \end{example}
 
-\emph{In summary, with respect to parallel transport, geodesics, torsion, and flatness (zero curvature), the Cartan--Schouten connection $\nabla^+$ provides a suitable geometry for attitude estimation in navigation.}
-In the next section, as a final aspect, we consider the compatibility of $\nabla^+$ with the natural Riemannian metric on the attitude manifold $\SO(3)$.
+\emph{In summary, with respect to parallel transport, geodesics, torsion, and flatness (zero curvature), the Cartan--Schouten connection $\nabla^+$ provides a suitable geometry for attitude estimation in navigation relative to a non-rotating space-fixed system.}
+In the section~\ref{sec:lieRiemann}, we consider the compatibility of $\nabla^+$ with the natural Riemannian metric on the attitude manifold $\SO(3)$.
+
+\subsection{Connections along a Curve}
+\label{ssec:nablaCurve}
+
 
 \section{Lie Groups as Riemannian Manifolds}
+\label{sec:lieRiemann}
 
 \subsection{Lie Groups with Bi-Invariant Metric}
 
@@ -4077,6 +4103,11 @@ Communications on Pure and Applied Mathematics \textbf{7} (1954), 649--673.
 \'{E}.~Cartan and J.~A.~Schouten,
 \emph{On the geometry of the group-manifold of simple and semi-simple groups},
 Proceedings of the Koninklijke Akademie van Wetenschappen te Amsterdam \textbf{29} (1926), 803--815.
+
+\bibitem{BarrauBonnabel2014}
+A.~Barrau and S.~Bonnabel, 
+\emph{The invariant extended Kalman filter as a stable observer},
+arXiv preprint arXiv:1410.1465 (2014).
 
 \end{thebibliography}
 

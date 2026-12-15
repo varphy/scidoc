@@ -63,12 +63,12 @@
 \newtheoremstyle{mydefinition}
   {\topsep}   % Abstand oben
   {\topsep}   % Abstand unten
-  {}  % Schriftart im Körper (kursiv)
+  {}  		  % Schriftart im Körper (kursiv)
   {}          % Einzug
   {\bfseries} % Schriftart der Überschrift (fett)
   {}          % Zeichen nach der Überschrift -> LEER (kein Punkt!)
   { }         % Abstand nach der Überschrift (ein Leerzeichen)
-  {\thmname{#1}\thmnumber{ #2}\thmnote{\bfseries\itshape(#3)}}
+  {\thmname{#1}\thmnumber{ #2} \thmnote{\normalfont\itshape(#3)}}
 
 \theoremstyle{mydefinition}
 \newtheorem{definition}[theorem]{Definition}
@@ -91,7 +91,6 @@
 \newcommand{\mydef}[1]{\textbf{\textit{#1}}}
 
 % custom macros
-\newcommand{\nul}{\textrm{---}}
 \newcommand{\trans}{^\mathsf{T}}
 
 \newcommand{\ii}{\mathrm{i}}
@@ -173,7 +172,7 @@ glatte (d.~h. $C^\infty$) Abbildungen sind.
 Für die Multiplikation leitet $G\times G$ seine $C^\infty$-Struktur von jener von $G$ ab.
 \end{definition}
 
-\begin{example}
+\begin{example}[Lage eines Körpers]
 \label{ex:attitude}
 Die Lage eines starren Körpers im dreidimensionalen euklidischen Raum beschreiben wir mathematisch durch ein Element $C$ der Gruppe $\SO(3)$ der eigentlichen Drehmatrizen.
 
@@ -344,7 +343,7 @@ für alle $g\in G$ gilt.
 
 Ein rechtsinvariantes Vektorfeld~$X$ ist über seinen Wert $X|_e$ am neutralen Element eindeutig bestimmt und kann daher mit dem Tangentialvektor $\xi=X|_e\in\mathfrak{g}$ identifiziert werden.
 
-\begin{example}
+\begin{example}[Lagefehler]
 \label{ex:attitude_error}
 Sei durch $C\in\SO(3)$ wie in Beispiel \ref{ex:attitude} die Lage eines körperfesten Systems im raumfesten System beschrieben.
 
@@ -353,7 +352,7 @@ Einen Tangentialvektor $A_C$ an $\Tt_C\SO(3)$ fassen wir als \mydef{virtuelle Ve
 
 Sei die Lage nun einer Bewegung unterworfen.
 Aus $CC\trans=I$ folgt durch Ableiten, dass $\Omega(t)=C(t)\trans\dot{C}(t)\in\fso(3)$ ist.
-$\Omega(t)$ ist die körperfest, zum Beispiel mit einem Kreisel, messbare Winkelgeschwindigkeit. (Annahme ist, dass das raumfeste System nicht rotiert.)
+$\Omega(t)$ ist die körperfest, zum Beispiel mit einem Kreisel, messbare Winkelgeschwindigkeit. \emph{Annahme ist, dass das raumfeste System nicht rotiert.}
 
 Wenn $\Omega(t)$ die ideal --- das heißt, fehlerfrei und als kontinuierliche Funktion Zeit --- gemessene Winkelgeschwindigkeit ist,
 können wir durch Lösen der Differenzialgleichung
@@ -565,7 +564,7 @@ Aus
 folgt, dass die adjungierte Darstellung im mit $\fso(3)$ durch $[-]_\times$ identifizierten Raum $\mathbb{R}^3$ dem Matrix-Vektorprodukt $Ca$ entspricht.
 \end{example}
 
-\begin{example}
+\begin{example}[Fehler verketteter Lageabbildungen]
 \label{ex:attitude_mult}
 Wir übernehmen die Interpretation aus Beispiel \ref{ex:attitude_error} von Tangentialvektoren als Fehler repräsentierende virtuelle Verrückungen.
 Zusätzlich zu den Bezugssystem $\body$ und $\nav$ gebe es noch ein weiteres System $\inert$.
@@ -1533,8 +1532,8 @@ Die Abbildung $\ln$ ist eine Kartenabbildung auf $V$.
 \end{definition}
 In Komposition $\ln\circ R_{g^{-1}}$ mit der Rechtsmultiplikation kann für jedes $g\in G$ eine lokale Karte gewonnen werden.
 
-\begin{example}
-Sei $a\in\mathbb{R}^3$ ein (Koordinaten-)Vektor, den wir mit $A\in\fso(3)$ vermöge $A=[a]_\times$ identifizieren.
+\begin{example}[Normalkoordinaten für Lagen]
+Sei $a\in\mathbb{R}^3$ ein Koordinatenvektor, den wir mit $A\in\fso(3)$ vermöge $A=[a]_\times$ identifizieren.
 Mit $|a|=\sqrt{(a^x)^2+(a^y)^2+(a^z)^2}$ bezeichnen wir die standard\-euklidische Norm von $a$.
 Die \mydef{Formel von Rodrigues} besagt, dass
 \begin{align*}
@@ -2059,7 +2058,7 @@ Durch Koeffizientenvergleich erhalten wir die zu zeigenden Ausdrücke nacheinand
 \subsubsection{Magnus-Entwicklung}
 
 Die Ableitung der Exponentialfunktion nach Satz~\ref{th:DExp} nutzen wir in diesem Abschnitt für ein in der Navigation (und auch in der Quantenmechanik) interessantes Ergebnis \cite{Magnus1954}.
-\begin{example}
+\begin{example}[Konusbewegungsfehler]
 \label{ex:coning1}
 Wir betrachten die bereits in Beispiel \ref{ex:attitude_error} behandelte Kinematik der Lage $C\in\SO(3)$.
 Sei $\omega\in\mathbb{R}^3$ bzw. $\Omega=[\omega]_\times\in\fso(3)$ die körperfest (fehlerfrei) gemessene Winkelgeschwindigkeit.
@@ -2211,7 +2210,7 @@ und Jacobi-Identität symmetrisch in der Form
 \end{align*}
 geschrieben werden kann.
 
-\begin{example}
+\begin{example}[Konusbewegungskorrektur]
 \label{ex:coning2}
 Wir führen die Diskussion der Konusbewegungskorrektur aus Beispiel~\ref{ex:coning1} fort.
 Für die führende Korrektur finden wir nach der Magnus-Entwicklung
@@ -2337,7 +2336,7 @@ und Inversion
 \end{align*}
 eine Lie-Gruppe.
 Ihr neutrales Element ist $(e,0)$.
-Die Abbildung $\Psi_1$ ist ein Lie-Gruppenisomorphismus zwischen der mit dieser Gruppenstruktur versehenen Trivialisierung $G\times\fg$ und $\Tt G$.
+Die Abbildung $\Psi_1$ ist ein Lie-Gruppen\-isomorphismus zwischen der mit dieser Gruppenstruktur versehenen Trivialisierung $G\times\fg$ und $\Tt G$.
 \end{proposition}
 Bei der angegebenen Gruppenstruktur auf $G\times\fg$ handelt es sich um jene des semidirekten Produkts $G\ltimes_{\Ad}\mathfrak{g}$ mittels des Homomorphismus $\Ad:G\rightarrow\mathrm{GL}(\mathfrak{g})$.
 
@@ -3196,7 +3195,7 @@ Einsetzen in die Definition der kovarianten Ableitung liefert die Leibnizregel f
 Die Funktionen\-linearität bezüglich des Richtungselements bedeutet, 
 dass für ein festes Vektorfeld $Y$ die kovariante Ableitung $\nabla Y$ ein $(1,1)$-Tensor ist.
 
-\begin{example}
+\begin{example}[Christoffelsymbole]
 \label{ex:christoffel}
 Sei $U\subset G$ eine offene Menge und $F:U\rightarrow V\subset\mathbb{R}^n$ eine Kartenabbildung auf $U$.
 In dieser Karte haben zwei Vektorfelder $X$ und $Y$ auf $G$ die Form $X^F=F_*X$, d.~h. 
@@ -3303,7 +3302,7 @@ Für ein Vektorfeld längs $\gamma$ ist das folgende Diagramm also kommutativ:
 	\arrow{r}{\Psi_1^{-1}}
 	\arrow{d}{\pi}
 & G\times\fg
-	\arrow{d}{(g,\xi)\mapsto g}
+	\arrow{d}{\pi^\fg}
 	\\
 J
 	\arrow{r}{\gamma}
@@ -3312,6 +3311,7 @@ J
 & G
 \end{tikzcd}
 \end{center}
+Darin ist $\pi^\fg:(g,\xi)\mapsto g$ die Bündelprojektion im trivialisierten Tangentialbündel.
 
 \begin{definition}
 Als ein \mydef{trivialisiertes Vektorfeld längs der Kurve} $\gamma$ bezeichnen wir ein Vektorfeld $\tilde{Y}^\fg:J\rightarrow \fg$, 
@@ -3322,9 +3322,8 @@ so dass
 \end{align*}
 ein Vektorfeld längs $\gamma$ ist.
 \end{definition}
-Trivialisierte und nicht\-trivialisierte Vektorfelder längs $\gamma$ können offenbar eindeutig miteinander identifiziert werden.\footnote{
-Die Parallelisierung macht das als Faserprodukt bezeichnete Vektorbündel $\gamma^*\Tt G$ über $J$ besonders einfach darstellbar.
-}
+Trivialisierte und nicht\-trivialisierte Vektorfelder längs $\gamma$ können offenbar eindeutig miteinander identifiziert werden.
+
 Für die Ableitung eines Vektorfelds entlang $\gamma$ finden wir
 \begin{align*}
 	\frac{\dt}{\dt t'}\tilde{Y}(t')
@@ -3348,12 +3347,12 @@ Für die Ableitung eines Vektorfelds entlang $\gamma$ finden wir
 	)
 	\ .
 \end{align*}
-Man beachte die mit \ref{th:TY} gemeinsame Struktur des $\Tt\Tt G$-wertigen Ergebnisses.
-
-Sei $\nabla$ ein durch den Konnektor $\kappa$ gegebener affiner Zusammenhang auf $G$.
-Mit Hilfe von $\kappa$ können wir die $\Tt\Tt G$-wertige Ableitung auf den Raum der Vektorfelder (längs $\gamma$) projizieren.
+Man beachte die mit \ref{th:TY} gemeinsame Struktur der $\Tt\Tt G$-wertigen Ableitung.
+Mit Hilfe eines auf $\Tt\Tt G$ definierten Konnektors können wir diese auf ein Vektorfeld längs $\gamma$ projizieren.
 \begin{definition}
-Sei $t\mapsto \tilde{Y}(t)$ ein Vektorfeld längs der Kurve $t\mapsto\gamma(t)$.
+\label{def:nablaTime}
+Sei $\nabla$ ein durch den Konnektor $\kappa$ gegebener affiner Zusammenhang auf $G$
+und sei $t\mapsto \tilde{Y}(t)$ ein Vektorfeld längs der Kurve $t\mapsto\gamma(t)$.
 Das durch
 \begin{align*}
 	\frac{\nabla}{\dt t'}
@@ -3405,6 +3404,25 @@ Nach Voraussetzung stimmen und $Y(\gamma(t))=\Psi_1(\gamma(t), (Y^\fg\circ\gamma
 Mit dieser Beziehung folgt die Aussage durch Einsetzen der Definitionen beider Seiten der zu zeigenden Gleichung.
 \end{proof}
 
+Die kovariante Zeitableitung erfüllt offenbar die folgende Produktregel.
+\begin{proposition}
+Sei $\tilde{Y}:J\rightarrow\Tt G$ ein Vektorfeld längs einer Kurve und sei $f:J\rightarrow\mathbb{R}$ eine glatte Funktion.
+Die kovariante Zeitableitung genügt der Produktregel
+\begin{align*}
+	\frac{\nabla}{\dt t}
+	[f(t)\,\tilde{Y}(t)]
+	&= 
+	\dot{f}(t)\,\tilde{Y}(t)
+	+
+	f(t)\,
+	\frac{\nabla}{\dt t}
+	\tilde{Y}(t)
+	\ .
+\end{align*}
+\end{proposition}
+Kovariante Ableitungen von Vektorfeldern längs Kurven, die diese Produktregel erfüllen, können in sinnvoller Weise allgemeiner als in Definition~\ref{def:nablaTime} definiert werden.
+Wir kommen darauf in Abschnitt~\ref{ssec:nablaCurve} zurück. 
+
 \begin{example}
 \label{ex:christoffel_dt}
 Wir betrachten ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma:J\rightarrow U\subset G$ in der in Beispiel \ref{ex:christoffel} betrachteten Karte.
@@ -3441,7 +3459,7 @@ Das in der vorausgehenden Definition angenommene parallele Vektorfeld $\tilde{X}
 \begin{proof}
 Die auf das \emph{kompakte} Intervall $[t_0,t_1]$ begrenzte Kurve kann mit einer endlichen Anzahl an Karten in Koordinaten dargestellt werden.
 Ohne Einschränkung nehmen wir daher an, dass $\gamma$ vollständig in einer einzigen Karte studiert werden kann.
-In dieser Karte entspricht die Gleichung $\nabla\tilde{X}/\dt t=0$ nach Beispiel~\ref{ex:christoffel_dt} einer linearen Differenzialgleichung erster Ordnung, deren Lösung $\tilde{X}$ bei gegebenem Anfangswert $\tilde{X}(t_0)$ existiert und eindeutig ist.
+In dieser Karte entspricht die Gleichung $\nabla\tilde{X}/\dt t=0$ nach Beispiel~\ref{ex:christoffel_dt} einer linearen Differenzialgleichung erster Ordnung, deren Lösung $\tilde{X}$ bei gegebenem Anfangswert $\tilde{X}(t_0)$ für alle Zeiten $t\in[t_0,t_1]$ existiert und eindeutig ist.
 \end{proof}
 
 Ist das durch die Geschwindigkeit $\dot{\gamma}$ gegebene Vektorfeld längs einer Kurve bezüglich eines Zusammenhangs parallel,
@@ -3686,6 +3704,7 @@ Es gilt zu diesem Korollar in gewissem Sinne eine hier ohne Beweis genannte Umke
 
 Zur Motivation des Krümmungsbegriffs betrachten wir in folgendem Beispiel noch einmal die Situation aus Beispiel \ref{ex:liebracketflow},
 in dem wir die Nichtkommutativität des abwechselnden Fortschreitens längs der Flusslinien zweier Vektorfelder mittels der Lie-Klammer angegeben haben.
+Krümmung gibt an, inwiefern der Paralleltransport von Vektoren längs dieser Flusslinien weg\-abhängig ist.
 
 \begin{example}
 \label{ex:curvatureMotivation}
@@ -3937,8 +3956,9 @@ Die geodätische Vollständigkeit folgt somit aus Satz~\ref{th:PhiGlobal}.
 Die verbleibenden Aussagen zu Torsion und Krümmung ergeben sich unmittelbar aus den Sätzen \ref{th:lieTorsion} und \ref{th:lieCurvature} durch Einsetzen von $\kappa=0$.
 \end{proof}
 
-\begin{example}
+\begin{example}[Propagation des Lagefehlers mit $\nabla^+$]
 Wir kehren in diesem und den folgenden Beispielen zurück zur Geometrie der Lageschätzung in der Navigation und erweitern die Betrachtungen aus Beispiel \ref{ex:attitude_error} im Lichte des $\nabla^+$-Zusammenhangs.
+Wir nehmen wieder an, dass das raumfeste System nicht rotiert und die körperfest gemessene Winkelgeschwindigkeit somit unmittelbar auf die Änderung der Lage schließen lässt.
 
 Es liege zu einem Zeitpunkt $t$ die Lageschätzung $\hat{C}(t)\in\SO(3)$ vor, die von der wahren Lage $C(t)$ durch einen Schätzfehler abweicht.
 Den Lagefehler interpretieren wir, wie in Beispiel~\ref{ex:attitude_error} erläutert, als auf der raumfesten Seite liegend --- er soll angeben, inwiefern das System, das durch unsere Schätzung als raumfestes System relativ zum körperfesten System bestimmt ist, vom tatsächlichen raumfesten System, etwa einem erdfesten System, abweicht.
@@ -3970,7 +3990,7 @@ In der Tat ist
 auf Grund der Schiefsymmetrie von $\Omega\in\fso(3)$.
 \end{example}
 
-\begin{example}
+\begin{example}[Wegunabhängigkeit des propagierten Lagefehlers]
 Der Paralleltransport des Lagefehlers zwischen zwei Zeitpunkten $t_0$ und $t_1$ hängt nur von Anfangspunkt $C(t_0)$ und Endpunkt $C(t_1)$ ab.
 \emph{Dies entspricht der Krümmungsfreiheit von $\nabla^+$.}
 Handelt es sich bei der Kurve $t\mapsto C(t)$ um eine geschlossene Kurve, $C(t_1)=C(t_0)$, bedeutet Krümmungsfreiheit insbesondere, dass der parallel transportierte Lagefehler zum Zeitpunkt $t_1$ gleich jenem zum Zeitpunkt $t_0$ ist.\footnotemark
@@ -3978,7 +3998,7 @@ Auch dies entspricht der physikalisch erwarteten Dynamik des Lagefehlers.
 \end{example}
 \footnotetext{Da $\nabla^+$ in einer globalen Parallelisierung definiert ist, ist die Holonomiegruppe zu $\nabla^+$ nicht nur lokal, wie durch $R^+=0$ impliziert, sondern global trivial.}
 
-\begin{example}
+\begin{example}[Geodätische in der Lagemannigfaltigkeit]
 Es liegt nahe, als Geodätische solche Kurven zu betrachten,
 deren körperfest gemessene Winkelgeschwindigkeit $\Omega$ konstant ist.
 Dieses $\Omega$ ist unabhängig von der Wahl der raumfesten Achsen und daher invariant gegenüber Linksmultiplikation.\footnotemark
@@ -4006,7 +4026,7 @@ so führt die Wahl eines verschwindenden Konnektors zum Cartan-Schouten-Zusammen
 Dass Kurven mit konstantem $\Omega$ jenen mit konstantem $\Omega^\nav$ entsprechen, veranschaulicht, dass $\nabla^+$ und $\nabla^-$ dieselben Geodätischen besitzen.
 }
 
-\begin{example}
+\begin{example}[Lagekorrektur]
 Zum Schätzwert der Lage $\hat{C}\in\SO(3)$ liege im Fehlerraum $\fso(3)$ eine Korrektur $A$ vor.
 Wir könnten diese Korrektur zunächst in diesem Fehlerraum halten und über den (trivialen) Paralleltransport für spätere Zeiten mitführen oder sie über die Exponentialabbildung $\exp=\expM$ sofort in den Schätzwert übertragen.
 Dies führt zum A-Posteriori-Schätzwert
@@ -4040,16 +4060,231 @@ Durch den Übertrag von $A$ auf den Schätzwert erfährt also der verbleibende (
 \emph{Die Torsion des Zusammenhangs $\nabla^+$ gibt somit das Übertragungsverhalten von Fehler- oder Korrekturvektoren in die Lageschätzung adäquat wieder.}
 \end{example}
 
-\emph{Zusammengefasst stellt der Cartan-Schouten-Zusammenhang $\nabla^+$ hinsichtlich Paralleltransport, Geodätischer, Torsion und Krümmung(sfreiheit) eine geeignete Geometrie für die Lageschätzung in der Navigation bereit.}
-Im nächsten Abschnitt betrachten wir als letzten Aspekt die Kompatibilität von $\nabla^+$ mit der natürlichen Riemannschen Metrik auf der Lagemannigfaltigkeit $\SO(3)$.
+\emph{Zusammengefasst stellt der Cartan-Schouten-Zusammenhang $\nabla^+$ hinsichtlich Paralleltransport, Geodätischer, Torsion und Krümmung(sfreiheit) eine geeignete Geometrie für die Lageschätzung in der Navigation relativ zu einem nichtrotierenden raumfesten System bereit.}
+Im Abschnitt~\ref{sec:lieRiemann} betrachten wir die Kompatibilität von $\nabla^+$ mit der natürlichen Riemannschen Metrik auf der Lagemannigfaltigkeit $\SO(3)$.
+
+\subsection{Zusammenhänge längs einer Kurve}
+\label{ssec:nablaCurve}
+
+Im Kontext der Lageschätzung in der Navigation ist damit umzugehen, dass das raumfeste System selbst gegenüber einem Inertialsystem rotiert.
+Um dieses Phänomen als Paralleltransport berücksichtigen zu können verallgemeinern wir in diesem Abschnitt den Begriff der kovarianten Zeitableitung aus Definition~\ref{def:nablaTime}.
+
+\subsubsection{Faserprodukt zu Kurven}
+
+Sei $G$ eine Lie-Gruppe und $J\subset\mathbb{R}$ ein Intervall, auf dem eine (glatte) Kurve $\gamma:J\rightarrow G$ gegeben sei.
+Um die Ableitung ein Vektorfeld $\tilde{Y}$ längs $\gamma$ genauer zu studieren, greifen wir auf den Begriff des Faserprodukts $J\times_\gamma\Tt G$ zu.
+Dieses Vektorbündel studieren bequemerweise in der Parallelisierung von $G$ via $\Psi_1$ und bilden das Ergebnis erst am Ende auf $\Tt G$ ab.
+
+\begin{definition}
+Als \mydef{Faserprodukt} $J \times_\gamma(G\times\fg)$ bezeichnen wir das triviale Vektorbündel 
+\begin{align*}
+	\varphi_\gamma^{-1}(e)\,\times\fg
+	\ ,
+\end{align*}
+dessen Basismannigfaltigkeit die als Faser $\varphi_\gamma^{-1}(e)$ der Submersion
+\begin{align*}
+	\varphi_\gamma:
+	J \times G\ &\rightarrow G
+	\nonumber\\
+	(t, g) &\mapsto \gamma(t)\,g^{-1}
+\end{align*}
+definierte Untermannigfaltigkeit von $J \times G$ ist.
+\end{definition}
+
+\begin{center}
+\begin{tikzcd}
+& J \times_\gamma(G\times\fg)
+	\arrow{d}{p_J}
+	\arrow{r}{p_{G\times\fg}}
+& G \times \fg
+	\arrow{d}{\pi^\fg}
+	\arrow{r}{\Psi_1}
+& \Tt G
+	\arrow{d}{\pi}
+\\
+J 	
+	\arrow{ur}{\mathrm{id}\,\times\,
+			   \gamma\,\times\,
+			   \tilde{Y}^\fg}
+	\arrow{r}{\mathrm{id}}
+& J
+	\arrow{r}{\gamma}
+& G
+	\arrow{r}{\mathrm{id}}
+& G	
+\end{tikzcd}
+\end{center}
+
+
+\begin{center}
+\begin{tikzcd}
+& J \times_\gamma(G\times\fg)
+	\arrow{d}{p_J}
+\\
+J 	
+	\arrow{ur}{\mathrm{id}\,\times\,
+			   \gamma\,\times\,
+			   \tilde{Y}^\fg}
+	\arrow{r}{\mathrm{id}}
+& J
+\end{tikzcd}
+\end{center}
+
+\subsubsection{Kovariante Ableitungen längs einer Kurve}
+
+Unter den möglichen linearen Zusammenhängen auf dem Vektorbündel $J\times_\gamma\Tt G$ interessieren uns im weiteren Verlauf nur noch solche, deren geschwindigkeits\-unabhängiger Teil eine Derivation auf $\fg$ definiert.
+\begin{definition}
+Sei $\nabla$ ein affiner Zusammenhang auf der Lie-Gruppe $G$ und sei $\nu\in\fg$.
+Wir nennen $\nabla_\nu$ den linearen Zusammenhang auf dem Faserprodukt $J\times_G\Tt G$,
+dessen \mydef{kovariante Ableitung längs einer Kurve} durch
+\begin{align*}
+	\frac{\nabla_{\nu}}{\dt t}
+	\tilde{Y}(t)
+	&=
+	\frac{\nabla}{\dt t}
+	\tilde{Y}(t)
+	+
+	\Psi_1\big(	
+	\gamma(t),\,
+		\ad(\nu)\cdot
+		\tilde{Y}^\fg
+	\big)
+\end{align*}
+gegeben ist.
+\end{definition}
+
+Für den Zusammenhang $\nabla^+$ gilt insbesondere
+\begin{align*}
+	\frac{\nabla^+_{\nu}}{\dt t}
+	\tilde{Y}(t)
+	&=
+	\Psi_1\big(	
+	\gamma(t),\,
+		\dot{\tilde{Y}}(t)
+		+
+		\ad(\nu)\cdot
+		\tilde{Y}^\fg
+	\big)
+	\ .
+\end{align*}
+Mit einem Zusammenhang der Form $\nabla^+_{\nu}$ auf dem Faserprodukt $J\times_G\Tt G$ können wir eine \emph{exakte} Charakterisierung von Integralkurven fassen, die gegenüber einer gegebenen Integralkurve um (beliebig große) virtuelle Verrückungen verschobene sind.
+\begin{theorem}
+\label{th:logLinearError}
+Sei $X^R_\nu$ ein rechtsinvariantes und $X^L$ ein linksinvariantes Vektorfeld auf einer Lie-Gruppe $G$ mit $X^R_\nu|_g=\Tt R_g|_e\cdot\nu$,
+wobei $\nu\in\fg$.
+Sei $J\subset\mathbb{R}$ ein Intervall und $\gamma:J\rightarrow G$ ein Integralkurve zum Vektorfeld
+\begin{align*}
+	X &= X^R_\nu + X^L
+	\ .
+\end{align*}
+Sei ferner $\tilde{Y}:J\rightarrow\Tt G$ ein Vektorfeld längs $\gamma$ mit Trivialisierung $\tilde{Y}^\fg$.
+Die Kurve
+\begin{align*}
+	t\mapsto\exp(\tilde{Y}^\fg(t))\,\gamma(t)
+\end{align*}
+ist genau dann eine Integralkurve zu $X$, wenn
+\begin{align*}
+	\frac{\nabla^+_{\nu}}{\dt t}
+	\tilde{Y}(t)
+	&=
+	0
+	\ ,
+\end{align*}
+d.~h. wenn $\tilde{Y}(t)$ bezüglich $\nabla^+_\nu$ parallel ist.
+\end{theorem}
+Den Paralleltransport bezüglich $\nabla^+_\nu$ bezeichnen Barrau and Bonnabel \cite{BarrauBonnabel2014} im Kontext von Schätzfehler auf Lie-Gruppen als \mydef{log-lineare Fehlerpropagation}.
+Der dadurch definierte Transport von Tangentialvektoren ist unabhängig von der Kurve $\gamma(t)$ und ausschließlich durch den Vektor $\nu\in\fg$ bestimmt.
+\emph{Obiger Satz gilt genauso für zeitabhängige Vektorfelder $X$.}
+Der folgende Beweis nutzt nämlich nur die Momentan\-werte von $X$.
+
+\begin{proof}[Beweis von Satz~\ref{th:logLinearError}]
+Die Ableitung nach der Produktregel und nach Satz~\ref{th:DExp} liefert
+\begin{align*}
+	&\quad\frac{\dt}{\dt t}
+	\big(
+		\exp(\tilde{Y}^\fg(t))\,\gamma(t)
+	\big)
+	\nonumber\\
+	&=
+	\Tt R_{\gamma(t)}|_{\exp(\tilde{Y}^\fg(t))}
+	\cdot
+	\Tt R_{\exp(\tilde{Y}^\fg(t))}|_e
+	\cdot
+	E(\ad(\tilde{Y}^\fg(t)))
+	\cdot
+	\dot{\tilde{Y}}^\fg(t)
+	+
+	\Tt L_{\exp(\tilde{Y}^\fg(t))}|_{\gamma(t)}
+	\cdot
+	\dot{\gamma}(t)
+	\ .
+\end{align*}
+Mit $\dot{\gamma}(t)=\Tt R_{\gamma(t)}|_e\cdot\nu+X^L|_{\gamma(t)}$ folgt
+\begin{align*}
+	&\quad\Tt R_{\exp(\tilde{Y}^\fg(t))\gamma(t)}
+	\big|_e^{-1}
+	\cdot
+	\frac{\dt}{\dt t}
+	\big(
+		\exp(\tilde{Y}^\fg(t))\,\gamma(t)
+	\big)
+	\nonumber\\
+	&=
+	E(\ad(\tilde{Y}^\fg(t)))
+	\cdot
+	\dot{\tilde{Y}}^\fg(t)
+	+
+	\Ad(\exp(\tilde{Y}^\fg(t)))\cdot\nu
+	+
+	\Ad(\exp(\tilde{Y}^\fg(t))\,\gamma(t))\cdot 
+	X^L|_{e}
+	\ .
+\end{align*}
+Es ist also $\exp(\tilde{Y}^\fg(t)$ genau dann eine Integral\-kurve zu $X$, wenn
+\begin{align*}
+	\nu
+	&=
+	E(\ad(\tilde{Y}^\fg(t)))
+	\cdot
+	\dot{\tilde{Y}}^\fg(t)
+	+
+	\Ad(\exp(\tilde{Y}^\fg(t)))\cdot\nu
+	\ .
+\end{align*}
+Mit Satz~\ref{th:AdExp} und der Funktion $E$ aus Satz~\ref{th:DExp} ist diese Gleichung äquivalent zu
+\begin{align*}
+	0 &= \dot{\tilde{Y}}^\fg(t) + \ad(\tilde{Y}^\fg(t))\cdot\nu
+	\ .
+\end{align*}
+Dies entspricht gerade der Parallelität bezüglich $\nabla^+_\nu$.
+\end{proof}
+
+\begin{example}[Lage bezüglich rotierender Systeme]
+
+\end{example}
 
 \section{Lie-Gruppen als riemannsche Mannigfaltigkeiten}
+\label{sec:lieRiemann}
 
 \subsection{Lie-Gruppen mit biinvarianter Metrik}
 
 \subsection{Riemannsche Exponentialabbildungen}
 
 \subsection{Cartan-Schouten-Zusammenhänge}
+
+\subsection{Zusammenhänge längs Kurven}
+
+\begin{itemize}
+\item Im Faserprodukt $\gamma^*\Tt G$ kann der Konnektor zu einer kovarianten Ableitung auf $\Tt G$ für einen Beobachter angepasst werden.
+
+\item $\gamma^*\Tt G$ ist mit $\Tt G$ ebenfalls trivialisierbar.
+
+\item Beschränkung auf metrische Zusammenhänge mit Beispiel rotierender raumfester Systeme.
+
+\item Kinemetik bei rotierenden Systemen ist \emph{exakt} beschrieben durch:
+\end{itemize}
+
+
 
 \section{Anwendung in der Navigation}
 
@@ -4077,6 +4312,11 @@ Communications on Pure and Applied Mathematics \textbf{7} (1954), 649--673.
 \'{E}.~Cartan and J.~A.~Schouten,
 \emph{On the geometry of the group-manifold of simple and semi-simple groups},
 Proceedings of the Koninklijke Akademie van Wetenschappen te Amsterdam \textbf{29} (1926), 803--815.
+
+\bibitem{BarrauBonnabel2014}
+A.~Barrau and S.~Bonnabel, 
+\emph{The invariant extended Kalman filter as a stable observer},
+arXiv preprint arXiv:1410.1465 (2014).
 
 \end{thebibliography}
 
