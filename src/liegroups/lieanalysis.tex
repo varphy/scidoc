@@ -1954,7 +1954,7 @@ Zusammengefasst erhalten wir
 	= \ad(\xi)\cdot\dot{h}_{\xi, \upsilon}(0, s) + \upsilon
 	\ .
 \end{align*}
-Dies ist eine gewöhnliche Diffenzialgleichung für $\dot{h}_{\xi, \upsilon}(0, s)$ auf dem endlichdimensionalen Vektorraum $\mathfrak{g}$.
+Dies ist eine gewöhnliche Differenzialgleichung für $\dot{h}_{\xi, \upsilon}(0, s)$ auf dem endlichdimensionalen Vektorraum $\mathfrak{g}$.
 Mit dem Anfangswert $\dot{h}_{\xi, \upsilon}(0, 0)=0$ finden wir
 \begin{align*}
 	\dot{h}_{\xi, \upsilon}(0, s)
@@ -2413,7 +2413,12 @@ Dann ist
 \end{align*}
 Mit $\Dt_{\Xi_1}\Ad|_{e}=\ad(\Xi_1)$ folgt die Aussage.
 \end{proof}
-Im vorangehenden Lemma und auch in Zukunft identifizieren wir die zweiten Faktoren in $G\times\fg$ und $\Tt_{(e,0)}(G\times\fg)=\fg\times\fg$ miteinander.
+
+\begin{example}[Faser und Vertikalraum]
+\label{ex:fiberAndVerticalSpace}
+Im vorangehenden Lemma und auch in Zukunft identifizieren wir Vektoren des zweiten Faktors in $G\times\fg$, also für festes $g\in G$ der Faser $\{g\}\times\fg$ des trivialisierten Tangentialbündels, und Vektoren des zweiten Faktors in $\Tt_{(e,0)}(G\times\fg)=\fg\times\fg$, also für festes $\Xi_1\in\fg$ des Raums $\{\Xi_1\}\times\fg$, miteinander.
+Der Raum $\{\Xi_1\}\times\fg$ wird sich als der in Definition~\ref{def:verticalSpace} eingeführte \mydef{Vertikalraum} herausstellen.
+
 Formal kann beispielsweise die Kurve 
 \begin{align*}
 	H=(H_1,H_2): \mathbb{R} &\rightarrow G\times\mathfrak{g}
@@ -2421,8 +2426,7 @@ Formal kann beispielsweise die Kurve
 	t&\mapsto(g, t\zeta)
 \end{align*}
 betrachtet werden,
-die $H(1)=(g,\zeta)\in G\times\mathfrak{g}$ und $\dot{H}(0)=(0,\zeta)\in\Tt_gG\times\mathfrak{g}$ miteinander identifiziert.
-In praktischen Rechnungen werden Vektoren einfach miteinander verrechnet.
+die $H(1)=(g,\zeta)\in G\times\mathfrak{g}$ und $\dot{H}(0)=(0,\zeta)\in\Tt_gG\times\mathfrak{g}$ miteinander identifiziert und ohne Weiteres deren additive Verrechnung untereinander ermöglicht.
 
 In einem weiteren Beispiel für diese Identifikation betrachten wir die Kurve $\Gamma:\mathbb{R}\rightarrow G\times\fg$, die $\Gamma(0)=(h, \upsilon)$ und $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$ erfüllt und durch
 \begin{align*}
@@ -2434,6 +2438,9 @@ In einem weiteren Beispiel für diese Identifikation betrachten wir die Kurve $\
 \end{align*}
 gegeben ist.
 Darin geschieht die Verrechnung von $\upsilon\in\fg$ und $\Xi_2\in\Tt_\upsilon\fg$ ganz natürlich.
+
+Wir halten fest, \emph{dass in praktischen Rechnungen Vektoren des Faservektorraums mit jenen des Vertikalraums einfach miteinander verrechnet werden können}.
+\end{example}
 
 \begin{proposition}
 \label{th:TRTLonTG}
@@ -2928,7 +2935,9 @@ Abgleich beider Aussagen liefert die Aussage.
 \end{proof}
 
 \begin{definition}
-Für $(h,\upsilon)\in G\times\fg$ nennen wir den Kern von $\Psi_1^{-1}\circ\Tt\pi|_{\Psi_1((h,\upsilon))}\circ\Psi_2(h,\upsilon\,;-,-)$ den \mydef{Vertikalraum} \begin{align*}
+\label{def:verticalSpace}
+Für $(h,\upsilon)\in G\times\fg$ nennen wir den Kern von $\Psi_1^{-1}\circ\Tt\pi|_{\Psi_1((h,\upsilon))}\circ\Psi_2(h,\upsilon\,;-,-)$ den \mydef{Vertikalraum} 
+\begin{align*}
 	\Vt_{(h,\upsilon)}(G\times\fg)
 \end{align*}
 an der Stelle $(h,\upsilon)$.
@@ -2943,7 +2952,7 @@ Für $(h,\upsilon)$ ist der Vertikalraum der durch
 gegebene Unterraum von $\fg\times\fg=\Tt_{(e,0)}(G\times\fg)$.
 \end{proposition}
 
-Vektoren im Vertikalraum $\Vt_{(h,\upsilon)}(G\times\fg)$ lassen sich, wie schon zuvor gezeigt, mit Vektoren im Basisraum $\{h\}\times\fg\subset G\times\fg$ identifizieren und unmittelbar verrechnen.
+Vektoren im Vertikalraum $\Vt_{(h,\upsilon)}(G\times\fg)$ lassen sich, wie in Beispiel~\ref{ex:fiberAndVerticalSpace} demonstriert, mit Vektoren im Basisraum $\{h\}\times\fg\subset G\times\fg$ identifizieren und als Vektoren in $\fg$ unmittelbar verrechnen.
 
 \subsubsection{Ableitung von Vektorfeldern}
 
@@ -3119,6 +3128,7 @@ Beispiel \ref{ex:ConnectionRn} illustriert für den $\mathbb{R}^n$, wie eine Pro
 Diese Projektion erfüllt das eingangs formulierte Ziel, Änderungen eines Vektorfelds längs vorgegebener Richtungen in der Form von Vektorfeldern auszudrücken.
 
 \begin{definition}
+\label{def:connection}
 Ein \mydef{Zusammenhang} auf $G$, genauer ein Zusammenhang im Tangentialbündel $\Tt G$, ist definiert durch eine \mydef{Konnektorprojektion}
 \begin{align*}
 	K: \Tt\Tt G \rightarrow \Tt G
@@ -3406,6 +3416,7 @@ Mit dieser Beziehung folgt die Aussage durch Einsetzen der Definitionen beider S
 
 Die kovariante Zeitableitung erfüllt offenbar die folgende Produktregel.
 \begin{proposition}
+\label{th:nablaDtProduct}
 Sei $\tilde{Y}:J\rightarrow\Tt G$ ein Vektorfeld längs einer Kurve und sei $f:J\rightarrow\mathbb{R}$ eine glatte Funktion.
 Die kovariante Zeitableitung genügt der Produktregel
 \begin{align*}
@@ -4061,45 +4072,79 @@ Durch den Übertrag von $A$ auf den Schätzwert erfährt also der verbleibende (
 \end{example}
 
 \emph{Zusammengefasst stellt der Cartan-Schouten-Zusammenhang $\nabla^+$ hinsichtlich Paralleltransport, Geodätischer, Torsion und Krümmung(sfreiheit) eine geeignete Geometrie für die Lageschätzung in der Navigation relativ zu einem nichtrotierenden raumfesten System bereit.}
-Im Abschnitt~\ref{sec:lieRiemann} betrachten wir die Kompatibilität von $\nabla^+$ mit der natürlichen Riemannschen Metrik auf der Lagemannigfaltigkeit $\SO(3)$.
+In Abschnitt~\ref{sec:lieRiemann} betrachten wir die Kompatibilität von $\nabla^+$ mit der natürlichen Riemannschen Metrik auf der Lagemannigfaltigkeit $\SO(3)$.
 
-\subsection{Zusammenhänge längs einer Kurve}
+\subsection{Lineare Zusammenhänge längs einer Kurve}
 \label{ssec:nablaCurve}
 
 Im Kontext der Lageschätzung in der Navigation ist damit umzugehen, dass das raumfeste System selbst gegenüber einem Inertialsystem rotiert.
 Um dieses Phänomen als Paralleltransport berücksichtigen zu können verallgemeinern wir in diesem Abschnitt den Begriff der kovarianten Zeitableitung aus Definition~\ref{def:nablaTime}.
 
-\subsubsection{Faserprodukt zu Kurven}
+\subsubsection{Lineare Zusammenhänge auf dem Faserprodukt}
 
 Sei $G$ eine Lie-Gruppe und $J\subset\mathbb{R}$ ein Intervall, auf dem eine (glatte) Kurve $\gamma:J\rightarrow G$ gegeben sei.
-Um die Ableitung ein Vektorfeld $\tilde{Y}$ längs $\gamma$ genauer zu studieren, greifen wir auf den Begriff des Faserprodukts $J\times_\gamma\Tt G$ zu.
-Dieses Vektorbündel studieren bequemerweise in der Parallelisierung von $G$ via $\Psi_1$ und bilden das Ergebnis erst am Ende auf $\Tt G$ ab.
+Um die Ableitung eines Vektorfelds $\tilde{Y}$ längs $\gamma$ genauer zu studieren, werfen wir einen genaueren Blick auf das Faserprodukt $J\times_\gamma\Tt G$.
 
 \begin{definition}
-Als \mydef{Faserprodukt} $J \times_\gamma(G\times\fg)$ bezeichnen wir das triviale Vektorbündel 
+Das \mydef{Faserprodukt} $J \times_\gamma\Tt G$ ist (mengentheoretisch) definiert als
 \begin{align*}
-	\varphi_\gamma^{-1}(e)\,\times\fg
+	J \times_\gamma\Tt G
+	&=
+	\big\{
+		(t,\xi_g) \in J\times\Tt G
+		\ \big|\ 
+		\gamma(t) = \pi(\xi_g)
+	\big\}
 	\ ,
 \end{align*}
-dessen Basismannigfaltigkeit die als Faser $\varphi_\gamma^{-1}(e)$ der Submersion
-\begin{align*}
-	\varphi_\gamma:
-	J \times G\ &\rightarrow G
-	\nonumber\\
-	(t, g) &\mapsto \gamma(t)\,g^{-1}
-\end{align*}
-definierte Untermannigfaltigkeit von $J \times G$ ist.
+worin $\xi_g\in\Tt_g G$ mit einem am Gruppenelement $g$ angehefteten Tangential\-vektor bezeichnet, den die Bündelprojektion $\pi$ auf den Basispunkt $g$ abbildet.
+
+Mit $\pi_J$ bezeichnen wir die in $J\times \Tt G$ durch $(t,\xi_g)\mapsto t$ definierte (Bündel-)Projektion,
+mit $\pi_{\Tt G}$ durch $(t,\xi_g)\mapsto\xi_g$ definierte Projektion auf $\Tt G$.
 \end{definition}
 
+Die dem Faserprodukt innewohnende Struktur eines Vektorbündels über $J$ gewinnen wir in der Trivialisierung über die auf $J\times\Tt G$ wohldefinierte Abbildung $\mathrm{id}\,\times\,\Psi_1^{-1}$.
+Dies führt zum Faserprodukt
+\begin{align*}
+	J \times_\gamma(G\times\fg)
+	&=
+	\big\{
+		(t,g,\xi) \in J\times (G\times\fg)
+		\ \big|\ 
+		\gamma(t) = g
+	\big\}
+\end{align*}
+mit der Bündelprojektion $\pi_J^\fg$, die auf $J\times G\times\fg$ durch $(t,g,\xi)\mapsto t$ erklärt ist.
+
+Die (zu $J$ diffeomorphe) Basismannigfaltigkeit des trivialen Vektorbündels $J \times_\gamma(G\times\fg)$ fassen wir als Untermannigfaltigkeit von $J\times G$ als das Bild des Graphen $t\mapsto(t,\gamma(t))$ der Kurve $\gamma$ auf.
+Sei $(t,\gamma(t))\in J \times_\gamma G$.
+Den Tangentialraum $\Tt_{(t,\gamma(t))}(J \times_\gamma G)$ können wir in der Form 
+\begin{align*}
+	\Tt_{(t,\gamma(t))}(J \times_\gamma G)
+	&=
+	\mathbb{R}\,
+	\begin{pmatrix}
+		1 \\ \dot{\gamma}(t)
+	\end{pmatrix}
+\end{align*}
+als Unterraum von $\Tt_tJ\times\Tt_{\gamma(t)}G=\mathbb{R}\times\Tt_{\gamma(t)}G$ darstellen.
+
+
+Sei $\tilde{Y}$ ein Vektorfeld längs $\gamma$ mit zugeordneter Trivialisierung $\tilde{Y}^\fg$.
+Das folgende, nach Konstruktion kommutative Diagramm zeigt, wie 
+aus $\tilde{Y}$ ein Schnitt im Vektorbündel $J\times_\gamma\Tt G$ über der Basis $J$ gewonnen wird.\footnote{
+	Ein \mydef{Schnitt} bezeichnet in einem Vektorbündel eine Abbildung, die Basispunkte auf an ihnen angeheftete Vektoren abbildet.
+	Die Komposition eines Schnitts und der folgenden Bündelprojektion ist demnach die Identität auf der Basismannigfaltigkeit.
+}
 \begin{center}
 \begin{tikzcd}
 & J \times_\gamma(G\times\fg)
-	\arrow{d}{p_J}
-	\arrow{r}{p_{G\times\fg}}
-& G \times \fg
-	\arrow{d}{\pi^\fg}
-	\arrow{r}{\Psi_1}
-& \Tt G
+	\arrow{d}{\pi_J^\fg}
+	\arrow{rr}{\mathrm{id}\,\times\,\Psi_1}
+& & J \times_\gamma\Tt G
+	\arrow{rr}{\pi_{\Tt G}}
+	\arrow{d}{\pi_J}
+& & \Tt G
 	\arrow{d}{\pi}
 \\
 J 	
@@ -4108,35 +4153,164 @@ J
 			   \tilde{Y}^\fg}
 	\arrow{r}{\mathrm{id}}
 & J
-	\arrow{r}{\gamma}
-& G
-	\arrow{r}{\mathrm{id}}
-& G	
+	\arrow{rr}{\mathrm{id}}
+& & J
+	\arrow{rr}{\gamma}
+&  & G	
 \end{tikzcd}
 \end{center}
 
+\begin{proposition}
+\label{th:DYbar}
+Sei $\bar{Y}$ der zu $\tilde{Y}$ gemäß obigem kommutativen Diagramm  zugehörige Schnitt in $J\times_\gamma\Tt G$.
+Es ist
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\bar{Y}\big|_t
+	&= \begin{pmatrix}
+		1 \\
+		\Psi_2\big(
+			\gamma(t), \tilde{Y}^\fg(t)
+			\,,\,
+			\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t), \dot{\tilde{Y}}^\fg(t)
+		\big)
+	\end{pmatrix}
+	\in
+	\Tt_{(t,
+		\Psi_1(\gamma(t),\,\tilde{Y}^\fg(t))
+	)}
+	(J \times_\gamma \Tt G)
+	\ ,
+\end{align*}
+wobei der Tangentialraum als Unterraum von $\Tt_t J\times\Tt_{\Psi_1(\gamma(t),\,\tilde{Y}^\fg(t))}\Tt G$ dargestellt ist.
 
-\begin{center}
-\begin{tikzcd}
-& J \times_\gamma(G\times\fg)
-	\arrow{d}{p_J}
-\\
-J 	
-	\arrow{ur}{\mathrm{id}\,\times\,
-			   \gamma\,\times\,
-			   \tilde{Y}^\fg}
-	\arrow{r}{\mathrm{id}}
-& J
-\end{tikzcd}
-\end{center}
+Die Ableitung des trivialisierten Schnitts $\bar{Y}^\fg=\mathrm{id}\,\times\,\gamma\,\times\,\tilde{Y}^\fg$ ist
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\bar{Y}^\fg\big|_t
+	&= \begin{pmatrix}
+		1 \\
+		\dot{\gamma}(t) \\
+		\dot{\tilde{Y}}^\fg(t)
+	\end{pmatrix}
+	\in
+	\mathbb{R}\times \Tt_{\gamma(t)}G\times\fg
+	\ .
+\end{align*}
+\end{proposition}
+\begin{proof}
+	Die erste Aussage folgt aus dem kommutativem Diagramm, der Kettenregel und Definition~\ref{def:Psi2},
+	die zweite Aussage ist trivial.
+\end{proof}
+
+Der \mydef{Vertikalraum} in einem Vektorbündel ist wie im Spezialfall des Tangentialbündels, siehe Definition~\ref{def:verticalSpace}, definiert als Kern der Ableitung der Bündelprojektion, in unserem Falle $\pi_J$ bzw. deren Trivialisierung $\pi_J^\fg$.
+\begin{proposition}
+Sei $(t,\gamma(t),\xi)\in J \times_\gamma(G\times\fg)\subset J \times G\times\fg$.
+Der Vertikalraum (bezüglich $\pi_J^\fg$) ist der durch
+\begin{align*}
+	\Vt_{(t,\gamma(t),\xi)}(J \times_\gamma(G\times\fg))
+	&=\{0\}\times\{0\}\times\fg	
+\end{align*}
+gegebene Unterraum von $\mathbb{R}\times \Tt_{\gamma(t)}G\times\fg$.
+\end{proposition}
+\begin{proof}
+Auf $J\times G\times\fg$ hat die Bündelprojektion $\pi_J:(t,g,\xi)\mapsto t$ die ($\mathbb{R}$-wertige) Ableitung
+\begin{align*}
+	\dt\pi_J
+	\big|_{(t,g,\xi)}\cdot
+	\begin{pmatrix}
+		\tau \\ \upsilon_g \\ \zeta
+	\end{pmatrix}
+	&= \tau
+\end{align*}
+für $(\tau, \upsilon_g, \zeta)\in\Tt_tJ\times\Tt_gG\times\Tt_\xi\fg=\mathbb{R}\times\Tt_gG\times\fg$.
+Die Beschränkung der Ableitung auf den Tangentialraum $\Tt_{(t,\gamma(t))}(J \times_\gamma G)\times\fg$ des Faserprodukts hat entsprechend die Form
+\begin{align*}
+	\begin{pmatrix}
+		\tau \\ \dot{\gamma}(t)\tau \\ \zeta
+	\end{pmatrix}
+	\mapsto \tau
+	\ .
+\end{align*}
+Kern dieser Beschränkung ist der behauptete Vertikalraum.
+\end{proof}
+
+\emph{Vektoren des Vertikalraums $\Vt_{(t,\gamma(t),\xi)}(J \times_\gamma(G\times\fg))$ können mit Vektoren des Faser\-raums $\{t\}\times\{\gamma(t)\}\times\fg$ nicht nur identifiziert, sondern auch ohne Weiteres verrechnet werden.}
+Analog zu Beispiel~\ref{ex:fiberAndVerticalSpace} können wir dazu etwa die Kurve
+\begin{align*}
+	H:
+	\tau
+	&\mapsto
+	\begin{pmatrix}
+		t \\
+		\gamma(t) \\
+		\xi + \zeta\tau
+	\end{pmatrix}
+\end{align*}
+heranziehen,
+für die $H(1)=(t,\gamma(t),\xi+\zeta)$ und $\dot{H}(0)=(0,0,\zeta)$ gilt.
+
+Einen Zusammenhang auf $J \times_\gamma(G\times\fg)$ gewinnen wir somit durch Projektion der Ableitung $\dt\bar{Y}^\fg/\dt t$ aus Satz~\ref{th:DYbar} auf den Vertikalraum,
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\bar{Y}^\fg\big|_t
+	&= \begin{pmatrix}
+		1 \\
+		\dot{\gamma}(t) \\
+		\dot{\tilde{Y}}^\fg(t)
+	\end{pmatrix}
+	\mapsto
+	\dot{\tilde{Y}}^\fg(t)
+	+ \alpha(t,\tilde{Y}^\fg(t)) \cdot 1
+	+ \kappa(t,\tilde{Y}^\fg(t)) \cdot 
+	\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t)
+	\ .
+\end{align*}
+Neben einem Konnektor $\kappa$ der Form wie in Definition~\ref{def:connection} liefert die Projektion für den ersten Faktor einen zusätzlichen Konnektorterm $\alpha$ mit Werten in $\Vt_{(t,\gamma(t),\xi)}(J \times_\gamma(G\times\fg))=\fg$.
+Die $\gamma(t)$-Abhängigkeit der Konnektoren $\alpha$ und $\kappa$ sei dabei, sofern vorhanden, durch die $t$-Abhängigkeit implizit vorgegeben.
+Im weiteren Verlauf interessieren wir uns nur für jene Zusammenhänge, deren Konnektoren $\alpha$ und $\kappa$ \emph{linear} von $\tilde{Y}^\fg$ abhängen und definieren
+\begin{align*}
+	\alpha(t,\tilde{Y}^\fg(t)) &= \alpha|_t\cdot\tilde{Y}^\fg(t)
+	\nonumber\\
+	\kappa(t,\tilde{Y}^\fg(t)) \cdot 
+	\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t)
+	&=
+	\kappa|_t(\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t), \tilde{Y}^\fg(t))
+\end{align*}
+mit dem linearen Operator $\alpha|_t$ auf $\fg$ und der $\fg$-wertigen Bilinearform $\kappa|_t$ auf $\fg$.
+\begin{proposition}
+Sei $\tilde{Y}$ ein Vektorfeld längs der Kurve $\gamma:J\rightarrow G$ mit Trivialisierung.
+Durch
+\begin{align*}
+	\Psi_1\big(
+		\gamma(t),
+		\dot{\tilde{Y}}^\fg(t)
+		+
+		\alpha|_t\cdot\tilde{Y}^\fg(t)
+		+
+		\kappa|_t(
+			\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t),
+			\tilde{Y}^\fg(t)
+		)
+	\big)
+\end{align*}
+wird eine kovariante Zeitableitung, d.~h. ein linearer Operator auf dem Raum der Vektorfelder längs $\gamma$ definiert, der die Produktregel nach Satz~\ref{th:nablaDtProduct} erfüllt.
+\end{proposition}
+\begin{proof}
+	Die nach Konstruktion trivialen Aussagen überprüft man direkt.
+\end{proof}
+
+Ist auf $G$ durch den Konnektor $\kappa$ bereits ein Zusammenhang erklärt,
+so wird im längs einer Kurve~$\gamma$ zurückgezogenen Vektorbündel $J \times_\gamma\Tt G$ durch Vorgabe eines geschwindigkeits\-unabhängigen Konnektors $\alpha$ eine Familie von kovarianten Zeitableitungen gewonnen.
+Wie im Folgenden diskutiert, sind unter diesen solche mit sinnvollem physikalischen Gehalt.
 
 \subsubsection{Kovariante Ableitungen längs einer Kurve}
 
-Unter den möglichen linearen Zusammenhängen auf dem Vektorbündel $J\times_\gamma\Tt G$ interessieren uns im weiteren Verlauf nur noch solche, deren geschwindigkeits\-unabhängiger Teil eine Derivation auf $\fg$ definiert.
+Unter den möglichen linearen Zusammenhängen auf dem Vektorbündel $J\times_\gamma\Tt G$ interessieren uns im weiteren Verlauf nur noch solche, deren geschwindigkeits\-unabhängiger Konnektor $\alpha$ eine Derivation auf $\fg$ definiert.
 \begin{definition}
 Sei $\nabla$ ein affiner Zusammenhang auf der Lie-Gruppe $G$ und sei $\nu\in\fg$.
-Wir nennen $\nabla_\nu$ den linearen Zusammenhang auf dem Faserprodukt $J\times_G\Tt G$,
-dessen \mydef{kovariante Ableitung längs einer Kurve} durch
+Wir bezeichnen mit $\nabla_\nu$ den linearen Zusammenhang auf dem Faserprodukt $J\times_\gamma\Tt G$,
+dessen kovariante Zeitableitung durch
 \begin{align*}
 	\frac{\nabla_{\nu}}{\dt t}
 	\tilde{Y}(t)
@@ -4147,7 +4321,7 @@ dessen \mydef{kovariante Ableitung längs einer Kurve} durch
 	\Psi_1\big(	
 	\gamma(t),\,
 		\ad(\nu)\cdot
-		\tilde{Y}^\fg
+		\tilde{Y}^\fg(t)
 	\big)
 \end{align*}
 gegeben ist.
@@ -4160,19 +4334,19 @@ Für den Zusammenhang $\nabla^+$ gilt insbesondere
 	&=
 	\Psi_1\big(	
 	\gamma(t),\,
-		\dot{\tilde{Y}}(t)
+		\dot{\tilde{Y}}^\fg(t)
 		+
 		\ad(\nu)\cdot
-		\tilde{Y}^\fg
+		\tilde{Y}^\fg(t)
 	\big)
 	\ .
 \end{align*}
-Mit einem Zusammenhang der Form $\nabla^+_{\nu}$ auf dem Faserprodukt $J\times_G\Tt G$ können wir eine \emph{exakte} Charakterisierung von Integralkurven fassen, die gegenüber einer gegebenen Integralkurve um (beliebig große) virtuelle Verrückungen verschobene sind.
+Mit einem Zusammenhang der Form $\nabla^+_{\nu}$ auf dem Faserprodukt $J\times_\gamma\Tt G$ gewinnen wir eine \emph{exakte} Darstellung von Integralkurven, die gegenüber einer gegebenen Integralkurve um \emph{beliebig große} virtuelle Verrückungen verschoben sind.
 \begin{theorem}
 \label{th:logLinearError}
 Sei $X^R_\nu$ ein rechtsinvariantes und $X^L$ ein linksinvariantes Vektorfeld auf einer Lie-Gruppe $G$ mit $X^R_\nu|_g=\Tt R_g|_e\cdot\nu$,
 wobei $\nu\in\fg$.
-Sei $J\subset\mathbb{R}$ ein Intervall und $\gamma:J\rightarrow G$ ein Integralkurve zum Vektorfeld
+Sei $J\subset\mathbb{R}$ ein Intervall und $\gamma:J\rightarrow G$ eine Integralkurve zum Vektorfeld
 \begin{align*}
 	X &= X^R_\nu + X^L
 	\ .
@@ -4192,9 +4366,9 @@ ist genau dann eine Integralkurve zu $X$, wenn
 \end{align*}
 d.~h. wenn $\tilde{Y}(t)$ bezüglich $\nabla^+_\nu$ parallel ist.
 \end{theorem}
-Den Paralleltransport bezüglich $\nabla^+_\nu$ bezeichnen Barrau and Bonnabel \cite{BarrauBonnabel2014} im Kontext von Schätzfehler auf Lie-Gruppen als \mydef{log-lineare Fehlerpropagation}.
-Der dadurch definierte Transport von Tangentialvektoren ist unabhängig von der Kurve $\gamma(t)$ und ausschließlich durch den Vektor $\nu\in\fg$ bestimmt.
-\emph{Obiger Satz gilt genauso für zeitabhängige Vektorfelder $X$.}
+Der Paralleltransport bezüglich $\nabla^+_\nu$ ist im Kontext von Schätzfehlern auf Lie-Gruppen als \mydef{log-lineare Fehlerpropagation} \cite{BarrauBonnabel2014} bekannt.
+Dieser Transport von Tangentialvektoren ist unabhängig von der Kurve $\gamma(t)$ und ausschließlich durch den Vektor $\nu\in\fg$ bestimmt.
+Wir notieren, dass \emph{obiger Satz genauso für zeitabhängige Vektorfelder $X$ gilt.}
 Der folgende Beweis nutzt nämlich nur die Momentan\-werte von $X$.
 
 \begin{proof}[Beweis von Satz~\ref{th:logLinearError}]
@@ -4240,7 +4414,7 @@ Mit $\dot{\gamma}(t)=\Tt R_{\gamma(t)}|_e\cdot\nu+X^L|_{\gamma(t)}$ folgt
 	X^L|_{e}
 	\ .
 \end{align*}
-Es ist also $\exp(\tilde{Y}^\fg(t)$ genau dann eine Integral\-kurve zu $X$, wenn
+Es ist also $\exp(\tilde{Y}^\fg(t))\,\gamma(t)$ genau dann eine Integral\-kurve zu $X$, wenn
 \begin{align*}
 	\nu
 	&=
@@ -4260,6 +4434,63 @@ Dies entspricht gerade der Parallelität bezüglich $\nabla^+_\nu$.
 \end{proof}
 
 \begin{example}[Lage bezüglich rotierender Systeme]
+Die Lage eines starren Körpers $C=C_{\nav\body}\in\SO(3)$, vgl. Beispiel~\ref{ex:attitude} transformiert körperfeste Koordinaten in raumfeste Koordinaten.
+In den bisherigen Beispielen sind wir davon ausgegangen, dass das raumfeste System nicht gegenüber einem Inertialsystem rotiert.
+
+Betrachtet man in der Navigation als raumfestes System den starren Körper Erde, so handelt es sich tatsächlich um ein System,
+das mit konstanter Winkelgeschwindigkeit gegenüber einem Inertialsystem rotiert.
+Eine variable Winkelgeschwindigkeit liegt zum Beispiel vor, wenn das raumfeste System zu jedem Zeitpunkt durch die Nord-, Ost- und Tiefenachsen (englisch \emph{North-East-Down} oder \emph{NED}) der Momentan\-position auf der Erde gegeben ist, diese aber einer translatorischen Bewegung unterworfen ist.
+Die hier induzierte Winkelgeschwindigkeit gegenüber einem Inertialsystem wird Transportrate genannt.
+
+Sei $C_{\inert\nav}\in\SO(3)$ die Transformationsmatrix vom raumfesten in ein (beliebiges) Inertialsystem $\inert$.
+Diese genüge der Bewegungsgleichung
+\begin{align*}
+	\dot{C}_{\inert\nav}
+	&= C_{\inert\nav}\,\Omega_{\inert\nav}
+\end{align*}
+mit \emph{bekannter} Winkelgeschwindigkeit $\Omega_{\inert\nav}\in\fso(3)$.
+Im körperfesten System $\body$ messen die Trägheitssensoren die Winkelgeschwindigkeit $\Omega=\Omega_{\inert\body}\in\fso(3)$ gegenüber dem Inertialsystem: $\dot{C}_{\inert\body}=C_{\inert\body}\,\Omega$.
+
+Für die uns interessierende Lage $C=C_{\inert\nav}\trans\,C_{\inert\body}$ finden wir
+\begin{align*}
+	\dot{C} &= 
+	-\Omega_{\inert\nav}\,C
+	+
+	C\,\Omega
+	\ .
+\end{align*} 
+Die Winkelgeschwindigkeit $\Omega_{\inert\nav}$ ist nach dieser Gleichung invariant gegenüber Rotationen auf körperfester Seite.
+Die körperfest gemessene Winkelgeschwindigkeit $\Omega$ hängt ihrerseits nicht von der Wahl des raumfesten Koordinatensystems ab.
+$\Omega_{\inert\nav}$ und $\Omega$ lassen sich entsprechend als rechts- bzw. linksinvariantes Vektorfeld auffassen.
+In der Tat lässt sich obige Bewegungsgleichung formal als
+\begin{align*}
+	\dot{C} &=
+	\Tt R_C|_e\cdot (-\Omega_{\inert\nav})
+	+
+	\Tt L_C|_e\cdot \Omega
+\end{align*} 
+darstellen.
+
+Sei zum Zeitpunkt $t=t_0$ eine Schätzung $\hat{C}$ für die Lage gegeben.
+Ihre Beziehung zur wahren Lage $C$ sei wie in vorherigen Beispielen durch
+\begin{align*}
+	C(t_0) &= \exp([\tilde{y}(t_0)]_\times)\,\hat{C}(t_0)
+\end{align*}
+mit dem Lagefehler $\tilde{y}(t_0)\in\mathbb{R}^3$ gegeben,
+wobei wir wie zuvor Fehlervektoren vermöge der Isomorphie $[-]_\times:(\mathbb{R}^3,\times)\rightarrow\fso(3)$ in den $\mathbb{R}^3$ zurückziehen.
+
+Für die zeitliche Propagation des Lagefehlers fassen wir diesen als Vektorfeld $\tilde{y}(t)$ längs der Kurve $t\mapsto\hat{C}(t)$ auf.
+Nach Satz~\ref{th:logLinearError} erfüllt $\tilde{y}(t)$ die Differenzialgleichung
+\begin{align*}
+	\dot{\tilde{y}}
+	&=
+	\omega_{\inert\nav}\times\tilde{y}
+	\ ,
+\end{align*}
+wobei $\omega_{\inert\nav}\in\mathbb{R}^3$ durch $[\omega_{\inert\nav}]_\times=\Omega_{\inert\nav}$ definiert ist.
+
+\emph{Die Fehlerpropagation für Lageschätzungen bezüglich mit Winkelgeschwindigkeit $\Omega_{\inert\nav}$ rotierender raumfester Systeme wird exakt durch den Zusammenhang $\nabla^+_{-\Omega_{\inert\nav}}$ beschrieben.
+Insbesondere erfüllt die Fehlerpropagation damit eine lineare Diffenzialgleichung.}
 
 \end{example}
 
@@ -4271,18 +4502,6 @@ Dies entspricht gerade der Parallelität bezüglich $\nabla^+_\nu$.
 \subsection{Riemannsche Exponentialabbildungen}
 
 \subsection{Cartan-Schouten-Zusammenhänge}
-
-\subsection{Zusammenhänge längs Kurven}
-
-\begin{itemize}
-\item Im Faserprodukt $\gamma^*\Tt G$ kann der Konnektor zu einer kovarianten Ableitung auf $\Tt G$ für einen Beobachter angepasst werden.
-
-\item $\gamma^*\Tt G$ ist mit $\Tt G$ ebenfalls trivialisierbar.
-
-\item Beschränkung auf metrische Zusammenhänge mit Beispiel rotierender raumfester Systeme.
-
-\item Kinemetik bei rotierenden Systemen ist \emph{exakt} beschrieben durch:
-\end{itemize}
 
 
 
