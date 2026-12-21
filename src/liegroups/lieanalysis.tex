@@ -102,12 +102,17 @@
 \newcommand{\Ad}{\mathrm{Ad}}
 \newcommand{\Rho}{\mathrm{P}}
 
+\newcommand{\GL}{\mathrm{GL}}
 \newcommand{\SO}{\mathrm{SO}}
 \newcommand{\fso}{\mathfrak{so}}
+\newcommand{\fgl}{\mathfrak{gl}}
 \newcommand{\fg}{\mathfrak{g}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\der}{\mathfrak{der}}
 
 \newcommand{\Tr}{\mathrm{Sp}}
 \newcommand{\expM}{\exp_\mathsf{M}}
+\newcommand{\expO}{\exp_\mathsf{O}}
 
 \newcommand{\cZ}{\mathcal{Z}}
 \newcommand{\cS}{\mathcal{S}}
@@ -120,7 +125,7 @@
 % title %
 % %%%%%%%
 
-\title{Zu Analysis und Zusammenhängen auf Lie-Gruppen}
+\title{Lie-Gruppen in der Navigation}
 \author{Hendrik Meier}
 
 \affil{Oberuhldingen}
@@ -139,14 +144,16 @@
 \maketitle
 
 Dieser Aufsatz diskutiert auf einführender Weise Aspekte der Analysis und Zusammenhangstheorie auf Lie-Gruppen.
-Die ursprüngliche Motivation ist dabei gewesen, im Kontext der Navigation zu klären, welcher Zusammenhang den Transport von Fehlervektoren und Kovarianzen für die Raumlage geometrisch adäquat beschreibt.
+Motivation ist dabei, im Kontext der Navigation zu klären, wie der Transport von Fehlervektoren und Kovarianzen geometrisch adäquat beschrieben werden kann.
 Im Vergleich zu dieser doch überschaubaren Motivation ist der Aufsatz recht lang geworden, zum Einen da er keine Lücken lassen wollte und da er zum Anderen auch den einen oder anderen Abstecher mitnahm.
 
-Es wird vorausgesetzt, dass der Leser mit dem Mannigfaltigkeitsbegriff und der Differenzialrechnung auf höherdimensionalen Räumen vertraut ist, wie sie im mathematischen Grundstudium in der Regel vermittelt wird.
+Es wird vorausgesetzt, dass der Leser mit der Differenzialrechnung auf höherdimensionalen Räumen sowie mit den Begriffen der Mannigfaltigkeit und des Tangentialbündels vertraut ist,
+wie dies im mathematischen Grundstudium in der Regel vermittelt wird.
 
 Es ist dem Autor dabei ein Anliegen, die Notation möglichst transparent zu halten. Beispielsweise wird in der differenzialgeometrischen Literatur häufig die gleiche $[-,-]$-Notation sowohl für Ableitungen als auch für die algebraische Lie-Klammer verwendet, was hier vermieden werden soll.
 Auch ist es Intention, miteinander identifizierbare, jedoch nicht gleiche Räume in der Notation sauber zu unterscheiden und die entsprechenden Transformationen stets explizit mitzuführen.
 
+\newpage
 \section{Differenzialrechnung auf Lie-Gruppen}
 
 \subsection{Lie-Gruppen}
@@ -172,6 +179,11 @@ glatte (d.~h. $C^\infty$) Abbildungen sind.
 Für die Multiplikation leitet $G\times G$ seine $C^\infty$-Struktur von jener von $G$ ab.
 \end{definition}
 
+\begin{example}[Allgemeine lineare Gruppe]
+Die allgemeine lineare Gruppe $\GL(n)$ ist die Gruppe der invertierbaren $n\times n$-Matrizen.
+Als solche ist sie als Urbild $\det^{-1}(\mathbb{R}\backslash\{0\})$ der (stetigen) Determinantenfunktion eine offene Untermannigfaltigkeit des Vektorraums $\mathbb{R}^{n\times n}$ aller Matrizen.
+\end{example}
+
 \begin{example}[Lage eines Körpers]
 \label{ex:attitude}
 Die Lage eines starren Körpers im dreidimensionalen euklidischen Raum beschreiben wir mathematisch durch ein Element $C$ der Gruppe $\SO(3)$ der eigentlichen Drehmatrizen.
@@ -192,12 +204,25 @@ $v_\nav=(v_\nav^x, v_\nav^y, v_\nav^z)\in\mathbb{R}^3$ und in körperfesten Koor
 	+ v_\body^z e_z^\body
 	\ .
 \end{align*}
-Als \mydef{Lage} des starren Körpers bezüglich des raumfesten Systems definieren wir die Transformationsmatrix $C_{\nav\body}\in\SO(3)$, die körperfeste Koordinaten in raumfeste überführt,
+Als \mydef{Lage} des starren Körpers bezüglich des raumfesten Systems definieren wir die Transformationsmatrix $C_{\nav\body}$, die körperfeste Koordinaten in raumfeste überführt,
 \begin{align*}
 	v_\nav &= C_{\nav\body} \cdot v_\body
 	\ .
 \end{align*}
-Die Gruppe $\SO(3)$, die nach dem folgenden Satz eine Lie-Gruppe ist, begleitet uns den Aufsatz hindurch immer wieder in Beispielen.
+Die durch $C_{\nav\body}$ beschriebene lineare Transformation muss aus physikalischen Gründen abstands-, winkel- und orientierungs\-erhaltend sein,
+also der speziell-orthogonalen Gruppe
+\begin{align*}
+	SO(3)
+	&=
+	\big\{
+		C\in\GL(3)
+		\,|\,
+		CC\trans=I\,,\ \det C=1
+	\big\}
+\end{align*}
+angehören. ($I$ bezeichnet die Einheitsmatrix.)
+
+Die Gruppe $\SO(3)$, die nach dem folgenden Satz eine Lie-Gruppe ist, begleitet uns im Folgenden immer wieder in Beispielen.
 \end{example}
 
 \begin{theorem}
@@ -208,7 +233,7 @@ Die Matrixgruppe $\SO(n)$ ist für $n\geq 2$ eine kompakte Lie-Gruppe.
 $\SO(n)$ ist die Gruppe der $n\times n$-Matrizen $C$ mit $CC\trans=I$ und $\det C=1$, worin $I$ die Einheitsmatrix bezeichnet.
 
 Wir zeigen, dass $\SO(n)$ Untermannigfaltigkeit einer offenen Teilmenge des  Vektorraums $\mathbb{R}^{n\times n}$ der $n\times n$-Matrizen ist.
-Sei dazu $\mathrm{GL}_+(n)$ die im Raum der $n\times n$-Matrizen offene Menge der Matrizen mit positiver Determinante.
+Sei dazu $\mathrm{GL}_+(n)\subset\GL(n)$ die im Raum der $n\times n$-Matrizen offene Menge der Matrizen mit positiver Determinante.
 Auf $\mathrm{GL}_+(n)$ betrachten wir die Abbildung
 \begin{align*}
 	\varphi: 
@@ -287,6 +312,12 @@ da mit $R_g$ auch $\Tt R_g$ umkehrbar (und glatt) ist.
 Mittels $\Psi_1^{-1}$ wird $\Tt G$ auf das triviale Bündel $G\times\fg$ diffeomorph abgebildet.
 
 \begin{example}
+\begin{align*}
+	\fgl(n) &= \mathbb{R}^{n\times n}
+\end{align*}
+\end{example}
+
+\begin{example}
 Sei $\varphi:A\mapsto AA\trans - I$ die bereits im Beweis zu \ref{th:SO3} verwendete Submersion $\mathrm{GL}_+(n)\rightarrow\mathrm{Sym}(n)$, als deren Faser $\varphi^{-1}(0)$ wir $\SO(n)$ als Untermannigfaltigkeit gewinnen.
 
 Den Tangentialraum $\Tt_I\SO(n)$ an der Einheitsmatrix, dem neutralen Element von $\SO(n)$, nennen wir
@@ -299,7 +330,7 @@ Wir erhalten ihn als Unterraum von $\Tt_I\mathrm{GL}_+(n)=\mathbb{R}^{n\times n}
 	\fso(n) &= 
 	\big\{
 		A\in\mathbb{R}^{n\times n}
-		\big| 	
+		\,\big|\,
 		A = -A\trans
 	\big\}
 	\ .
@@ -339,8 +370,14 @@ Ein Vektorfeld $X$ auf $G$ nennen wir genau dann \mydef{rechtsinvariant}, wenn
 	X|_{hg} &= \Tt R_g|_h\cdot X|_{h}
 \end{align*}
 für alle $g\in G$ gilt.
+Analog nennen wir ein Vektorfeld $X$ genau dann \mydef{linksinvariant}, wenn
+\begin{align*}
+	X|_{gh} &= \Tt L_g|_h\cdot X|_{h}
+\end{align*}
+für alle $g\in G$ gilt.
 \end{definition}
 
+Da $\Psi_1$ das Tangentialbündel über die Rechtsmultiplikation parallelisiert, sind die rechtsinvarianten Felder im Folgenden deutlich präsenter.
 Ein rechtsinvariantes Vektorfeld~$X$ ist über seinen Wert $X|_e$ am neutralen Element eindeutig bestimmt und kann daher mit dem Tangentialvektor $\xi=X|_e\in\mathfrak{g}$ identifiziert werden.
 
 \begin{example}[Lagefehler]
@@ -619,17 +656,17 @@ für die Ableitung $\Dt\,\mathrm{inv}|_{g}:\mathfrak{g}\rightarrow\mathfrak{g}$.
 \end{corollary}
 
 \begin{example}
-Für eine Kurve $C:\mathbb{R}\rightarrow\SO(n)$ gilt
+Für eine Kurve $C:\mathbb{R}\rightarrow\GL(n)$ gilt
 \begin{align*}
-	\dot{C}\trans &= -C\trans\dot{C}C\trans
+	\frac{\dt C^{-1}}{\dt t} &= -C^{-1}\dot{C}C^{-1}
 	\ ,
 \end{align*}
-wie man durch Ableiten aus $CC\trans=I$ unmittelbar erhält.
+wie man durch Ableiten aus $CC^{-1}=I$ unmittelbar erhält.
 
-Wir setzen $A=\dot{C}C\trans$ für die in $\fso(n)$ angegebene Zeitableitung von $C$ und für die in $\fso(n)$ angegebene Zeitableitung der Inversen $C\trans$ setzen wir $A'=\dot{C}\trans C$.
+Wir setzen $A=\dot{C}C^{-1}$ für die in $\fgl(n)$ angegebene Zeitableitung von $C$ und für die in $\fgl(n)$ angegebene Zeitableitung der Inversen $C^{-1}$ setzen wir $A'=(\dt C^{-1}/\dt t)\,C$.
 Eliminierung von $\dot{C}$ liefert nun
 \begin{align*}
-	A' &= -C\trans A C = -\Ad(C\trans)\cdot A
+	A' &= -C^{-1} A C = -\Ad(C^{-1})\cdot A
 \end{align*}
 \end{example}
 
@@ -871,47 +908,46 @@ Das Lie-Produkt gibt also an,
 \emph{inwiefern das zeitweise Folgen der Integralkurven zweier Vektorfelder nicht kommutiert}.
 \end{example}
 
-\begin{example}
-Wir betrachten auf $M=\mathbb{R}^2$ die zwei Vektorfelder $X|_{(x,y)}=(1,0)$ und $Y|_{(x,y)}=(0,x)$.
-Integralkurven zu $X$ haben offenbar die Form
-\begin{align*}
-	\Phi_X(t; x_0,y_0) &=
-	\begin{pmatrix}
-		x_0 + t \\ y_0
-	\end{pmatrix}
-	\ .
-\end{align*}
-Wegen $\Dt\Phi_X(t)=\mathrm{id}$ ist das vom Zeitpunkt $t=-\varepsilon$ zum Zeitpunkt $t=0$ durch Push-Forward mit $\Phi_X$ transportierte Vektorfeld $Y$ durch
-\begin{align*}
-	Y|_{\Phi_X(-\varepsilon; x_0,y_0)} 
-	&= 	Y|_{(x_0-\varepsilon,y_0)} 
-	= \begin{pmatrix}
-		0 \\ x_0-\varepsilon
-	\end{pmatrix}
-\end{align*}
-gegeben, es ist also
-\begin{align*}
-	Y|_{\Phi_X(-\varepsilon; x_0,y_0)}
-	-
-	Y|_{(x_0,y_0)}  
-	&= 
-	\varepsilon\begin{pmatrix}
-		0 \\ -1
-	\end{pmatrix}
-	\ .
-\end{align*}
-Der Differenzenquotient stimmt wie erwartet mit dem Wert des Lie-Produkts bzw. der Lie-Klammer
-\begin{align*}
-	\{X,Y\}|_{(x_0,y_0)}
-	&= [X,Y]|_{(x_0,y_0)}
-	= 
-	\begin{pmatrix}
-		0 \\ -1
-	\end{pmatrix}
-\end{align*}
-überein, wie man leicht nachrechnet.
-
-\end{example}
+%\begin{example}
+%Wir betrachten auf $M=\mathbb{R}^2$ die zwei Vektorfelder $X|_{(x,y)}=(1,0)$ und $Y|_{(x,y)}=(0,x)$.
+%Integralkurven zu $X$ haben offenbar die Form
+%\begin{align*}
+%	\Phi_X(t; x_0,y_0) &=
+%	\begin{pmatrix}
+%		x_0 + t \\ y_0
+%	\end{pmatrix}
+%	\ .
+%\end{align*}
+%Wegen $\Dt\Phi_X(t)=\mathrm{id}$ ist das vom Zeitpunkt $t=-\varepsilon$ zum Zeitpunkt $t=0$ durch Push-Forward mit $\Phi_X$ transportierte Vektorfeld $Y$ durch
+%\begin{align*}
+%	Y|_{\Phi_X(-\varepsilon; x_0,y_0)} 
+%	&= 	Y|_{(x_0-\varepsilon,y_0)} 
+%	= \begin{pmatrix}
+%		0 \\ x_0-\varepsilon
+%	\end{pmatrix}
+%\end{align*}
+%gegeben, es ist also
+%\begin{align*}
+%	Y|_{\Phi_X(-\varepsilon; x_0,y_0)}
+%	-
+%	Y|_{(x_0,y_0)}  
+%	&= 
+%	\varepsilon\begin{pmatrix}
+%		0 \\ -1
+%	\end{pmatrix}
+%	\ .
+%\end{align*}
+%Der Differenzenquotient stimmt wie erwartet mit dem Wert des Lie-Produkts bzw. der Lie-Klammer
+%\begin{align*}
+%	\{X,Y\}|_{(x_0,y_0)}
+%	&= [X,Y]|_{(x_0,y_0)}
+%	= 
+%	\begin{pmatrix}
+%		0 \\ -1
+%	\end{pmatrix}
+%\end{align*}
+%überein, wie man leicht nachrechnet.
+%\end{example}
 
 \begin{proof}[Beweis von \ref{th:LieBracket}]
 Zum Beweis dieser lokalen Aussage nehmen wir ohne Einschränkung $M=\mathbb{R}^n$ an.
@@ -1077,9 +1113,23 @@ und $L_{\gamma(0)}=L_{e}=\mathrm{id}$.
 
 \begin{example}
 \label{ex:flowSOn}
-Auf $\SO(n)$ für $n\geq 2$ sei die Kurve $C(t)=\expM(tA)$ mit $A\in\fso(n)$ vorgegeben.
-$\expM$ ist hier die durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte Matrixexponentialfunktion.\footnotemark
-Offenbar ist $C(0)=I$ und $\dot{C}(t)=A\expM(tA)=AC(t)$. Der Ausdruck $AC(t)$ ist gleich dem Wert des durch $A$ definierten rechtsinvarianten Feld~$X_A$ an der Stelle $C(t)$.
+Wir bezeichnen für eine (quadratische) Matrix $A$ mit 
+\begin{align*}
+	\expM
+\end{align*}
+die durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte Matrixexponentialfunktion.
+Mittels dieser sei auf $\GL(n)$ bzw. $\SO(n)$ die Kurve  $C(t)=\expM(tA)$ mit $A\in\fgl(n)$ bzw. $A\in\fso(n)$ vorgegeben.
+
+Dass im Falle $A\in\fgl(n)$ der Wert $\expM(tA)$ in $\GL(n)$ liegt, ist offensichtlich, da mit $\expM(-tA)$ ein Inverses existiert.
+Dass für $A\in\fso(n)$ der Wert $\expM(tA)\in\SO(n)$ ist, folgt aus
+\begin{align*}
+	\expM(tA)[\expM(tA)]\trans
+	&= \expM(tA)\expM(tA\trans)
+	= \expM(tA)\expM(-tA)=I
+\end{align*}
+und daraus, dass das Vorzeichen von $\det[\expM(tA)]$ aus Stetigkeitsgründen mit jenem von $\det[\expM(0)]=1$ übereinstimmt.
+
+Es ist $C(0)=I$ und $\dot{C}(t)=A\expM(tA)=AC(t)$, wobei der Ausdruck $AC(t)$ gleich dem Wert des durch $A$ definierten rechtsinvarianten Feld~$X_A$ an der Stelle $C(t)$ ist.
 
 Der Fluss zu $X_A$ mit $X_A|_I=A$ hat damit die Form
 \begin{align*}
@@ -1087,29 +1137,51 @@ Der Fluss zu $X_A$ mit $X_A|_I=A$ hat damit die Form
 	\ .
 \end{align*}
 \end{example}
-\footnotetext{
-Dass $\expM(tA)\in\SO(n)$ ist folgt aus
-\begin{align*}
-	\expM(tA)[\expM(tA)]\trans
-	&= \expM(tA)\expM(tA\trans)
-	= \expM(tA)\expM(-tA)=I
-\end{align*}
-und daraus, dass das Vorzeichen von $\det[\expM(tA)]$ aus Stetigkeitsgründen mit jenem von $\det[\expM(0)]=1$ übereinstimmt.
-}
 
-\subsubsection{Lie-Klammer auf $\mathfrak{g}$}
-
-Mit Hilfe des Push-Forwards lassen sich rechtsinvariante Vektorfelder auch wie folgt charakterisieren.
+Mit Hilfe des Push-Forwards lassen sich rechts- und linksinvariante Vektorfelder auch wie folgt charakterisieren.
 \begin{lemma}
+\label{th:invPushForward}
 Ein Vektorfeld $X$ ist genau dann rechtsinvariant, wenn 
 \begin{align*}
 	(R_g)_*X &= X
 \end{align*}
 für alle $g\in G$ gilt.
+Es ist genau dann linksinvariant, wenn 
+\begin{align*}
+	(L_g)_*X &= X
+\end{align*}
+für alle $g\in G$ gilt.
+
 \end{lemma}
 \begin{proof}
-Sei $h\in G$. Es ist $[(R_g)_*X]|_h=\Tt R_g|_{hg^{-1}}\cdot X|_{hg^{-1}}=X|_h$, wobei die zweite Gleichheit der Rechtsinvarianz entspricht.
+Sei $h\in G$. 
+Es ist $[(R_g)_*X]|_h=\Tt R_g|_{hg^{-1}}\cdot X|_{hg^{-1}}=X|_h$, wobei die zweite Gleichheit der Rechtsinvarianz entspricht.
+Die Aussage zur Linksinvarianz wird analog gezeigt.
 \end{proof}
+
+\begin{corollary}
+\label{th:XRXL}
+Die Lie-Klammer aus einem rechts\-invarianten~$X^R$ und einem links\-invarianten Vektorfeld~$X^L$ verschwindet,
+\begin{align*}
+	[X^R, X^L] &= 0
+	\ .
+\end{align*}
+\end{corollary}
+\begin{proof}
+Sei $\gamma^R(t)$ eine (lokale) Integralkurve zu $X^R$ mit $\gamma^R(0)=e$.
+Mit Satz~\ref{th:FlowL} und Lemma~\ref{th:invPushForward} finden wir
+\begin{align*}
+	[\Phi_{X^R}(t)]_* X^L
+	&=
+	[L_{\gamma^R(t)}]_* X^L
+	=
+	X^L
+	\ .
+\end{align*}
+$[\Phi_{X^R}(t)]_* X^L$ ist also zeitunabhängig, womit $[X^R, X^L]=\{X^R, X^L\}$ verschwindet.
+\end{proof}
+
+\subsubsection{Lie-Klammer auf $\mathfrak{g}$}
 
 Seien $\xi_1,\xi_2\in\mathfrak{g}=\Tt_eG$ zwei Tangentialvektoren am neutralen Element mit zugehörigen rechtsinvarianten Vektorfeldern~$X_{\xi_1}$ und $X_{\xi_2}$.
 
@@ -1146,10 +1218,10 @@ $[-,-]^\fg$ ist eine bilineare Abbildung auf $\mathfrak{g}$ mit Werten in $\math
 Der obere Index $\fg$ soll die algebraische Lie-Klammer auf $\fg$ von der differenziellen Lie-Klammer $[-,-]$ zwischen beliebigen Vektorfeldern unterscheiden.
 
 \begin{example}
-Seien $A_1, A_2\in\fso(n)$ mit zugehörigen rechtsinvarianten Feldern $X_{A_i}|_C=A_iC$ für $i=1,2$.
+Seien $A_1, A_2\in\fgl(n)$ mit zugehörigen rechtsinvarianten Feldern $X_{A_i}|_C=A_iC$ für $i=1,2$.
 Ihre Lie-Klammer berechnen wir nach
 \begin{align*}
-	[A_1, A_2]^{\fso(n)}
+	[A_1, A_2]^{\fgl(n)}
 	&= \frac{\dt}{\dt t}
 		\big(
 			[\Phi_{X_{A_1}}(t)]_* X_{A_2}
@@ -1166,10 +1238,11 @@ Einsetzen des Flusses aus Beispiel~\ref{ex:flowSOn} gibt
 \end{align*}
 woraus nach Ableiten an der Stelle $t=0$ folgt
 \begin{align*}
-	[A_1, A_2]^{\fso(n)} = A_1A_2-A_2A_1
+	[A_1, A_2]^{\fgl(n)} = A_1A_2-A_2A_1
 	\ .
 \end{align*}
-Die Lie-Klammer auf $\fso(n)$ ist damit gleich dem Matrixkommutator.
+Die Lie-Klammer auf $\fgl(n)$ ist damit gleich dem Matrixkommutator.
+Dies gilt  für die Lie-Unteralgebra~$\fso(n)$.
 \end{example}
 
 Sei speziell $\xi_1,\ldots,\xi_n$ eine Basis von $\mathfrak{g}$.
@@ -1220,16 +1293,106 @@ Gleichzeitig erfüllt das Standardvektorprodukt die Relationen $e_i\times e_j=\s
 Dies impliziert, dass die Isomorphie $a\mapsto[a]_\times$ überdies ein Lie-Algebraisomorphismus $(\mathbb{R}^3,\times)\rightarrow(\fso(3), [-,-]^{\fso(3)})$ ist.
 \end{example}
 
-\subsubsection{Adjungierte Darstellung}
+\subsubsection{Adjungierte Darstellung und Derivationen}
 
-Die adjungierte Darstellung $\Ad:G\rightarrow\mathrm{GL}(\mathfrak{g})$ nach Definition~\ref{def:Ad} ist ein Homomorphismus von Lie-Gruppen.
-Seine am neutralen Element ausgewertete Ableitung spielt eine ähnliche Rolle auf der Ebene der Lie-Algebra.
+Die adjungierte Darstellung $\Ad:G\rightarrow\mathrm{GL}(\mathfrak{g})$ nach Definition~\ref{def:Ad} ist ein Homomorphismus von Lie-Gruppen,
+der sogar die Lie-Algebrastruktur von $\fg$ respektiert.
+
+\begin{definition}
+\label{def:Aut}
+Die die Lie-Algebrastruktur von $\fg$ respektierende Untergruppe von $\mathrm{GL}(\mathfrak{g})$ nennen wir die \mydef{Automorphismengruppe} $\Aut(\fg)$.
+Ein Element $f\in\mathrm{GL}(\mathfrak{g})$ ist also genau dann in $\Aut(\fg)$, wenn für alle $\xi$, $\upsilon\in\fg$ gilt:
+\begin{align*}
+	f\big(
+		[\xi, \upsilon]^\fg
+	\big)
+	&=
+	[f(\xi)\,,\,f(\upsilon)]^\fg
+	\ .
+\end{align*}
+\end{definition}
+
+\begin{proposition}
+\label{th:AdAut}
+Sei $g\in G$.
+Es ist $Ad(g)\in\Aut(\fg)$, d.~h. $\Ad(G)$ ist eine Untergruppe von $\Aut(G)$.
+\end{proposition}
+\begin{proof}
+Sei $X_\xi$ das zu $\xi$ zugehörige rechtsinvariante Vektorfeld.
+Aus
+\begin{align*}
+	\Ad(g)\cdot\xi 
+	&= \big(
+		(L_g)_*
+		(R_{g^{-1}})_*
+		X_\xi
+	\big)\big|_e
+\end{align*}
+folgt die Aussage mit Lemma~\ref{th:pushForwardLie}.
+\end{proof}
+
+Auf dem Niveau der Lie-Algebra $\mathfrak{gl}(\fg)$ zu $\mathrm{GL}(\fg)$ spielen ebenso jene Endomorphismen eine besondere Rolle, die mit der Lie-Algebrastruktur kompatibel sind.
+\begin{definition}
+\label{def:der}
+Ein Endomorphismus $\delta\in\mathfrak{gl}(\fg)$ heißt genau dann eine \mydef{Derivation} auf $\fg$, wenn für alle $\xi$, $\upsilon\in\fg$ gilt:
+\begin{align*}
+	\delta
+	\cdot
+	[\xi, \upsilon]^\fg
+	&=
+	[\delta\cdot\xi, \upsilon]^\fg
+	+
+	[\xi, \delta\cdot\upsilon]^\fg
+	\ .
+\end{align*}
+Den Vektorraum der Derivationen auf $\fg$ nennen wir $\der(\fg)$.
+\end{definition}
+
+\begin{proposition}
+Bezüglich der Lie-Klammer
+\begin{align*}
+	[\delta_1, \delta_2]^{\fgl(\fg)}
+	&= \delta_1\circ\delta_2 - \delta_2\circ\delta_1
+\end{align*}
+ist $\der(\fg)$ eine Lie-Algebra, genauer eine Lie-Unteralgebra von $\fgl(\fg)$.
+\end{proposition}
+\begin{proof}
+Der Kommutator $[\delta_1, \delta_2]^{\fgl(\fg)}$ erfüllt wie Matrixkommutatoren die Jacobi-Identität.
+Es genügt also zu zeigen, dass auch $[\delta_1, \delta_2]^{\fgl(\fg)}$ eine Derivation ist.
+Durch Einsetzen finden wir
+\begin{align*}
+	(\delta_1\circ\delta_2)
+	\cdot
+	[\xi, \upsilon]^\fg
+	&=
+	[(\delta_1\circ\delta_2)\cdot\xi, \upsilon]^\fg
+	+
+	[\delta_2\cdot\xi, \delta_1\cdot\upsilon]^\fg
+	+
+	[\delta_1\cdot\xi, \delta_2\cdot\upsilon]^\fg
+	+
+	[\xi, (\delta_1\circ\delta_2)\cdot\upsilon]^\fg
+	\ .
+\end{align*}
+Die zu zeigende Gleichheit
+\begin{align*}
+	[\delta_1, \delta_2]^{\fgl(\fg)}
+	\cdot
+	[\xi, \upsilon]^\fg
+	&=
+	[[\delta_1, \delta_2]^{\fgl(\fg)}\cdot\xi, \upsilon]^\fg
+	+
+	[\xi, [\delta_1, \delta_2]^{\fgl(\fg)}\cdot\upsilon]^\fg
+	\ .
+\end{align*}
+folgt durch analoge Auswertung und Subtraktion von $(\delta_2\circ\delta_1)\cdot[\xi, \upsilon]^\fg$.
+\end{proof}
 
 \begin{theorem}
 \label{th:ad}
 Die am neutralen Element $e$ ausgewertete Ableitung der adjungierten Darstellung,
 \begin{align*}
-	\ad:=\Dt\,\Ad|_e: \mathfrak{g}\rightarrow\mathfrak{gl}(\mathfrak{g})
+	\ad:=\Dt\,\Ad|_e: \mathfrak{g}\rightarrow\der(\fg)
 \end{align*}
 ist die durch
 \begin{align*}
@@ -1237,25 +1400,7 @@ ist die durch
 \end{align*}
 gegebene Derivation auf~$\mathfrak{g}$.
 \end{theorem}
-Dass $\ad(\xi)$ eine Derivation ist, folgt mit der Jacobi-Identität auf $\mathfrak{g}$ und $\upsilon_1,\upsilon_2\in\fg$ durch
-\begin{align*}
-\ad(\xi) [\upsilon_1,\upsilon_2]^\fg
-&= 
-[[\xi, \upsilon_1]^\fg,\upsilon_2]^\fg + [\upsilon_1, [\xi, \upsilon_2]^\fg]^\fg
-=[\ad(\xi) \upsilon_1,\upsilon_2]^\fg + [\upsilon_1,\ad(\xi)\upsilon_2]^\fg
-\end{align*}
-Ebenso mit der Jacobi-Identität folgt mit
-\begin{align*}
-	\ad([\xi_1,\xi_2]^\fg)
-	&= [[\xi_1,\xi_2]^\fg, -]^\fg
-	= -[[\xi_2,-]^\fg, \xi_1]^\fg-[[-,\xi_1]^\fg, \xi_2]^\fg
-	\nonumber\\
-	&= \ad(\xi_1)\circ \ad(\xi_2) - \ad(\xi_2)\circ \ad(\xi_1)
-	\ ,
-\end{align*}
-dass $\ad$ Lie-Algebrahomomorphismus $\mathfrak{g}\rightarrow\mathfrak{gl}(\mathfrak{g})$ ist.
-
-\begin{proof}[Beweis von \ref{th:ad}]
+\begin{proof}[Beweis]
 Nach Definition ist für $g\in G$ und $\upsilon\in\mathfrak{g}$ mit zugehörigem rechtsinvarianten Vektorfeld~$Y_\upsilon$
 \begin{align*}
 	\Ad(g)\cdot\upsilon
@@ -1296,8 +1441,163 @@ Mit $L_{\gamma(t)}=\Phi_{X_\xi}(t;-)$ nach Lemma \ref{th:FlowL} folgt
 	[X_\xi,Y_\upsilon]|_e = [\xi, \upsilon]^\mathfrak{g}
 	\ .
 \end{align*}
+Dass $\ad(\xi)$ eine Derivation ist, folgt mit der Jacobi-Identität auf $\mathfrak{g}$
+\begin{align*}
+	\ad(\xi)\cdot[\upsilon_1,\upsilon_2]^\fg
+	&= 
+	[[\xi, \upsilon_1]^\fg,\upsilon_2]^\fg 
+	+ [\upsilon_1, [\xi, \upsilon_2]^\fg]^\fg
+	=[\ad(\xi)\cdot\upsilon_1,\upsilon_2]^\fg 
+	+ [\upsilon_1,\ad(\xi)\cdot\upsilon_2]^\fg
+	\ ,
+\end{align*}
+wobei $\upsilon_1,\upsilon_2\in\fg$.
 \end{proof}
-	
+
+Im Allgemeinen ist nicht jede Derivation auf $\fg$ in der Form $\ad(\xi)$ für ein $\xi\in\fg$ darstellbar.
+Wir betrachten dazu eine ``infinitesimale Verallgemeinerung'' der Konjugation.
+\begin{definition}
+\label{def:infAut}
+Ein Vektorfeld $X^D$ heißt genau dann ein \mydef{infinitesimaler Automorphismus} auf $G$, wenn sein (lokaler) Fluss $\Phi_{X^D}(t;-):G\rightarrow G$ für jeden Zeitpunkt $t$ ein Lie-Gruppen\-automorphismus ist, wenn also für alle $g$, $h\in G$ gilt:
+\begin{align*}
+	\Phi_{X^D}(t;gh) = \Phi_{X^D}(t;g)\,\Phi_{X^D}(t;h)
+	\ .
+\end{align*}
+\end{definition}
+Wir bemerken hier, ohne es bereits zu verwenden, dass der Fluss $\Phi_{X^D}(t;-)$ für ein solches Vektorfeld tatsächlich \emph{für alle Zeiten $t$ existiert}, siehe Satz~\ref{th:PhiGlobal}.
+Für den Fluss eines infinitesimalen Automorphismus $X^D$ gilt insbesondere, dass $\Phi_{X^D}(t;e)=e$ für alle Zeiten~$t$.
+
+Dass infinitesimale Automorphismen existieren, zeigt folgende Aussage.
+\begin{proposition}
+\label{th:XRminusXL}
+Seien $X^R$ ein rechtsinvariantes und $X^L$ ein linksinvariantes Vektorfeld mit $X^R|_e=X^L|_e$.
+Das Vektorfeld $X=X^R-X^L$ ist ein infinitesimaler Automorphismus.
+\end{proposition}
+\begin{proof}
+Seien $\gamma^R$, $\gamma^L:(-\varepsilon,\varepsilon)\rightarrow G$ Integralkurven mit $\gamma^{R/L}(0)=e$ und $\dot{\gamma}^{R/L}(t)=X^{R/L}|_{\gamma^{R/L}}$.
+Für $t\in(-\varepsilon,\varepsilon)$ sei
+\begin{align*}
+	\Phi^*(t; -):
+	G &\rightarrow G \nonumber\\
+	g &\mapsto \gamma^R(t)\,g\,\gamma^L(-t)
+	\ .
+\end{align*}
+Es ist 
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\Phi^*(t; g)
+	&= 
+	\Tt R_{\gamma^L(-t)}|_{\gamma^R(t)g}
+	\cdot \Tt R_{g}|_{\gamma^R(t)}
+	\cdot X^R|_{\gamma^R(t)}
+	-
+	\Tt L_{\gamma^R(t)}|_{g\gamma^L(-t)}
+	\cdot \Tt L_{g}|_{\gamma^L(-t)}
+	\cdot X^L|_{\gamma^L(-t)}
+	\nonumber\\
+	&= 
+	X^R|_{\Phi^*(t; g)}
+	-
+	X^L|_{\Phi^*(t; g)}
+\end{align*}
+und $\Phi^*(0; -)=\mathrm{id}$.
+Demnach ist $\Phi^*(t; -)=\Phi_{X}(t;-)$ gleich dem Fluss zu $X^R-X^L$.
+
+\emph{Es ist $\gamma^L(-t)\gamma^R(t)=e$.}
+Diese Hilfs\-aussage wird nach Einführung der Exponential\-abbildung, insbesondere mit \ref{th:oneParameterGroup} und \ref{th:flowLeftInv}, selbstverständlich sein.
+Für einen direkten Beweis berechnen wir
+\begin{align*}
+	\frac{\dt}{\dt t}\big[
+		\gamma^L(-t)
+	\big]^{-1}
+	&=
+	\Tt R_{[\gamma^L(-t)]^{-1}}
+	\big|_e
+	\cdot\Tt L_{[\gamma^L(-t)]^{-1}}
+	\big|_{\gamma^L(-t)}
+	\cdot
+	\dot{\gamma}^L(-t)
+	= X^R|_{[\gamma^L(-t)]^{-1}}
+	\ ,
+\end{align*}
+woraus mit den Anfangswerten $\gamma^R(0)=\gamma^L(0)=e$ die Hilfs\-aussage folgt.
+
+Seien $g$, $h\in G$.
+Mit
+\begin{align*}
+	\Phi^*(t;gh)
+	&= \gamma^R(t)\,gh\,\gamma^L(-t)
+	= \gamma^R(t)\,g\,\gamma^L(-t)\gamma^R(t)\,h\,\gamma^L(-t)
+	= \Phi^*(t;g)\,\Phi^*(t;h)
+\end{align*}
+folgt, dass der Fluss $\Phi_{X}(t;-)$ zu $X=X^R-X^L$ ein Lie-Gruppenautomorphismus ist.
+\end{proof}
+Statt seinen Fluss können wir einen infinitesimalen Automorphismus auch über seine Kompatibilität mit Links- und Rechtsmultiplikation charakterisieren.
+\begin{proposition}
+\label{th:infAutDiff}
+Ein Vektorfeld $X^D$ ist genau dann ein infinitesimaler Automorphismus auf $G$, wenn gilt
+\begin{align*}
+	X^D|_{gh}
+	&=
+	\Tt L_g|_{h}
+	\cdot X^D|_h
+	+
+	\Tt R_h|_{g}
+	\cdot X^D|_g
+	\ .
+\end{align*}
+Insbesondere gilt für einen infinitesimalen Automorphismus $X^D$, dass er am neutralen Element verschwindet, $X^D|_e=0$.
+\end{proposition}
+\begin{proof}
+Dass die angegebene ``Produktregel'' für einen infinitesimalen Automorphismus $X^D$ erfüllt ist, folgt unmittelbar durch Ableitung der Gleichung in Definition~\ref{def:infAut} an der Stelle $t=0$.
+
+Sei umgekehrt $\Phi_{X^D}$ der Fluss zu einem Vektorfeld $X^D$, das der angegebenen ``Produktregel'' genügt.
+Sei $\Psi(t)=\Phi_{X^D}(t;g)\,\Phi_{X^D}(t;h)$.
+Mit $\Psi(0)=gh$ und
+\begin{align*}
+	\dot{\Psi}(t)
+	&= 
+	\Tt L_{\Phi_{X^D}(t;g)}|_{\Phi_{X^D}(t;h)}
+	\cdot X^D|_{\Phi_{X^D}(t;h)}
+	+
+	\Tt R_{\Phi_{X^D}(t;h)}|_{\Phi_{X^D}(t;g)}
+	\cdot X^D|_{\Phi_{X^D}(t;g)}
+	\ ,
+\end{align*}
+also nach Voraussetzung $\dot{\Psi}(t)= X^D|_{\Psi(t)}$,
+löst $\Psi(t)$ dasselbe Anfangswertproblem erster Ordnung wie $\Phi_{X^D}(t;gh)$.
+Es folgt, dass $\Phi_{X^D}(t;-)$ ein Gruppen\-homomorphismus ist.
+
+Den Zusatz $X^D|_e=0$ erhält man aus der ``Produktregel'' (zum Beispiel) für $h=e$.
+\end{proof}
+
+\begin{definition}
+\label{def:derivationXD}
+Sei $X^D$ ein infinitesimaler Automorphismus auf $G$.
+Wir bezeichnen mit $\delta(X^D)$ die durch
+\begin{align*}
+	\delta(X^D): 
+	\fg &\rightarrow\fg	
+	\nonumber\\
+	\xi &\mapsto [X^D, X_\xi]
+	\big|_e
+\end{align*}
+definierte zu $X^D$ zugehörige Derivation auf $\fg$.
+Darin bezeichnet $X_\xi$ das rechtsinvariante Vektorfeld mit $X_\xi|_e=\xi$.
+\end{definition}
+Dass $\delta(X^D)$ eine Derivation definiert, folgt unmittelbar aus der Jacobi-Regel für Vektorfelder.
+Ist $X^D$ von der Form $X^R-X^L$ wie in Satz~\ref{th:XRminusXL}, so nennen die zugehörige Derivation eine \mydef{äußere Derivation}, andernfalls sprechen wir von einer \mydef{inneren Derivation}.
+
+\begin{proposition}
+\label{th:derToXRminusXL}
+Seien $X^R$ ein rechtsinvariantes und $X^L$ ein linksinvariantes Vektorfeld mit $X^R|_e=X^L|_e=\zeta\in\fg$.
+Die durch $X^D=X^R-X^L$ definierte äußere Derivation ist $\delta(X^D)=\ad(\zeta)$.
+\end{proposition}
+\begin{proof}
+Mit Korollar~\ref{th:XRXL} ist $[X^D,X_\xi]=[X^R,X_\xi]$.
+Auswertung an $e$ liefert $[X^R,X_\xi]|_e=[\zeta,\xi]^\fg$ und damit die Aussage.
+\end{proof}
+
 \subsection{Liesche Exponentialabbildung}
 
 Sei $\xi\in\mathfrak{g}=\Tt_eG$ ein Element der Lie-Algebra zur Lie-Gruppe~$G$ und $X_\xi$ das zugehörige rechtsinvariante Vektorfeld.
@@ -1347,14 +1647,15 @@ Darin bezeichnet $X_\xi$ das rechtsinvariante Vektorfeld zu $\xi$.
 \end{definition}
 
 \begin{example}
-Wir betrachten wieder $\SO(n)$.
-Der Fluss eines rechtsinvarianten Vektorfelds $X_A$ zum Tangentialvektor $X_A|_I=A\in\fso(n)$ ist in Beispiel \ref{ex:flowSOn} durch $\Phi_{X_A}:(t,Q)\mapsto\expM(tA)\,Q$ angegeben worden.
-Wir finden somit für $\exp:\fso(n)\rightarrow\SO(n)$, dass
+Der Fluss eines rechtsinvarianten Vektorfelds $X_A$ zum Tangentialvektor $X_A|_I=A\in\fgl(n)$ ist in Beispiel \ref{ex:flowSOn} durch $\Phi_{X_A}:(t,Q)\mapsto\expM(tA)\,Q$ angegeben worden.
+Wir finden somit für $\exp:\fgl(n)\rightarrow\GL(n)$, dass
 \begin{align*}
 	\exp A &= \Phi_{X_A}(1; I) = \expM(A)
 	\ .
 \end{align*}
-Die liesche Exponentialfunktion auf $\SO(n)$ stimmt also mit der Matrixexponentialfunktion $\expM$ überein.
+Die liesche Exponentialfunktion $\fgl(n)\rightarrow\GL(n)$ stimmt also mit der Matrixexponentialfunktion $\expM$ überein.
+
+Dies gilt ebenso für die Lie-Untergruppen, insbesondere für $\SO(n)$.
 \end{example}
 
 Mit Hilfe der Exponentialabbildung kann man umgekehrt den Fluss eines \emph{rechtsinvarianten} Vektorfelds $X_\xi$ mit $\xi\in\mathfrak{g}$ übersichtlich darstellen.
@@ -1440,6 +1741,7 @@ Der Fluss zum Nullfeld $\Phi_0(t; g)$ ist für alle $g$ konstant, da $\dot{\Phi}
 Wir notieren in diesem Abschnitt einige analytische und algebraische Eigenschaften der Exponentialabbildung.
 
 \begin{proposition}
+\label{th:oneParameterGroup}
 Die Abbildung $t\mapsto\exp(t\xi)$ für festes $\xi\in\mathfrak{g}$ ist ein Gruppenhomomorphismus $(\mathbb{R},+)\rightarrow G$.
 Ihr Bild ist eine \mydef{Einparameteruntergruppe} von $G$.
 \end{proposition}
@@ -1458,39 +1760,74 @@ Es ist für $t,s\in\mathbb{R}$ und mit Hilfe von \ref{th:PhiFromExp}
 worin $X_\xi$ wiederum das rechtsinvariante Vektorfeld mit $X_\xi|_e=\xi$ bezeichnet.
 \end{proof}
 
+\begin{corollary}
+\label{th:flowLeftInv}
+Für $\xi\in\mathfrak{g}$ ist die Abbildung $t\mapsto\exp(t\xi)$ der Fluss zum linksinvarianten Feld $X^L$ mit $X^L|_e=\xi$.
+\end{corollary}
+\begin{proof}
+Die Aussage folgt aus:
+\begin{align*}
+	\frac{\dt}{\dt t}
+	\exp(t\xi)
+	&=
+	\frac{\dt}{\dt s}
+	\exp((t+s)\,\xi)
+	\Big|_{s=0}
+	=
+	\frac{\dt}{\dt s}
+	\exp(t\xi)
+	\exp(s\xi)
+	\Big|_{s=0}
+	=
+	\Tt L_{\exp((t)\,\xi)}|_e
+	\cdot \xi
+	= X^L|_{\exp((t)\,\xi)}
+	\ .
+\end{align*}
+\end{proof}
+
 \begin{lemma}
 \label{th:conjugationExp}
-Sei $g\in G$ und $\xi\in\fg$.
-Dann gilt
+Sei $F:G\rightarrow G$ ein Lie-Gruppen\-homomorphismus.
+Für $\xi\in\fg$ gilt dann
+\begin{align*}
+	F(\exp(\xi))
+	&= \exp(\Tt F|_e\cdot\xi)
+	\ .
+\end{align*}
+Ist speziell $g\in G$, so gilt
 \begin{align*}
 	g\,\exp(\xi)\,g^{-1}
 	&= \exp(\Ad(g)\cdot\xi)
 	\ .
 \end{align*}
 \end{lemma}
-Für den Fall der Matrix\-exponential\-funktion $\expM$ ist dieses Lemma offensichtlich.
+Wir bemerken, dass der Spezialfall der Konjugation mit $g$ für den Fall der Matrix\-exponential\-funktion $\expM$ offensichtlich ist.
 \begin{proof}
 Wir betrachten die Abbildung
 \begin{align*}
 	\gamma:
-	t &\mapsto g\,\exp(t\xi)\,g^{-1}
+	t &\mapsto F(\exp(t\xi))
 	\ .
 \end{align*}
-Wegen $\gamma(t+s)=g\,\exp(t\xi)\,g^{-1}g\,\exp(s\xi)\,g^{-1}=\gamma(t)\gamma(s)$ definiert $\gamma$ eine Einparametergruppe.
+Wegen $\gamma(t+s)=F(\exp((t+s)\xi))=F(\exp(t\xi)\exp(s\xi))=F(\exp(t\xi))\,F(\exp(s\xi))=\gamma(t)\gamma(s)$ definiert $\gamma$ eine Einparametergruppe.
 Mit
 \begin{align*}
 	\dot{\gamma}(0)
-	&= \Tt(L_g\circ R_{g^{-1}})\big|_e
-	\cdot\xi = \Ad(g)\cdot\xi
+	&= \Tt F\big|_e
+	\cdot\xi
 \end{align*}
 erhalten wir aus $\dt\gamma(t+s)/\dt s|_{s=0}$ die gewöhnliche Differenzialgleichung
 \begin{align*}
 	\dot{\gamma}(t)
-	&= \Tt R_{\gamma(t)}|_e\cdot \Ad(g)\cdot\xi
+	&= \Tt R_{\gamma(t)}|_e\cdot \Tt F\big|_e\cdot\xi
 	\ .
 \end{align*}
-Die Abbildung $t\mapsto\exp(t\,\Ad(g)\cdot\xi)$ erfüllt dieselbe Differenzialgleichung mit dem gleichen Anfangswert $e$.
-Es folgt für $t=1$, dass $\exp(\Ad(g)\cdot\xi)=\gamma(1)$, und damit die Aussage.
+Die Abbildung $t\mapsto\exp(t\,\Tt F\big|_e\cdot\xi)$ erfüllt dieselbe Differenzialgleichung mit dem gleichen Anfangswert $e$.
+Für $t=1$, dass $\exp(\Tt F\big|_e\cdot\xi)=\gamma(1)$ folgt die Haupt\-aussage.
+
+Für den Spezialfall der Konjugation $L_gR_{g^{-1}}$ ist definitions\-gemäß
+$\Ad(g)=\Tt(L_gR_{g^{-1}})|_e$.
 \end{proof}
 
 \begin{lemma}
@@ -1625,24 +1962,24 @@ Das Diagramm
 \begin{center}
 \begin{tikzcd}
 \mathfrak{g} \arrow{d}{\exp} \arrow{r}{\ad}
-&\mathfrak{gl}(\mathfrak{g}) \arrow{d}{\exp}\\
+&\der(\mathfrak{g}) \arrow{d}{\expO}\\
 G \arrow{r}{\Ad}
 & \mathrm{GL}(\mathfrak{g})
 \end{tikzcd}
 \end{center}
 illustriert zwei Kompositionen für eine Abbildung $\mathfrak{g}\rightarrow\mathrm{GL}(\fg)$.
-Dabei ist $\exp:\mathfrak{gl}(\mathfrak{g})\rightarrow\mathrm{GL}(\mathfrak{g})$ die ``gewöhnliche'' durch die Potenzreihe definierte Operatorexponentialfunktion.\footnote{
-	Die Bildräume von $\ad$ und $\Ad$ könnte man genauer charakterisieren als 	Derivationenraum $\mathfrak{der}(\fg)$ bzw. Automorphismengruppe $\mathrm{Aut}(\fg)$.
-}
+Dabei ist $\expO:\der(\mathfrak{g})\rightarrow\mathrm{GL}(\mathfrak{g})$ die ``gewöhnliche'' durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte Operator\-exponential\-funktion auf $\der(\fg)$.
 
 \begin{theorem}
 \label{th:AdExp}
 Bezugnehmend auf das vorstehende Diagramm gilt
 \begin{align*}
-	\Ad\circ\exp &= \exp\circ\ad
+	\Ad\circ\exp &= \expO\circ\ad
 	\ ,
 \end{align*}
 so dass das Diagramm kommutativ ist.
+
+Insbesondere bildet $\expO$ den Derivationen\-raum~$\der(\fg)$ auf $\Aut(\fg)$ ab.
 \end{theorem}
 
 \begin{example}
@@ -1664,8 +2001,8 @@ Andererseits ist
 \begin{align*}
 	(\exp\circ\ad)(A):
 	B \mapsto
-	\exp(\ad(A))\cdot B
-	&= \exp([A,-]^{\fso(3)})(B)
+	\expO(\ad(A))\cdot B
+	&= \expO([A,-]^{\fso(3)})(B)
 	\nonumber\\
 	&=
 	\big[
@@ -1676,7 +2013,7 @@ Andererseits ist
 	\big]_\times	
 	\ .
 \end{align*}
-Im Beispiel $\SO(3)$ ist die Identität $\Ad\circ\exp=\exp\circ\ad$ durch die Isomorphie $(\mathbb{R}^3,\times)\cong\fso(3)$ sehr einfach darstellbar.
+Im Beispiel $\SO(3)$ ist die Identität $\Ad\circ\exp=\expO\circ\ad$ durch die Isomorphie $(\mathbb{R}^3,\times)\cong\fso(3)$ sehr einfach darstellbar.
 \end{example}
 
 
@@ -1685,7 +2022,7 @@ Im Beispiel $\SO(3)$ ist die Identität $\Ad\circ\exp=\exp\circ\ad$ durch die Is
 Sei $\xi\in\mathfrak{g}$.
 Wir betrachten zwei Kurven in $\mathrm{GL}(\mathfrak{g})$,
 \begin{align*}
-	\Gamma_1: t&\mapsto \exp(t\,\ad(\xi))
+	\Gamma_1: t&\mapsto \expO(t\,\ad(\xi))
 	\ ,\\
 	\Gamma_2: t&\mapsto \Ad(\exp(t\xi))
 	\ .
@@ -1886,7 +2223,7 @@ Mit
 und
 \begin{align*}
 	\Ad(\exp(-s\xi))\cdot\xi
-	&= \exp(\ad(-s\xi))\cdot\xi
+	&= \expO(\ad(-s\xi))\cdot\xi
 	= \xi
 \end{align*}
 (siehe Satz~\ref{th:AdExp}) erhalten wir 
@@ -2055,6 +2392,69 @@ Setzen wir $\zeta=t\,z_0+t^2\,z_1+t^3\,z_2+\mathrm{O}(t^4)$ und entwickeln beide
 Durch Koeffizientenvergleich erhalten wir die zu zeigenden Ausdrücke nacheinander für $z_0$, $z_1$ und $z_2$.
 \end{proof}
 
+Als weitere Anwendung von Satz~\ref{th:DExp} notieren wir folgendes Lemma für den Umgang mit infinitesimalen Automorphismen nach Definition~\ref{def:infAut} und ihren zugehörigen Derivationen nach Definition~\ref{def:derivationXD}.
+\begin{lemma}
+\label{th:deltaXDviaRexp}
+Sei $X^D$ ein infinitesimaler Automorphismus mit zugehöriger Derivation~$\delta(X^D)$.
+Sei ferner $\xi\in\fg$.
+Dann gilt
+\begin{align*}
+	\Tt R_{\exp(-\xi)}
+	\big|_{\exp\xi}
+	\cdot X^D|_{\exp\xi}
+	&=
+	E(\ad(\xi))
+	\cdot
+	\delta(X^D)
+	\cdot\xi
+	\ .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Der Fluss $\Phi_{X^D}(t;-)$ ist nach Voraussetzung ein Lie-Gruppen\-homomorphismus.
+Nach Lemma~\ref{th:conjugationExp} gilt somit
+\begin{align*}
+	\Phi_{X^D}(t;\exp\xi)
+	&=
+	\exp(\Tt \Phi_{X^D}(t)|_e\cdot\xi)
+	\ .
+\end{align*}
+Ableitung beider Seiten nach der Zeit liefert an der Stelle $t=0$
+\begin{align*}
+	X^D|_{\exp\xi}
+	&=
+	\Tt\,\exp|_{\xi}
+	\cdot
+	\frac{\dt}{\dt t}
+	\big(
+		\Tt \Phi_{X^D}(t)|_e\cdot\xi
+	\big)
+	\Big|_{t=0}
+	\ .
+\end{align*}
+Sei $X_\xi$ das rechtsinvariante Vektorfeld mit $X_\xi|_e=\xi$.
+Es ist
+\begin{align*}
+	\Tt \Phi_{X^D}(t)|_e\cdot\xi
+	&= \big(
+		[\Phi_{X^D}(t)]_*X_\xi
+	\big)
+	\big|_{\Phi_{X^D}(t;e)}
+	\ ,
+\end{align*}
+womit mit $\Phi_{X^D}(t;e)=e$ folgt, dass
+\begin{align*}
+	X^D|_{\exp\xi}
+	&=
+	\Tt\,\exp|_{\xi}
+	\cdot
+	\delta(X^D)\cdot\xi
+	\ .
+\end{align*}
+Einsetzen von $\Tt\,\exp|_{\xi}$ nach Satz~\ref{th:DExp} liefert die zu zeigende Aussage.
+\end{proof}
+
+
 \subsubsection{Magnus-Entwicklung}
 
 Die Ableitung der Exponentialfunktion nach Satz~\ref{th:DExp} nutzen wir in diesem Abschnitt für ein in der Navigation (und auch in der Quantenmechanik) interessantes Ergebnis \cite{Magnus1954}.
@@ -2126,7 +2526,7 @@ Es folgt mit Satz \ref{th:AdExp}
 	&=
 	\expM(\Theta)\,\Omega\,\expM(-\Theta)
 	= \Ad(\expM(\Theta))\,\Omega
-	= \expM(\ad(\Theta))\,\Omega
+	= \expO(\ad(\Theta))\,\Omega
 \end{align*}
 und damit
 \begin{align*}
@@ -2247,6 +2647,7 @@ so lautet die Konusbewegungskorrektur
 \end{align*}
 \end{example}
 
+\newpage
 \section{Zusammenhänge auf Lie-Gruppen}
 
 Auf einer Mannigfaltigkeit~$M$ sind Ableitungen allein aus der differenziellen Struktur heraus wohldefiniert:
@@ -4308,11 +4709,11 @@ Wie im Folgenden diskutiert, sind unter diesen solche mit sinnvollem physikalisc
 
 Unter den möglichen linearen Zusammenhängen auf dem Vektorbündel $J\times_\gamma\Tt G$ interessieren uns im weiteren Verlauf nur noch solche, deren geschwindigkeits\-unabhängiger Konnektor $\alpha$ eine Derivation auf $\fg$ definiert.
 \begin{definition}
-Sei $\nabla$ ein affiner Zusammenhang auf der Lie-Gruppe $G$ und sei $\nu\in\fg$.
-Wir bezeichnen mit $\nabla_\nu$ den linearen Zusammenhang auf dem Faserprodukt $J\times_\gamma\Tt G$,
+Sei $\nabla$ ein affiner Zusammenhang auf $G$ und sei $\delta\in\der(\fg)$ eine Derivation auf $\fg$.
+Wir bezeichnen mit $\nabla_\delta$ den linearen Zusammenhang auf dem Faserprodukt $J\times_\gamma\Tt G$,
 dessen kovariante Zeitableitung durch
 \begin{align*}
-	\frac{\nabla_{\nu}}{\dt t}
+	\frac{\nabla_{\delta}}{\dt t}
 	\tilde{Y}(t)
 	&=
 	\frac{\nabla}{\dt t}
@@ -4320,7 +4721,7 @@ dessen kovariante Zeitableitung durch
 	+
 	\Psi_1\big(	
 	\gamma(t),\,
-		\ad(\nu)\cdot
+		\delta\cdot
 		\tilde{Y}^\fg(t)
 	\big)
 \end{align*}
@@ -4329,26 +4730,26 @@ gegeben ist.
 
 Für den Zusammenhang $\nabla^+$ gilt insbesondere
 \begin{align*}
-	\frac{\nabla^+_{\nu}}{\dt t}
+	\frac{\nabla^+_{\delta}}{\dt t}
 	\tilde{Y}(t)
 	&=
 	\Psi_1\big(	
 	\gamma(t),\,
 		\dot{\tilde{Y}}^\fg(t)
 		+
-		\ad(\nu)\cdot
+		\delta\cdot
 		\tilde{Y}^\fg(t)
 	\big)
 	\ .
 \end{align*}
-Mit einem Zusammenhang der Form $\nabla^+_{\nu}$ auf dem Faserprodukt $J\times_\gamma\Tt G$ gewinnen wir eine \emph{exakte} Darstellung von Integralkurven, die gegenüber einer gegebenen Integralkurve um \emph{beliebig große} virtuelle Verrückungen verschoben sind.
+Mit einem Zusammenhang der Form $\nabla^+_{\nu}$ auf dem Faserprodukt $J\times_\gamma\Tt G$ gewinnen wir für bestimmte Vektorfelder eine \emph{exakte} Darstellung von Integralkurven, die gegenüber einer gegebenen Integralkurve um \emph{beliebig große} virtuelle Verrückungen verschoben sind.
 \begin{theorem}
 \label{th:logLinearError}
-Sei $X^R_\nu$ ein rechtsinvariantes und $X^L$ ein linksinvariantes Vektorfeld auf einer Lie-Gruppe $G$ mit $X^R_\nu|_g=\Tt R_g|_e\cdot\nu$,
+Sei $X^R_\nu$ ein rechtsinvariantes, $X^L$ ein linksinvariantes Vektorfeld und $X^D$ ein infinitesimaler Automorphismus auf $G$ mit $X^R_\nu|_g=\Tt R_g|_e\cdot\nu$,
 wobei $\nu\in\fg$.
 Sei $J\subset\mathbb{R}$ ein Intervall und $\gamma:J\rightarrow G$ eine Integralkurve zum Vektorfeld
 \begin{align*}
-	X &= X^R_\nu + X^L
+	X &= X^R_\nu + X^L + X^D
 	\ .
 \end{align*}
 Sei ferner $\tilde{Y}:J\rightarrow\Tt G$ ein Vektorfeld längs $\gamma$ mit Trivialisierung $\tilde{Y}^\fg$.
@@ -4358,16 +4759,17 @@ Die Kurve
 \end{align*}
 ist genau dann eine Integralkurve zu $X$, wenn
 \begin{align*}
-	\frac{\nabla^+_{\nu}}{\dt t}
+	\frac{\nabla^+_{-\ad(\nu)-\delta(X^D)}}{\dt t}
 	\tilde{Y}(t)
 	&=
 	0
 	\ ,
 \end{align*}
-d.~h. wenn $\tilde{Y}(t)$ bezüglich $\nabla^+_\nu$ parallel ist.
+d.~h. wenn $\tilde{Y}(t)$ bezüglich $\nabla^+_{-\ad(\nu)-\delta(X^D)}$ parallel ist.
+Darin bezeichnet $\delta(X^D)$ die zu $X^D$ nach Definition~\ref{def:derivationXD} zugehörige Derivation.
 \end{theorem}
-Der Paralleltransport bezüglich $\nabla^+_\nu$ ist im Kontext von Schätzfehlern auf Lie-Gruppen als \mydef{log-lineare Fehlerpropagation} \cite{BarrauBonnabel2014} bekannt.
-Dieser Transport von Tangentialvektoren ist unabhängig von der Kurve $\gamma(t)$ und ausschließlich durch den Vektor $\nu\in\fg$ bestimmt.
+Der Paralleltransport bezüglich $\nabla^+_{-\ad(\nu)-\delta(X^D)}$ ist im Kontext von Schätzfehlern auf Lie-Gruppen als \mydef{log-lineare Fehlerpropagation} \cite{BarrauBonnabel2014} bekannt.
+Dieser Transport von Tangentialvektoren ist unabhängig von der Kurve $\gamma(t)$ und ausschließlich durch den Vektor $\nu\in\fg$ und die Derivation~$\delta(X^D)$ bestimmt.
 Wir notieren, dass \emph{obiger Satz genauso für zeitabhängige Vektorfelder $X$ gilt.}
 Der folgende Beweis nutzt nämlich nur die Momentan\-werte von $X$.
 
@@ -4393,9 +4795,10 @@ Die Ableitung nach der Produktregel und nach Satz~\ref{th:DExp} liefert
 	\dot{\gamma}(t)
 	\ .
 \end{align*}
-Mit $\dot{\gamma}(t)=\Tt R_{\gamma(t)}|_e\cdot\nu+X^L|_{\gamma(t)}$ folgt
+Mit $\dot{\gamma}(t)=\Tt R_{\gamma(t)}|_e\cdot\nu+X^L|_{\gamma(t)}+X^D|_{\gamma(t)}$ und Satz~\ref{th:infAutDiff} folgt
 \begin{align*}
-	&\quad\Tt R_{\exp(\tilde{Y}^\fg(t))\gamma(t)}
+	&\quad
+	\Tt R_{\exp(\tilde{Y}^\fg(t))\gamma(t)}
 	\big|_e^{-1}
 	\cdot
 	\frac{\dt}{\dt t}
@@ -4409,9 +4812,19 @@ Mit $\dot{\gamma}(t)=\Tt R_{\gamma(t)}|_e\cdot\nu+X^L|_{\gamma(t)}$ folgt
 	\dot{\tilde{Y}}^\fg(t)
 	+
 	\Ad(\exp(\tilde{Y}^\fg(t)))\cdot\nu
-	+
-	\Ad(\exp(\tilde{Y}^\fg(t))\,\gamma(t))\cdot 
-	X^L|_{e}
+	-
+	\Tt R_{\exp(-\tilde{Y}^\fg(t))}
+	\big|_{\exp(\tilde{Y}^\fg(t))}
+	\cdot X^D|_{\exp(\tilde{Y}^\fg(t))}
+	\nonumber\\
+	&\qquad+
+	\Tt R_{\exp(\tilde{Y}^\fg(t))\gamma(t)}
+	\big|_e^{-1}
+	\cdot\big(
+		X^L|_{\exp(\tilde{Y}^\fg(t))\gamma(t)}
+		+
+		X^D\big|_{\exp(\tilde{Y}^\fg(t))\gamma(t)}
+	\big)
 	\ .
 \end{align*}
 Es ist also $\exp(\tilde{Y}^\fg(t))\,\gamma(t)$ genau dann eine Integral\-kurve zu $X$, wenn
@@ -4423,15 +4836,37 @@ Es ist also $\exp(\tilde{Y}^\fg(t))\,\gamma(t)$ genau dann eine Integral\-kurve 
 	\dot{\tilde{Y}}^\fg(t)
 	+
 	\Ad(\exp(\tilde{Y}^\fg(t)))\cdot\nu
+	-
+	\Tt R_{\exp(-\tilde{Y}^\fg(t))}
+	\big|_{\exp(\tilde{Y}^\fg(t))}
+	\cdot X^D|_{\exp(\tilde{Y}^\fg(t))}
 	\ .
 \end{align*}
-Mit Satz~\ref{th:AdExp} und der Funktion $E$ aus Satz~\ref{th:DExp} ist diese Gleichung äquivalent zu
+Mit Satz~\ref{th:AdExp} und der Funktion $E$ aus Satz~\ref{th:DExp} sowie mit Lemma~\ref{th:deltaXDviaRexp} ist diese Gleichung äquivalent zu
 \begin{align*}
-	0 &= \dot{\tilde{Y}}^\fg(t) + \ad(\tilde{Y}^\fg(t))\cdot\nu
+	0 &= \dot{\tilde{Y}}^\fg(t) 
+	+ \ad(\tilde{Y}^\fg(t))\cdot\nu
+	- \delta(X^D)\cdot\tilde{Y}^\fg(t)
 	\ .
 \end{align*}
-Dies entspricht gerade der Parallelität bezüglich $\nabla^+_\nu$.
+Dies entspricht gerade der Parallelität bezüglich $\nabla^+_{-\ad(\nu)-\delta(X^D)}$.
 \end{proof}
+
+Dass $X^L$ keinen Einfluss auf die Paralleltransport in Satz~\ref{th:logLinearError} hat,
+ist der Parallelisierung über rechtsinvariante Vektorfelder geschuldet.
+Dies ist auch vor dem Hintergrund einsichtig, dass das Vektorfeld $X$ in der Form
+\begin{align*}
+	X &=
+	X^R_{\nu+X^L|_e} + Y^{D}
+\end{align*}
+geschrieben werden kann, wobei
+\begin{align*}
+	Y^{D}
+	&=
+	X^D - (X^R_{X^L|_e} - X^L)
+\end{align*}
+ein infinitesimaler Automorphismus ist, vgl. Satz~\ref{th:XRminusXL}.
+Der durch $X^R_{\nu+X^L|_e}$ in der kovarianten Zeitableitung zusätzlich generierte Term $-\ad(X^L|_e)$ wird vermöge Satz~\ref{th:derToXRminusXL} gerade durch $X^R_{X^L|_e} - X^L$ in $Y^{D}$ kompensiert.
 
 \begin{example}[Lage bezüglich rotierender Systeme]
 Die Lage eines starren Körpers $C=C_{\nav\body}\in\SO(3)$, vgl. Beispiel~\ref{ex:attitude} transformiert körperfeste Koordinaten in raumfeste Koordinaten.
@@ -4489,11 +4924,12 @@ Nach Satz~\ref{th:logLinearError} erfüllt $\tilde{y}(t)$ die Differenzialgleich
 \end{align*}
 wobei $\omega_{\inert\nav}\in\mathbb{R}^3$ durch $[\omega_{\inert\nav}]_\times=\Omega_{\inert\nav}$ definiert ist.
 
-\emph{Die Fehlerpropagation für Lageschätzungen bezüglich mit Winkelgeschwindigkeit $\Omega_{\inert\nav}$ rotierender raumfester Systeme wird exakt durch den Zusammenhang $\nabla^+_{-\Omega_{\inert\nav}}$ beschrieben.
+\emph{Die Fehlerpropagation für Lageschätzungen bezüglich mit Winkelgeschwindigkeit $\Omega_{\inert\nav}$ rotierender raumfester Systeme wird exakt durch den Zusammenhang $\nabla^+_{\ad(\Omega_{\inert\nav})}$ beschrieben.
 Insbesondere erfüllt die Fehlerpropagation damit eine lineare Diffenzialgleichung.}
 
 \end{example}
 
+\newpage
 \section{Lie-Gruppen als riemannsche Mannigfaltigkeiten}
 \label{sec:lieRiemann}
 
@@ -4504,12 +4940,12 @@ Insbesondere erfüllt die Fehlerpropagation damit eine lineare Diffenzialgleichu
 \subsection{Cartan-Schouten-Zusammenhänge}
 
 
-
+\newpage
 \section{Anwendung in der Navigation}
 
 
 
-
+\newpage
 \begin{thebibliography}{9}
 
 %\bibitem{Gallot2005}
