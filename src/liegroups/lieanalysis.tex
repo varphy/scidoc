@@ -292,7 +292,7 @@ wobei wir jedoch in Formeln sowie Herleitungen transparent zwischen $\Tt_eG$ und
 \label{def:Psi1}
 Den Tangentialraum am neutralen Element nennen wir
 \begin{align*}
-	\mathfrak{g} := \Tt_eG
+	\mathfrak{g} \coloneq \Tt_eG
 	\ .
 \end{align*}
 Wir definieren auf $G\times\fg$ die Abbildung
@@ -312,17 +312,11 @@ da mit $R_g$ auch $\Tt R_g$ umkehrbar (und glatt) ist.
 Mittels $\Psi_1^{-1}$ wird $\Tt G$ auf das triviale Bündel $G\times\fg$ diffeomorph abgebildet.
 
 \begin{example}
-\begin{align*}
-	\fgl(n) &= \mathbb{R}^{n\times n}
-\end{align*}
-\end{example}
-
-\begin{example}
 Sei $\varphi:A\mapsto AA\trans - I$ die bereits im Beweis zu \ref{th:SO3} verwendete Submersion $\mathrm{GL}_+(n)\rightarrow\mathrm{Sym}(n)$, als deren Faser $\varphi^{-1}(0)$ wir $\SO(n)$ als Untermannigfaltigkeit gewinnen.
 
 Den Tangentialraum $\Tt_I\SO(n)$ an der Einheitsmatrix, dem neutralen Element von $\SO(n)$, nennen wir
 \begin{align*}
-	\fso(n) := \Tt_I\SO(n)
+	\fso(n) \coloneq \Tt_I\SO(n)
 	\ .
 \end{align*}
 Wir erhalten ihn als Unterraum von $\Tt_I\mathrm{GL}_+(n)=\mathbb{R}^{n\times n}$ in Form des Kerns von $\Dt\varphi|_I:A\mapsto A+A\trans$ und finden
@@ -351,6 +345,25 @@ Die Abbildung $\Psi_1$ hat demnach für $\SO(n)$ die Form
 	\ .
 \end{align*}
 Zu diesem Wert ist der Fußpunkt $C$ mitzuführen,
+um $\Psi_1$ als Diffeomorphismus erkennbar zu halten.
+\end{example}
+
+\begin{example}
+Als offene Untermannigfaltigkeit des $\mathbb{R}^{n\times n}$ besitzt $\GL(n)$ die gleichen Tangentialräume, d.~h. $\Tt_C\GL(n)=\Tt_C(\mathbb{R}^{n\times n})=\mathbb{R}^{n\times n}$ für $C\in\GL(n)$.
+Für den Tangentialraum an der Einheitsmatrix setzen wir insbesondere 
+\begin{align*}
+	\fgl(n)
+	&\coloneq \Tt_I\GL(n)	
+	= \mathbb{R}^{n\times n}
+	\ .
+\end{align*}
+Die Parallelisierung über $\Psi_1$ liefert
+\begin{align*}
+	\Psi_1(C, A) &= AC
+	\in\Tt_C\GL(n)=\mathbb{R}^{n\times n}
+	\ .
+\end{align*}
+Auch hier ist zu diesem Wert der Fußpunkt $C$ mitzuführen,
 um $\Psi_1$ als Diffeomorphismus erkennbar zu halten.
 \end{example}
 
@@ -408,7 +421,7 @@ In unserer \emph{Interpretation} soll dieser Fehler angeben, inwiefern das durch
 Da ein auf der raumfesten Seite liegender Fehler sich unter der ideal mitverfolgten Bewegung nicht ändert, interpretieren ihn entlang der Kurve $C(t)$ als \emph{rechtsinvariantes} Vektorfeld.
 Über den Fehler führen wir praktisch stets als $A(0)\in\fso(3)$ buch mit
 \begin{align*}
-	A(0) := A_I(0) &= A_{C(t)}(0)\cdot C\trans(0)
+	A(0) \coloneq A_I(0) &= A_{C(t)}(0)\cdot C\trans(0)
 	\ .
 \end{align*}
 \end{example}
@@ -781,7 +794,7 @@ sofern die rechte Seite existiert.
 
 \subsubsection{Lie-Produkt von Vektorfeldern}
 
-Für festes $t$ ist $\Phi_X(t):=\Phi_X(t;-)$ (mindestens) \emph{lokal} ein Diffeomorphismus auf sein Bild.
+Für festes $t$ ist $\Phi_X(t)\coloneq\Phi_X(t;-)$ (mindestens) \emph{lokal} ein Diffeomorphismus auf sein Bild.
 Seine (lokale) Umkehrung bezeichnen wir mit $\Phi_X^{-1}(t):q\mapsto\Phi_X^{-1}(t;q)$, wobei $\Phi_X^{-1}(t;q)=\Phi_X(-t;q)$.
 
 Sei nun $Y$ ein weiteres Vektorfeld auf $M$.
@@ -792,7 +805,7 @@ Inwiefern dies eine gute Näherung ist, kann durch das Lie-Produkt charakterisie
 \begin{definition}
 Das durch 
 \begin{align*}
-	\{X, Y\}\big|_{p} &:= 
+	\{X, Y\}\big|_{p} &\coloneq 
 	\frac{\dt}{\dt t}
 	\big(
 		[\Phi_X(t)]_* Y
@@ -1131,11 +1144,11 @@ und daraus, dass das Vorzeichen von $\det[\expM(tA)]$ aus Stetigkeitsgründen mi
 
 Es ist $C(0)=I$ und $\dot{C}(t)=A\expM(tA)=AC(t)$, wobei der Ausdruck $AC(t)$ gleich dem Wert des durch $A$ definierten rechtsinvarianten Feld~$X_A$ an der Stelle $C(t)$ ist.
 
-Der Fluss zu $X_A$ mit $X_A|_I=A$ hat damit die Form
+Der Fluss zu $X_A$ mit $X_A|_I=A$ hat damit die für $\GL(n)$ und $\SO(n)$ Form
 \begin{align*}
 	\Phi_{X_A}(t; Q) &= \expM(tA)\,Q
-	\ .
 \end{align*}
+für $Q\in\GL(n)$ und $A\in\fgl(n)$ bzw. $Q\in\SO(n)$ und $A\in\fso(n)$.
 \end{example}
 
 Mit Hilfe des Push-Forwards lassen sich rechts- und linksinvariante Vektorfelder auch wie folgt charakterisieren.
@@ -1189,14 +1202,14 @@ Seien $\xi_1,\xi_2\in\mathfrak{g}=\Tt_eG$ zwei Tangentialvektoren am neutralen E
 Die Lie-Klammer $[X_{\xi_1}, X_{\xi_2}]$ ist ein rechtsinvariantes Vektorfeld.
 \end{proposition}
 \begin{proof}
-Aus \ref{th:pushForwardLie} und dem vorangegangenen Lemma folgt
+Aus Lemma~\ref{th:pushForwardLie} und Lemma~\ref{th:invPushForward} folgt
 \begin{align*}
 	(R_g)_*[X_{\xi_1}, X_{\xi_2}]
 	&= [(R_g)_*X_{\xi_1}, (R_g)_*X_{\xi_2}]
 	= [X_{\xi_1}, X_{\xi_2}]
-	\ .
+	\ ,
 \end{align*}
-Durch abermalige Anwendung dieses Lemmas folgt die Aussage.
+also wiederum nach Lemma~\ref{th:invPushForward} die Aussage.
 \end{proof}
 Damit ist die Lie-Klammer zweier rechtsinvarianter Vektorfelder wiederum mit einem Tangentialvektor in $\fg=\Tt_eG$ identifizierbar.
 Es ist damit gezeigt:
@@ -1210,7 +1223,7 @@ Die Lie-Klammer auf $\fg$ ist gegeben durch
 	\ ,\nonumber\\
 	(\xi_1,\xi_2) &\mapsto
 	[\xi_1,\xi_2]^\mathfrak{g}
-	:= [X_{\xi_1}, X_{\xi_2}]|_e
+	\coloneq [X_{\xi_1}, X_{\xi_2}]|_e
 	\ .
 \end{align*}
 \end{theorem}
@@ -1242,7 +1255,7 @@ woraus nach Ableiten an der Stelle $t=0$ folgt
 	\ .
 \end{align*}
 Die Lie-Klammer auf $\fgl(n)$ ist damit gleich dem Matrixkommutator.
-Dies gilt  für die Lie-Unteralgebra~$\fso(n)$.
+Dies gilt ebenso für die Lie-Unteralgebra~$\fso(n)$.
 \end{example}
 
 Sei speziell $\xi_1,\ldots,\xi_n$ eine Basis von $\mathfrak{g}$.
@@ -1295,9 +1308,8 @@ Dies impliziert, dass die Isomorphie $a\mapsto[a]_\times$ überdies ein Lie-Alge
 
 \subsubsection{Adjungierte Darstellung und Derivationen}
 
-Die adjungierte Darstellung $\Ad:G\rightarrow\mathrm{GL}(\mathfrak{g})$ nach Definition~\ref{def:Ad} ist ein Homomorphismus von Lie-Gruppen,
-der sogar die Lie-Algebrastruktur von $\fg$ respektiert.
-
+Die adjungierte Darstellung $\Ad:G\rightarrow\mathrm{GL}(\mathfrak{g})$ nach Definition~\ref{def:Ad} ist ein Homomorphismus von Lie-Gruppen.
+Er respektiert sogar die Lie-Algebrastruktur von $\fg$ im Sinne der folgenden Definition.
 \begin{definition}
 \label{def:Aut}
 Die die Lie-Algebrastruktur von $\fg$ respektierende Untergruppe von $\mathrm{GL}(\mathfrak{g})$ nennen wir die \mydef{Automorphismengruppe} $\Aut(\fg)$.
@@ -1315,7 +1327,7 @@ Ein Element $f\in\mathrm{GL}(\mathfrak{g})$ ist also genau dann in $\Aut(\fg)$, 
 \begin{proposition}
 \label{th:AdAut}
 Sei $g\in G$.
-Es ist $Ad(g)\in\Aut(\fg)$, d.~h. $\Ad(G)$ ist eine Untergruppe von $\Aut(G)$.
+Es ist $\Ad(g)\in\Aut(\fg)$, d.~h. $\Ad(G)$ ist eine Untergruppe von $\Aut(\fg)$.
 \end{proposition}
 \begin{proof}
 Sei $X_\xi$ das zu $\xi$ zugehörige rechtsinvariante Vektorfeld.
@@ -1392,7 +1404,7 @@ folgt durch analoge Auswertung und Subtraktion von $(\delta_2\circ\delta_1)\cdot
 \label{th:ad}
 Die am neutralen Element $e$ ausgewertete Ableitung der adjungierten Darstellung,
 \begin{align*}
-	\ad:=\Dt\,\Ad|_e: \mathfrak{g}\rightarrow\der(\fg)
+	\ad\coloneq\Dt\,\Ad|_e: \mathfrak{g}\rightarrow\der(\fg)
 \end{align*}
 ist die durch
 \begin{align*}
@@ -1405,7 +1417,7 @@ Nach Definition ist für $g\in G$ und $\upsilon\in\mathfrak{g}$ mit zugehörigem
 \begin{align*}
 	\Ad(g)\cdot\upsilon
 	&= 
-	\Tt(L_{g}R_{g^{-1}})|_e\,\upsilon
+	\Tt(L_{g}R_{g^{-1}})|_e\cdot\upsilon
 	=
 	\Tt L_{g}|_{g^{-1}}
 	\cdot
@@ -1424,7 +1436,7 @@ Es folgt
 	&=
 	\frac{\dt}{\dt t}
 	\Ad(\gamma(t))\cdot\upsilon
-	\Big|_{t=0}
+	\,\Big|_{t=0}
 	=
 	\frac{\dt}{\dt t}
 	\big(
@@ -1455,7 +1467,7 @@ wobei $\upsilon_1,\upsilon_2\in\fg$.
 \end{proof}
 
 Im Allgemeinen ist nicht jede Derivation auf $\fg$ in der Form $\ad(\xi)$ für ein $\xi\in\fg$ darstellbar.
-Wir betrachten dazu eine ``infinitesimale Verallgemeinerung'' der Konjugation.
+Wir betrachten dazu folgende ``infinitesimale Verallgemeinerung'' der Konjugation.
 \begin{definition}
 \label{def:infAut}
 Ein Vektorfeld $X^D$ heißt genau dann ein \mydef{infinitesimaler Automorphismus} auf $G$, wenn sein (lokaler) Fluss $\Phi_{X^D}(t;-):G\rightarrow G$ für jeden Zeitpunkt $t$ ein Lie-Gruppen\-automorphismus ist, wenn also für alle $g$, $h\in G$ gilt:
@@ -1464,8 +1476,8 @@ Ein Vektorfeld $X^D$ heißt genau dann ein \mydef{infinitesimaler Automorphismus
 	\ .
 \end{align*}
 \end{definition}
-Wir bemerken hier, ohne es bereits zu verwenden, dass der Fluss $\Phi_{X^D}(t;-)$ für ein solches Vektorfeld tatsächlich \emph{für alle Zeiten $t$ existiert}, siehe Satz~\ref{th:PhiGlobal}.
-Für den Fluss eines infinitesimalen Automorphismus $X^D$ gilt insbesondere, dass $\Phi_{X^D}(t;e)=e$ für alle Zeiten~$t$.
+Wir bemerken, dass der Fluss $\Phi_{X^D}(t;-)$ für ein solches Vektorfeld aufgrund der Halb\-gruppen\-eigenschaft tatsächlich \emph{für alle Zeiten $t$ existiert}, vgl. Satz~\ref{th:PhiGlobal}.
+Ferner gilt $\Phi_{X^D}(t;e)=e$ für alle Zeiten~$t$.
 
 Dass infinitesimale Automorphismen existieren, zeigt folgende Aussage.
 \begin{proposition}
@@ -1520,7 +1532,7 @@ Für einen direkten Beweis berechnen wir
 	= X^R|_{[\gamma^L(-t)]^{-1}}
 	\ ,
 \end{align*}
-woraus mit den Anfangswerten $\gamma^R(0)=\gamma^L(0)=e$ die Hilfs\-aussage folgt.
+woraus wegen der gleichen Anfangswerten $\gamma^R(0)=[\gamma^L(0)]^{-1}=e$ die Hilfs\-aussage folgt.
 
 Seien $g$, $h\in G$.
 Mit
@@ -1532,10 +1544,10 @@ Mit
 \end{align*}
 folgt, dass der Fluss $\Phi_{X}(t;-)$ zu $X=X^R-X^L$ ein Lie-Gruppenautomorphismus ist.
 \end{proof}
-Statt seinen Fluss können wir einen infinitesimalen Automorphismus auch über seine Kompatibilität mit Links- und Rechtsmultiplikation charakterisieren.
+Statt über seinen Fluss können wir einen infinitesimalen Automorphismus auch über seine Kompatibilität mit Links- und Rechtsmultiplikation charakterisieren.
 \begin{proposition}
 \label{th:infAutDiff}
-Ein Vektorfeld $X^D$ ist genau dann ein infinitesimaler Automorphismus auf $G$, wenn gilt
+Ein Vektorfeld $X^D$ ist genau dann ein infinitesimaler Automorphismus auf $G$, wenn für alle $g$, $h\in G$ gilt
 \begin{align*}
 	X^D|_{gh}
 	&=
@@ -1552,10 +1564,10 @@ Insbesondere gilt für einen infinitesimalen Automorphismus $X^D$, dass er am ne
 Dass die angegebene ``Produktregel'' für einen infinitesimalen Automorphismus $X^D$ erfüllt ist, folgt unmittelbar durch Ableitung der Gleichung in Definition~\ref{def:infAut} an der Stelle $t=0$.
 
 Sei umgekehrt $\Phi_{X^D}$ der Fluss zu einem Vektorfeld $X^D$, das der angegebenen ``Produktregel'' genügt.
-Sei $\Psi(t)=\Phi_{X^D}(t;g)\,\Phi_{X^D}(t;h)$.
-Mit $\Psi(0)=gh$ und
+Sei $\Psi_{g,h}(t)=\Phi_{X^D}(t;g)\,\Phi_{X^D}(t;h)$.
+Mit $\Psi_{g,h}(0)=gh$ und
 \begin{align*}
-	\dot{\Psi}(t)
+	\dot{\Psi}_{g,h}(t)
 	&= 
 	\Tt L_{\Phi_{X^D}(t;g)}|_{\Phi_{X^D}(t;h)}
 	\cdot X^D|_{\Phi_{X^D}(t;h)}
@@ -1564,9 +1576,9 @@ Mit $\Psi(0)=gh$ und
 	\cdot X^D|_{\Phi_{X^D}(t;g)}
 	\ ,
 \end{align*}
-also nach Voraussetzung $\dot{\Psi}(t)= X^D|_{\Psi(t)}$,
-löst $\Psi(t)$ dasselbe Anfangswertproblem erster Ordnung wie $\Phi_{X^D}(t;gh)$.
-Es folgt, dass $\Phi_{X^D}(t;-)$ ein Gruppen\-homomorphismus ist.
+also nach Voraussetzung $\dot{\Psi}_{g,h}(t)= X^D|_{\Psi_{g,h}(t)}$,
+löst $\Psi_{g,h}(t)$ dasselbe Anfangswertproblem erster Ordnung wie $\Phi_{X^D}(t;gh)$.
+Mit $\Phi_{X^D}(t;gh)=\Psi_{g,h}(t)$ folgt, dass $\Phi_{X^D}(t;-)$ ein Gruppen\-homomorphismus ist.
 
 Den Zusatz $X^D|_e=0$ erhält man aus der ``Produktregel'' (zum Beispiel) für $h=e$.
 \end{proof}
@@ -1582,7 +1594,7 @@ Wir bezeichnen mit $\delta(X^D)$ die durch
 	\xi &\mapsto [X^D, X_\xi]
 	\big|_e
 \end{align*}
-definierte zu $X^D$ zugehörige Derivation auf $\fg$.
+definierte $X^D$ zugehörige Derivation auf $\fg$.
 Darin bezeichnet $X_\xi$ das rechtsinvariante Vektorfeld mit $X_\xi|_e=\xi$.
 \end{definition}
 Dass $\delta(X^D)$ eine Derivation definiert, folgt unmittelbar aus der Jacobi-Regel für Vektorfelder.
@@ -1640,7 +1652,7 @@ Die (liesche) \mydef{Exponentialabbildung} ist definiert als
 	\exp: 
 	\mathfrak{g} &\rightarrow G
 	\ ,\nonumber\\
-	\xi &\mapsto \exp\xi := \Phi_{X_\xi}(1; e)
+	\xi &\mapsto \exp\xi \coloneq \Phi_{X_\xi}(1; e)
 	\ .
 \end{align*}
 Darin bezeichnet $X_\xi$ das rechtsinvariante Vektorfeld zu $\xi$.
@@ -1824,10 +1836,9 @@ erhalten wir aus $\dt\gamma(t+s)/\dt s|_{s=0}$ die gewöhnliche Differenzialglei
 	\ .
 \end{align*}
 Die Abbildung $t\mapsto\exp(t\,\Tt F\big|_e\cdot\xi)$ erfüllt dieselbe Differenzialgleichung mit dem gleichen Anfangswert $e$.
-Für $t=1$, dass $\exp(\Tt F\big|_e\cdot\xi)=\gamma(1)$ folgt die Haupt\-aussage.
+Für $t=1$ folgt mit $\exp(\Tt F\big|_e\cdot\xi)=\gamma(1)$ die Haupt\-aussage.
 
-Für den Spezialfall der Konjugation $L_gR_{g^{-1}}$ ist definitions\-gemäß
-$\Ad(g)=\Tt(L_gR_{g^{-1}})|_e$.
+Für den Spezialfall der Konjugation mit $g\in G$ folgt der Zusatz aus der Definition $\Ad(g)=\Tt(L_gR_{g^{-1}})|_e$.
 \end{proof}
 
 \begin{lemma}
@@ -2083,7 +2094,7 @@ sowie als Abbildung $\Dt\exp|_{\xi}:\fg\rightarrow\fg$ die Form
 \end{align*}
 Darin ist $E$ als die durch
 \begin{align*}
-	E(x) &:=
+	E(x) &\coloneq
 	\int_0^1
 	\mathrm{e}^{(1-s')x}\ \dt s'
 	= \frac{\mathrm{e}^x-1}{x}
@@ -2111,7 +2122,7 @@ Wir betrachten die Ableitung für um den Faktor $s$ skalierte Tangentialvektoren
 Mit Hilfe der durch 
 \begin{align*}
 	h_{\xi,\upsilon}(t, s)
-	&:= 
+	&\coloneq 
 	\exp(s\xi + st\upsilon)\exp(-s\xi)
 \end{align*}
 definierten Abbildung $h_{\xi,\upsilon}:\mathbb{R}^2\rightarrow G$ schreiben wir
@@ -2770,7 +2781,7 @@ definierten Abbildungen sind die Rechts- bzw. Linksmultiplikation auf $G\times\f
 Sei $\Xi|_{(e,0)}=(\Xi_1,\Xi_2)\in\Tt_{(e,0)}(G\times\fg)=\fg\times\fg$.
 Für den Tangentialvektor 
 \begin{align*}
-	\Xi|_{(g,\xi)}:=
+	\Xi|_{(g,\xi)}\coloneq
 	\Tt R_{(g,\xi)}|_{(e,0)}
 	\cdot
 	\Xi|_{(e,0)}
@@ -3553,7 +3564,7 @@ für die $\kappa(g, \upsilon)$ für alle $g$ linear in $\upsilon$ ist.
 \label{def:linearConnection}
 Ein Zusammenhang auf $G$ ist ein \mydef{linearer Zusammenhang}, wenn
 \begin{align*}
-	\kappa|_g(\xi, \upsilon) &:= \kappa(g, \upsilon)\cdot\xi
+	\kappa|_g(\xi, \upsilon) &\coloneq \kappa(g, \upsilon)\cdot\xi
 \end{align*}
 für alle $g$ linear von $\upsilon$ abhängt,
 genauer, wenn $\kappa|_g$ ein glatter $(1,2)$-Tensor auf $\Tt G$ ist.
@@ -3618,7 +3629,7 @@ Im Folgenden soll in der gegebenen Karte eine Formel für die kovariante Ableitu
 \begin{align*}
 	\nabla^F_{X^F}Y^F
 	\big|_x
-	&:=
+	&\coloneq
 	F_*\big(
 		\nabla_{(F^{-1})_*X^F}
 		[(F^{-1})_*Y^F]
@@ -3769,7 +3780,7 @@ Das durch
 	\frac{\nabla}{\dt t'}
 	\tilde{Y}(t')
 	\Big|_{t'=t}
-	&:=
+	&\coloneq
 	\Psi_1(
 		\gamma(t)
 	,
@@ -3863,7 +3874,7 @@ Mit Hilfe paralleler Vektorfelder lassen sich längs einer Kurve Tangentialvekto
 \begin{definition}
 Sei $\gamma:J\rightarrow G$ eine Kurve und seien $t_0$, $t_1\in J$ (mit $t_0<t_1$) zwei Zeitpunkte.
 Ist $\xi_{\gamma(t_0)}\in\Tt_{\gamma(t_0)}G$ ein am Element $\gamma(t_0)$ angehefteter Tangentialvektor und $\tilde{X}$ ein \emph{paralleles} Vektorfeld längs $\gamma$ mit $\tilde{X}(t_0)=\xi_{\gamma(t_0)}$,
-so ist $\xi_{\gamma(t_1)}:=\tilde{X}(t_1)\in\Tt_{\gamma(t_1)}G$ der durch \mydef{Paralleltransport} von $\Tt_{\gamma(t_0)}G$ nach $\Tt_{\gamma(t_1)}G$ überführte Tangentialvektor.
+so ist $\xi_{\gamma(t_1)}\coloneq\tilde{X}(t_1)\in\Tt_{\gamma(t_1)}G$ der durch \mydef{Paralleltransport} von $\Tt_{\gamma(t_0)}G$ nach $\Tt_{\gamma(t_1)}G$ überführte Tangentialvektor.
 \end{definition}
 \begin{proposition}
 Das in der vorausgehenden Definition angenommene parallele Vektorfeld $\tilde{X}$ mit $\tilde{X}(t_0)=\xi_{\gamma(t_0)}$ existiert und ist eindeutig.
@@ -3962,7 +3973,7 @@ Es folgt
 Für $\gamma_2(2\varepsilon)$ finden wir unter Vertauschen der Rollen von $\xi_p$ und $\upsilon_p$ eine analoge Formel.
 Setzen wir
 \begin{align*}
-	T|_p(\xi_p, \upsilon_p) :=
+	T|_p(\xi_p, \upsilon_p) \coloneq
 	\Gamma|_p(\xi_p, \upsilon_p)
 	-
 	\Gamma|_p(\upsilon_p, \xi_p)
@@ -4319,7 +4330,7 @@ und für ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ hat die kovarian
 	\frac{\nabla^+}{\dt t'}
 	\tilde{Y}(t')
 	\Big|_{t'=t}
-	&:=
+	&\coloneq
 	\Psi_1(
 		\gamma(t)
 	,
@@ -4703,7 +4714,7 @@ wird eine kovariante Zeitableitung, d.~h. ein linearer Operator auf dem Raum der
 
 Ist auf $G$ durch den Konnektor $\kappa$ bereits ein Zusammenhang erklärt,
 so wird im längs einer Kurve~$\gamma$ zurückgezogenen Vektorbündel $J \times_\gamma\Tt G$ durch Vorgabe eines geschwindigkeits\-unabhängigen Konnektors $\alpha$ eine Familie von kovarianten Zeitableitungen gewonnen.
-Wie im Folgenden diskutiert, sind unter diesen solche mit sinnvollem physikalischen Gehalt.
+Wie im Folgenden gezeigt, gibt es unter diesen solche mit sinnvollem physikalischen Gehalt.
 
 \subsubsection{Kovariante Ableitungen längs einer Kurve}
 
