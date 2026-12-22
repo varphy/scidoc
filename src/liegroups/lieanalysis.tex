@@ -34,6 +34,8 @@
 \titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
 \titlespacing*{\subsubsection}{0pt}{11pt plus 2pt minus 2pt}{11pt plus 2pt minus 2pt}
 
+\setcounter{tocdepth}{3}
+
 % text boxing
 \definecolor{yaleblue}{HTML}{00356B}
 \definecolor{myyellow}{HTML}{FFEEAA}
@@ -143,17 +145,26 @@
 \begin{document}
 \maketitle
 
+\cleardoublepage
+
+\section*{Vorwort}
+
 Dieser Aufsatz diskutiert auf einführender Weise Aspekte der Analysis und Zusammenhangstheorie auf Lie-Gruppen.
 Motivation ist dabei, im Kontext der Navigation zu klären, wie der Transport von Fehlervektoren und Kovarianzen geometrisch adäquat beschrieben werden kann.
 Im Vergleich zu dieser doch überschaubaren Motivation ist der Aufsatz recht lang geworden, zum Einen da er keine Lücken lassen wollte und da er zum Anderen auch den einen oder anderen Abstecher mitnahm.
 
 Es wird vorausgesetzt, dass der Leser mit der Differenzialrechnung auf höherdimensionalen Räumen sowie mit den Begriffen der Mannigfaltigkeit und des Tangentialbündels vertraut ist,
-wie dies im mathematischen Grundstudium in der Regel vermittelt wird.
+wie diese im mathematischen Grundstudium in der Regel vermittelt werden.
+Vorkenntnisse zur Theorie der Lie-Gruppen werden nicht vorausgesetzt.
 
-Es ist dem Autor dabei ein Anliegen, die Notation möglichst transparent zu halten. Beispielsweise wird in der differenzialgeometrischen Literatur häufig die gleiche $[-,-]$-Notation sowohl für Ableitungen als auch für die algebraische Lie-Klammer verwendet, was hier vermieden werden soll.
+Es ist dem Autor ein Anliegen, die Notation möglichst transparent zu halten. Beispielsweise wird in der differenzial\-geometrischen Literatur häufig die gleiche $[-,-]$-Notation sowohl für Ableitungen als auch für die algebraische Lie-Klammer verwendet, was hier vermieden werden soll.
 Auch ist es Intention, miteinander identifizierbare, jedoch nicht gleiche Räume in der Notation sauber zu unterscheiden und die entsprechenden Transformationen stets explizit mitzuführen.
 
-\newpage
+\cleardoublepage 
+
+\tableofcontents
+
+\cleardoublepage
 \section{Differenzialrechnung auf Lie-Gruppen}
 
 \subsection{Lie-Gruppen}
@@ -192,7 +203,7 @@ Im \mydef{raumfesten Bezugssystem} $\nav$ sei $e_x^\nav, e_y^\nav, e_z^\nav$ ein
 
 Sei nun $v$ ein einem Ort unseres Anschauungsraums angehefteter Vektor, zum Beispiel der Wert eines magnetischen Feldes an diesem Ort.
 In raumfesten Koordinaten drücken wir $v$ durch ein Koordinatentripel
-$v_\nav=(v_\nav^x, v_\nav^y, v_\nav^z)\in\mathbb{R}^3$ und in körperfesten Koordinaten durch  $v_\body=(v_\body^x, v_\body^y, v_\body^z)\in\mathbb{R}^3$, so dass
+$v_\nav=(v_\nav^x, v_\nav^y, v_\nav^z)\in\mathbb{R}^3$ aus und in körperfesten Koordinaten durch  $v_\body=(v_\body^x, v_\body^y, v_\body^z)\in\mathbb{R}^3$, so dass
 \begin{align*}
 	v &=
 	v_\nav^x e_x^\nav
@@ -212,7 +223,7 @@ Als \mydef{Lage} des starren Körpers bezüglich des raumfesten Systems definier
 Die durch $C_{\nav\body}$ beschriebene lineare Transformation muss aus physikalischen Gründen abstands-, winkel- und orientierungs\-erhaltend sein,
 also der speziell-orthogonalen Gruppe
 \begin{align*}
-	SO(3)
+	\SO(3)
 	&=
 	\big\{
 		C\in\GL(3)
@@ -220,7 +231,8 @@ also der speziell-orthogonalen Gruppe
 		CC\trans=I\,,\ \det C=1
 	\big\}
 \end{align*}
-angehören. ($I$ bezeichnet die Einheitsmatrix.)
+angehören. 
+$I$ bezeichnet die Einheitsmatrix.
 
 Die Gruppe $\SO(3)$, die nach dem folgenden Satz eine Lie-Gruppe ist, begleitet uns im Folgenden immer wieder in Beispielen.
 \end{example}
@@ -230,7 +242,7 @@ Die Gruppe $\SO(3)$, die nach dem folgenden Satz eine Lie-Gruppe ist, begleitet 
 Die Matrixgruppe $\SO(n)$ ist für $n\geq 2$ eine kompakte Lie-Gruppe.
 \end{theorem}
 \begin{proof}
-$\SO(n)$ ist die Gruppe der $n\times n$-Matrizen $C$ mit $CC\trans=I$ und $\det C=1$, worin $I$ die Einheitsmatrix bezeichnet.
+$\SO(n)$ ist die Gruppe der $n\times n$-Matrizen $C$ mit $CC\trans=I$ und $\det C=1$.
 
 Wir zeigen, dass $\SO(n)$ Untermannigfaltigkeit einer offenen Teilmenge des  Vektorraums $\mathbb{R}^{n\times n}$ der $n\times n$-Matrizen ist.
 Sei dazu $\mathrm{GL}_+(n)\subset\GL(n)$ die im Raum der $n\times n$-Matrizen offene Menge der Matrizen mit positiver Determinante.
@@ -242,7 +254,7 @@ Auf $\mathrm{GL}_+(n)$ betrachten wir die Abbildung
 	A &\mapsto AA\trans - I
 \end{align*}
 in den Vektorraum $\mathrm{Sym}(n)$ der symmetrischen $n\times n$-Matrizen.
-Ihre Ableitung lautet $\Dt\varphi|_C: A\mapsto AC\trans + CA\trans$.
+Ihre Ableitung an einer Stelle $C\in\GL_+(n)$ lautet $\Dt\varphi|_C: A\mapsto AC\trans + CA\trans$.
 Für $C\in\SO(n)$ kann jedes $S\in\mathrm{Sym}(n)$ als $\Dt\varphi|_C$-Bild, beispielsweise als Bild von $A=SC/2$, geschrieben werden, so dass $\Dt\varphi|_C$ für $C\in\SO(n)$ Maximalrang hat.
 Damit ist $\varphi$ lokal um $\SO(n)$ eine Submersion und $\SO(n)=\varphi^{-1}(0)$ als deren Faser eine Untermannigfaltigkeit von $\mathrm{GL}_+(n)$.
 
@@ -253,9 +265,11 @@ Die Kompaktheit folgt daraus, dass $\SO(n)$ als Faser $\varphi^{-1}(0)$ abgeschl
 
 \subsection{Parallelisierung von Lie-Gruppen}
 
-Sei $G$ ein Lie-Gruppe.
-Lie-Gruppen zeichnen sich unter den Mannigfaltigkeiten durch ihre Parallelisierbarkeit aus.
-Dazu nutzen die Rechtsmultiplikation.
+Sei $G$ ein Lie-Gruppe der Dimension~$n$.
+Lie-Gruppen zeichnen sich unter den Mannigfaltigkeiten durch ihre \mydef{Parallelisierbarkeit} aus.
+Parallelisierbarkeit bedeutet, dass das Tangential\-bündel $\Tt G$,
+die disjunkte Vereinigung über die Tangentialräume $\Tt_gG$ aller Elemente $g\in G$ trivialisierbar ist,
+d.~h. eine Diffeomorphie $\Tt G\cong G\times \mathbb{R}^n$ vorliegt.
 
 \begin{definition}
 Für $g\in G$ nennen wir die Abbildungen
@@ -272,7 +286,6 @@ und
 \end{align*}
 die \mydef{Rechts-} bzw. \mydef{Linksmultiplikation} mit $g$.
 \end{definition}
-
 Mithilfe von $R_g$ parallelisieren wir $G$, 
 indem wir an einem Punkt $g\in G$ angeheftete Tangentialvektoren $\xi_g\in\Tt_gG$ mit einem Vektor im Tangentialraum $\xi=\xi_e\in\Tt_eG$ des neutralen Elements~$e$ gemäß
 \begin{align*}
@@ -281,7 +294,7 @@ indem wir an einem Punkt $g\in G$ angeheftete Tangentialvektoren $\xi_g\in\Tt_gG
 identifizieren.\footnote{
 Für (koordinatenfrei geschriebene) Ableitungen auf Mannigfaltigkeiten verwenden wir, dem Lehrbuch \cite{StorchWiebe2005} folgend, das Symbol ``$\Tt$''.
 Das Symbol ``$\Dt$'' beschränken wir auf Ableitungen von Abbildungen in Vektorräume, in denen Vektoren nach Wahl einer Basis einfach komponentenweise abgeleitet werden.
-Dazu gehört insbesondere auch $\mathfrak{g}=\Tt_eG$.
+Dazu gehört insbesondere auch $\fg=\Tt_eG$.
 --- Für die Ableitung einer Abbildung $F$ an einer Stelle $g$ in Richtung eines (Tangential-)Vektors $\xi_g$ oder Vektorfeldes $X$ schreiben wir zuweilen auch $\Dt_{\xi_g} F|_g=\Dt F|_g\cdot\xi_g$ bzw. $\Dt_{X} F|_g=\Dt F|_g\cdot X|_g$.
 Das Symbol ``$\dt$'' verwenden wir für Ableitungen von ($\mathbb{R}$-wertigen) Funktionen.
 }
@@ -292,7 +305,7 @@ wobei wir jedoch in Formeln sowie Herleitungen transparent zwischen $\Tt_eG$ und
 \label{def:Psi1}
 Den Tangentialraum am neutralen Element nennen wir
 \begin{align*}
-	\mathfrak{g} \coloneq \Tt_eG
+	\fg \coloneq \Tt_eG
 	\ .
 \end{align*}
 Wir definieren auf $G\times\fg$ die Abbildung
@@ -312,7 +325,7 @@ da mit $R_g$ auch $\Tt R_g$ umkehrbar (und glatt) ist.
 Mittels $\Psi_1^{-1}$ wird $\Tt G$ auf das triviale Bündel $G\times\fg$ diffeomorph abgebildet.
 
 \begin{example}
-Sei $\varphi:A\mapsto AA\trans - I$ die bereits im Beweis zu \ref{th:SO3} verwendete Submersion $\mathrm{GL}_+(n)\rightarrow\mathrm{Sym}(n)$, als deren Faser $\varphi^{-1}(0)$ wir $\SO(n)$ als Untermannigfaltigkeit gewinnen.
+Sei $\varphi:A\mapsto AA\trans - I$ die bereits im Beweis zu Satz~\ref{th:SO3} verwendete Submersion $\mathrm{GL}_+(n)\rightarrow\mathrm{Sym}(n)$, als deren Faser $\varphi^{-1}(0)$ wir $\SO(n)$ als Untermannigfaltigkeit gewinnen.
 
 Den Tangentialraum $\Tt_I\SO(n)$ an der Einheitsmatrix, dem neutralen Element von $\SO(n)$, nennen wir
 \begin{align*}
@@ -349,7 +362,7 @@ um $\Psi_1$ als Diffeomorphismus erkennbar zu halten.
 \end{example}
 
 \begin{example}
-Als offene Untermannigfaltigkeit des $\mathbb{R}^{n\times n}$ besitzt $\GL(n)$ die gleichen Tangentialräume, d.~h. $\Tt_C\GL(n)=\Tt_C(\mathbb{R}^{n\times n})=\mathbb{R}^{n\times n}$ für $C\in\GL(n)$.
+Als offene Untermannigfaltigkeit des $\mathbb{R}^{n\times n}$ besitzt $\GL(n)$ die gleichen Tangentialräume wie $\mathbb{R}^{n\times n}$, d.~h. $\Tt_C\GL(n)=\Tt_C(\mathbb{R}^{n\times n})=\mathbb{R}^{n\times n}$ für $C\in\GL(n)$.
 Für den Tangentialraum an der Einheitsmatrix setzen wir insbesondere 
 \begin{align*}
 	\fgl(n)
@@ -367,7 +380,10 @@ Auch hier ist zu diesem Wert der Fußpunkt $C$ mitzuführen,
 um $\Psi_1$ als Diffeomorphismus erkennbar zu halten.
 \end{example}
 
-Sei $\xi\in\mathfrak{g}=\Tt_eG$ ein am neutralen Element angehefteter Tangentialvektor.
+\mydef{Vektorfelder} sind \mydef{Schnitte} im Tangentialbündel~$\Tt G$,
+d.~h. Abbildungen $X:G\rightarrow \Tt G$ mit der Eigenschaft, dass das Bild an einer Stelle $g$ im zugehörigen Tangentialraum liegt, $X|_g\in\Tt_gG$.
+
+Sei $\xi\in\fg=\Tt_eG$ ein am neutralen Element angehefteter Tangentialvektor.
 Über $\Psi_1$ definieren wir das Vektorfeld
 \begin{align*}
 	X_\xi: G &\rightarrow \Tt G
@@ -390,18 +406,18 @@ Analog nennen wir ein Vektorfeld $X$ genau dann \mydef{linksinvariant}, wenn
 für alle $g\in G$ gilt.
 \end{definition}
 
-Da $\Psi_1$ das Tangentialbündel über die Rechtsmultiplikation parallelisiert, sind die rechtsinvarianten Felder im Folgenden deutlich präsenter.
-Ein rechtsinvariantes Vektorfeld~$X$ ist über seinen Wert $X|_e$ am neutralen Element eindeutig bestimmt und kann daher mit dem Tangentialvektor $\xi=X|_e\in\mathfrak{g}$ identifiziert werden.
+Da $\Psi_1$ das Tangentialbündel über die Rechtsmultiplikation parallelisiert, sind die rechts\-invarianten Felder im Folgenden deutlich präsenter.
+Ein rechtsinvariantes Vektorfeld~$X$ ist über seinen Wert $X|_e$ am neutralen Element eindeutig bestimmt und kann daher mit dem Tangentialvektor $\xi=X|_e\in\fg$ identifiziert werden.
 
 \begin{example}[Lagefehler]
 \label{ex:attitude_error}
-Sei durch $C\in\SO(3)$ wie in Beispiel \ref{ex:attitude} die Lage eines körperfesten Systems im raumfesten System beschrieben.
+Sei durch $C\in\SO(3)$ wie in Beispiel~\ref{ex:attitude} die Lage eines körperfesten Systems im raumfesten System beschrieben.
 
 Einen Tangentialvektor $A_C$ an $\Tt_C\SO(3)$ fassen wir als \mydef{virtuelle Verrückung} auf, die beispielsweise einen (möglichen) Fehler in unserer durch $C$ angegeben Lage beschreibt.
 (Dies ist in der Anwendung der Fall, wenn $C$ lediglich einen \emph{Schätzwert} angibt.)
 
 Sei die Lage nun einer Bewegung unterworfen.
-Aus $CC\trans=I$ folgt durch Ableiten, dass $\Omega(t)=C(t)\trans\dot{C}(t)\in\fso(3)$ ist.
+Aus $CC\trans=I$ folgt durch Ableiten, dass $\Omega(t)=C\trans(t)\dot{C}(t)\in\fso(3)$ ist.
 $\Omega(t)$ ist die körperfest, zum Beispiel mit einem Kreisel, messbare Winkelgeschwindigkeit. \emph{Annahme ist, dass das raumfeste System nicht rotiert.}
 
 Wenn $\Omega(t)$ die ideal --- das heißt, fehlerfrei und als kontinuierliche Funktion Zeit --- gemessene Winkelgeschwindigkeit ist,
@@ -434,14 +450,14 @@ Die Ableitung einer differenzierbaren Abbildung $F:G\rightarrow G$ an einer Stel
 	\Tt_gG\rightarrow\Tt_{F(g)}G
 	\ .
 \end{align*}
-Zum praktischen Rechnen identifizieren wir mit Hilfe der mittels $\Psi_1$ realisierten Parallelisierung Urbild- und Bildraum mit $\mathfrak{g}=\Tt_eG$.
-Die auf diese Weise in $\mathfrak{g}$ behandelte Ableitung bezeichnen wir mit ``$\Dt$''.
+Zum praktischen Rechnen identifizieren wir mit Hilfe der mittels $\Psi_1$ realisierten Parallelisierung Urbild- und Bildraum mit $\fg=\Tt_eG$.
+Die auf diese Weise in $\fg$ behandelte Ableitung bezeichnen wir mit ``$\Dt$''.
 
 \begin{definition}
 Es ist 
 \begin{align*}
 	\Dt F|_g: 
-	\mathfrak{g} &\rightarrow \mathfrak{g}
+	\fg &\rightarrow \fg
 	\ ,\nonumber\\
 	\xi &\mapsto 
 	\Psi_1^{-1}\big(
@@ -467,7 +483,7 @@ Wir unterscheiden bei der Ableitung der Lie-Gruppenmultiplikation
 \end{align*}
 die Ableitung
 \begin{align*}
-	\Tt\,\mathrm{mult}|_{(g,h)}:\Tt_gG\times\Tt_hG\rightarrow\Tt_{hg}G
+	\Tt\,\mathrm{mult}|_{(g,h)}:\Tt_gG\times\Tt_hG\rightarrow\Tt_{gh}G
 \end{align*}
 und die Ableitung
 \begin{align*}
@@ -529,19 +545,20 @@ worin $\Ad$ durch die folgende Definition gegeben ist.
 \label{def:Ad}
 Der Lie-Gruppenhomomorphismus 
 \begin{align*}
-	\Ad: G&\rightarrow \mathrm{GL}(\mathfrak{g})
+	\Ad: G&\rightarrow \mathrm{GL}(\fg)
 	\ ,\nonumber\\
 	g &\mapsto
 	\Tt
 	(R_{g^{-1}}\circ L_g)|_e
+	= \Tt(L_g\circ R_{g^{-1}})|_e
 \end{align*}
 heißt die \mydef{adjungierte Darstellung} von $G$.
 \end{definition}
 
 Dass $\Ad$ ein Lie-Gruppenhomomorphismus ist, prüft man unmittelbar nach.
 
-\begin{proof}[Beweis von \ref{th:Dmult}]
-Wir setzen am Ende des Beweises zu \ref{th:Tmult} an und berechnen
+\begin{proof}[Beweis von Satz~\ref{th:Dmult}]
+Wir setzen am Ende des Beweises zu Lemma~\ref{th:Tmult} an und berechnen
 \begin{align*}
 	\Dt\,\mathrm{mult}|_{(g,h)}\cdot (\xi, 0)
 	&= 
@@ -549,7 +566,7 @@ Wir setzen am Ende des Beweises zu \ref{th:Tmult} an und berechnen
 	\cdot
 	\Tt R_h|_g
 	\cdot
-	\Tt R_g|_g
+	\Tt R_g|_e
 	\cdot\xi
 	\nonumber\\
 	&= \Tt (R_{(gh)^{-1}}\circ R_h\circ R_g)|_e\cdot\xi
@@ -616,7 +633,7 @@ folgt, dass die adjungierte Darstellung im mit $\fso(3)$ durch $[-]_\times$ iden
 
 \begin{example}[Fehler verketteter Lageabbildungen]
 \label{ex:attitude_mult}
-Wir übernehmen die Interpretation aus Beispiel \ref{ex:attitude_error} von Tangentialvektoren als Fehler repräsentierende virtuelle Verrückungen.
+Wir übernehmen die Interpretation aus Beispiel~\ref{ex:attitude_error} von Tangentialvektoren als Fehler repräsentierende virtuelle Verrückungen.
 Zusätzlich zu den Bezugssystem $\body$ und $\nav$ gebe es noch ein weiteres System $\inert$.
 Für die Lagen zwischen $\body$ und $\nav$ sowie $\nav$ und $\inert$ gebe es Schätzwerte $C_{\nav\body}$ und $C_{\inert\nav}$, die fehlerbehaftet sind.
 Die Fehler seien durch $A_{\nav\body}$ und $A_{\inert\nav}$ jeweils in $\fso(3)$ angegeben.
@@ -638,7 +655,7 @@ Der diesem Produkt innewohnende in $\fso(3)$ angegebene Fehler $A_{\inert\body}$
 	A_{\inert\nav} + C_{\inert\nav}A_{\nav\body}C_{\inert\nav}\trans
 	\ .
 \end{align*}
-Identifizieren wir wie in Beispiel \ref{ex:Ad} den Raum $\fso(3)$ mit $\mathbb{R}^3$, so finden wir in nach offensichtlichen Regeln angepasster Notation, dass
+Identifizieren wir wie in Beispiel~\ref{ex:Ad} den Raum $\fso(3)$ mit $\mathbb{R}^3$, so finden wir in nach offensichtlichen Regeln angepasster Notation, dass
 \begin{align*}
 	a_{\inert\body}
 	&=
@@ -665,7 +682,7 @@ und
 	\Dt\,\mathrm{inv}|_{g}
 	&= -\Ad(g^{-1})
 \end{align*}
-für die Ableitung $\Dt\,\mathrm{inv}|_{g}:\mathfrak{g}\rightarrow\mathfrak{g}$.
+für die Ableitung $\Dt\,\mathrm{inv}|_{g}:\fg\rightarrow\fg$.
 \end{corollary}
 
 \begin{example}
@@ -683,7 +700,7 @@ Eliminierung von $\dot{C}$ liefert nun
 \end{align*}
 \end{example}
 
-\begin{proof}[Beweis von \ref{th:DInv}]
+\begin{proof}[Beweis von Korollar~\ref{th:DInv}]
 Wir drücken die \emph{konstante} Abbildung auf das neutrale Element als Komposition
 \begin{alignat*}{2}
 	G 
@@ -700,7 +717,7 @@ Wir drücken die \emph{konstante} Abbildung auf das neutrale Element als Komposi
 aus.
 Für $g\in G$ in $\xi_g\in\Tt_gG$ gilt dann nach der Kettenregel
 \begin{align*}
-	\mathfrak{g}\ni	
+	\fg\ni	
 	0 &= 
 	\Tt\,\mathrm{mult}|_{(g^{-1},g)}
 	\cdot
@@ -730,7 +747,7 @@ und damit die Formel für $\Dt\,\mathrm{inv}$.
 \end{proof}
 
 
-\subsection{Vektorfelder auf Mannigfaltigkeiten}
+\subsection{Vektorfelder}
 
 Wir tragen in diesem Abschnitt grundlegende Begriffe zum Umgang mit Vektorfeldern auf Mannigfaltigkeiten zusammen.\footnote{
 	Wir betrachten durchweg glatte ($C^\infty$) Mannigfaltigkeiten.
@@ -742,8 +759,9 @@ Im Folgenden sei $X$ allgemein ein Vektorfeld auf einer Mannigfaltigkeit $M$.
 Über Diffeomorphismen können Vektorfelder innerhalb einer Mannigfaltigkeit oder zwischen Mannigfaltigkeiten übertragen werden.
 Dies leistet der Push-Forward im Sinne der folgenden Definition.
 \begin{definition}
-Sei $F:M\rightarrow N$ ein Diffeomorphismus auf die Mannigfaltigkeit~$N$.
-Als \mydef{Push-Forward} von $X$ auf $N$ bezeichnen wir das durch
+Sei $F:M\rightarrow N$ ein Diffeomorphismus auf die Mannigfaltigkeit~$N$
+und sei $X$ ein Vektorfeld auf $M$.
+Als \mydef{Push-Forward} $F_*X$ bezeichnen wir das durch
 \begin{align*}
 	F_*X: N &\rightarrow \Tt N
 	\ ,\nonumber\\
@@ -765,7 +783,7 @@ Eine Kurve $t\mapsto\gamma(t)\in M$ nennen wir eine \mydef{Integralkurve} zum Ve
 \end{definition}
 
 \begin{theorem}
-Es gibt ein offenes Intervall $J\subset\mathbb{R}$ mit $0\in I$ und für jedes $p_0\in M$ eine offene Menge $V\subset M$ mit $p_0\in V$, auf deren Produkt die Abbildung
+Es gibt ein offenes Intervall $J\subset\mathbb{R}$ mit $0\in J$ und für jedes $p_0\in M$ eine offene Menge $V\subset M$ mit $p_0\in V$, auf deren Produkt die Abbildung
 \begin{align*}
 	\Phi_X: J\times V \rightarrow M
 \end{align*}
@@ -783,7 +801,7 @@ Die Aussage folgt aus der Theorie gewöhnlicher Differenzialgleichungen.
 Die Abbildung $\Phi_X$ des vorherigen Satzes nennt man den \mydef{Fluss} zu $X$.
 \end{definition}
 
-Die Kurve $t\mapsto\Phi_X(t; p)$ ist für $p$ fix die eindeutige Integralkurve zu $X$ durch $p$.
+Die Kurve $t\mapsto\Phi_X(t; p)$ ist für festes $p$ die eindeutige Integralkurve zu $X$ durch $p$.
 Der Fluss $\Phi_X$ des (zeitunabhängigen) Vektorfelds~$X$ erfüllt offenbar die \mydef{Halbgruppeneigenschaft} im Sinne von
 \begin{align*}
 	\Phi_X(t_1 + t_2; -)
@@ -834,7 +852,7 @@ Das durch
 \end{align*}
 in einer Karte von~$M$ definierte Vektorfeld nennen wir die \mydef{Lie-Klammer} der Vektorfelder $X$ und $Y$.
 \end{definition}
-Dass die Lie-Klammer unabhängig von der Karte ist, dass es sich also tatsächlich um ein Vektorfeld handelt, folgt aus dem weiter unten bewiesenen
+Dass die Lie-Klammer unabhängig von der Karte ist, dass es sich also tatsächlich um ein Vektorfeld handelt, besagt folgendes Lemma.
 \begin{lemma}
 \label{th:pushForwardLie}
 Sei $M=\mathbb{R}^n$ und $F:\mathbb{R}^n\rightarrow\mathbb{R}^n$
@@ -846,7 +864,63 @@ Dann gilt
 	\ .
 \end{align*}
 \end{lemma}
-Es gilt überdies
+\begin{proof}
+Durch direktes Ausrechnen finden wir
+\begin{align*}
+	[F_*X, F_*Y]\big|_{p}
+	&= 
+	\Dt \big(
+		\Dt F|_{F^{-1}(p)} \cdot X|_{F^{-1}(p)}
+	\big)\big|_p
+	\cdot
+	\Dt F|_{F^{-1}(p)} \cdot Y|_{F^{-1}(p)}
+	- [X\leftrightarrow Y]
+	\nonumber\\
+	&=
+	\big[
+		\Dt^2F|_{F^{-1}(p)}
+		\cdot
+		(X|_{F^{-1}(p)}\otimes Y|_{F^{-1}(p)})
+		\nonumber\\
+		&\quad 
+		+
+		\Dt F|_{F^{-1}(p)} 
+		\cdot \Dt X|_{F^{-1}(p)}
+		\cdot Y|_{F^{-1}(p)}
+	\big]
+	- [X\leftrightarrow Y]
+	\ .
+\end{align*}
+Dabei ist verwendet worden, dass für Vektoren $u,v\in\mathbb{R}^n$
+\begin{align*}
+	\Dt_v(\Dt_u F|_{F^{-1}(p)})\big|_p
+	&=
+	\Dt_{\Dt F^{-1}|_p\cdot v}
+	\Dt_u F\big|_{F^{-1}(p)}
+	=:
+	\Dt^2F|_{F^{-1}(p)}\cdot(u \otimes \Dt F|_{F^{-1}(p)}^{-1}\cdot v)
+\end{align*}
+mit $\Dt F^{-1}|_p=\Dt F|_{F^{-1}(p)}^{-1}$ gilt, und dass
+\begin{align*}
+	\Dt \big(
+		X|_{F^{-1}(p)}
+	\big)\big|_p
+	&=
+	\Dt X|_{F^{-1}(p)}
+	\cdot \Dt F|_{p}^{-1}
+\end{align*}
+ist.
+Für den antisymmetrisierten Ausdruck folgt
+\begin{align*}
+	[F_*X, F_*Y]\big|_{p}
+	&= \Dt F|_{F^{-1}(p)}
+	\cdot
+	[X, Y]|_{F^{-1}(p)}
+	= F_*[X, Y]|_p
+\end{align*}
+da $\Dt^2$ symmetrisch ist.
+\end{proof}
+
 \begin{theorem}
 \label{th:LieBracket}
 Lie-Produkt und Lie-Klammer stimmen überein,
@@ -855,10 +929,21 @@ Lie-Produkt und Lie-Klammer stimmen überein,
 	\ .
 \end{align*}
 \end{theorem}
-Damit ist nun auch gezeigt, \emph{dass das Lie-Produkt ein Vektorfeld ist}.
+Mit Satz~\ref{th:LieBracket} ist gezeigt, \emph{dass das Lie-Produkt ein Vektorfeld ist}.
 Im Folgenden verwenden wir für beide die gemeinsame Bezeichnung~$[-,-]$.
 Mit der Lie-Klammer bzw. dem Lie-Produkt wird der Vektorraum der Vektorfelder auf $M$ zu einer (unendlichdimensionalen) Lie-Algebra.
-Die Jacobi-Identität der Lie-Klammer bestätigt man dazu durch direktes Überprüfen.
+\begin{definition}
+\label{def:lieAlgebra}
+Eine \mydef{Lie-Algebra} ist ein Vektorraum $V$, auf dem eine bilineare Abbildung $\ell:V\times V\rightarrow V$ erklärt ist, die der \mydef{Jacobi-Identität}
+\begin{align*}
+	\ell(u,\,\ell(v,w))
+	+ \ell(v,\,\ell(w,u))
+	+ \ell(w,\,\ell(u,v))
+	&= 0
+\end{align*}
+für alle $u$, $v$ und $w\in V$ genügt.
+\end{definition}
+Die Jacobi-Identität bestätigt man für die Lie-Klammer $[-,-]$ zwischen Vektorfeldern durch Überprüfen in einer Karte unter Einsetzen der Definition~\ref{def:liebracket}.
 
 \begin{example}
 \label{ex:liebracketflow}
@@ -962,7 +1047,7 @@ Das Lie-Produkt gibt also an,
 %überein, wie man leicht nachrechnet.
 %\end{example}
 
-\begin{proof}[Beweis von \ref{th:LieBracket}]
+\begin{proof}[Beweis von Satz~\ref{th:LieBracket}]
 Zum Beweis dieser lokalen Aussage nehmen wir ohne Einschränkung $M=\mathbb{R}^n$ an.
 Für
 \begin{align*}
@@ -1006,62 +1091,6 @@ dass
 ist.
 \end{proof}
 
-\begin{proof}[Beweis von \ref{th:pushForwardLie}]
-Durch direktes Ausrechnen finden wir
-\begin{align*}
-	[F_*X, F_*Y]\big|_{p}
-	&= 
-	\Dt \big(
-		\Dt F|_{F^{-1}(p)} \cdot X|_{F^{-1}(p)}
-	\big)\big|_p
-	\cdot
-	\Dt F|_{F^{-1}(p)} \cdot Y|_{F^{-1}(p)}
-	- [X\leftrightarrow Y]
-	\nonumber\\
-	&=
-	\big[
-		\Dt^2F|_{F^{-1}(p)}
-		\cdot
-		(X|_{F^{-1}(p)}\otimes Y|_{F^{-1}(p)})
-		\nonumber\\
-		&\quad 
-		+
-		\Dt F|_{F^{-1}(p)} 
-		\cdot \Dt X|_{F^{-1}(p)}
-		\cdot Y|_{F^{-1}(p)}
-	\big]
-	- [X\leftrightarrow Y]
-	\ .
-\end{align*}
-Dabei ist verwendet worden, dass für Vektoren $u,v\in\mathbb{R}^n$
-\begin{align*}
-	\Dt_v(\Dt_u F|_{F^{-1}(p)})\big|_p
-	&=
-	\Dt_{\Dt F^{-1}|_p\cdot v}
-	\Dt_u F\big|_{F^{-1}(p)}
-	=:
-	\Dt^2F|_{F^{-1}(p)}\cdot(u \otimes \Dt F|_{F^{-1}(p)}^{-1}\cdot v)
-\end{align*}
-mit $\Dt F^{-1}|_p=\Dt F|_{F^{-1}(p)}^{-1}$ gilt, und dass
-\begin{align*}
-	\Dt \big(
-		X|_{F^{-1}(p)}
-	\big)\big|_p
-	&=
-	\Dt X|_{F^{-1}(p)}
-	\cdot \Dt F|_{p}^{-1}
-\end{align*}
-ist.
-Für den antisymmetrisierten Ausdruck folgt
-\begin{align*}
-	[F_*X, F_*Y]\big|_{p}
-	&= \Dt F|_{F^{-1}(p)}
-	\cdot
-	[X, Y]|_{F^{-1}(p)}
-	= F_*[X, Y]|_p
-\end{align*}
-da $\Dt^2$ symmetrisch ist.
-\end{proof}
 Schließlich notieren wir folgende Produktregel.
 \begin{proposition}
 \label{th:liebracketLeibniz}
@@ -1076,7 +1105,7 @@ Das Lie-Produkt des Vektorfeldes $X$ mit dem um $f$ punktweise skalierten Vektor
 \end{proposition}
 \begin{proof}
 	Wir nehmen wieder ohne Einschränkung $M=\mathbb{R}^n$ an.
-Die Aussage folgt dann mit der gewöhnlichen Produktregel unmittelbar aus der Definition \ref{def:liebracket}.
+Die Aussage folgt dann mit der gewöhnlichen Produktregel unmittelbar aus der Definition~\ref{def:liebracket}.
 \end{proof}
 
 \subsection{Lie-Algebren}
@@ -1085,7 +1114,7 @@ Sei wieder $G$ eine Lie-Gruppe.
 
 \subsubsection{Fluss eines rechtsinvarianten Vektorfeldes}
 
-Sei $\xi\in\mathfrak{g}$ und $X_\xi:g\mapsto\Psi_1(g,\xi)=\Tt R_g|_e\cdot\xi$ das zugehörige rechtsinvariante Vektorfeld.
+Sei $\xi\in\fg$ und $X_\xi:g\mapsto\Psi_1(g,\xi)=\Tt R_g|_e\cdot\xi$ das zugehörige rechtsinvariante Vektorfeld.
 Sei $\gamma:(-\varepsilon,\varepsilon)\rightarrow G$ für $\varepsilon>0$ eine das neutrale Element passierende lokale Integralkurve zu $X_\xi$,
 \begin{align*}
 	\gamma(0) &= e
@@ -1131,7 +1160,11 @@ Wir bezeichnen für eine (quadratische) Matrix $A$ mit
 	\expM
 \end{align*}
 die durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte Matrixexponentialfunktion.
-Mittels dieser sei auf $\GL(n)$ bzw. $\SO(n)$ die Kurve  $C(t)=\expM(tA)$ mit $A\in\fgl(n)$ bzw. $A\in\fso(n)$ vorgegeben.
+Mittels dieser sei auf $\GL(n)$ bzw. $\SO(n)$ die Kurve
+\begin{align*}
+	C(t)=\expM(tA)
+\end{align*}
+mit $A\in\fgl(n)$ bzw. $A\in\fso(n)$ vorgegeben.
 
 Dass im Falle $A\in\fgl(n)$ der Wert $\expM(tA)$ in $\GL(n)$ liegt, ist offensichtlich, da mit $\expM(-tA)$ ein Inverses existiert.
 Dass für $A\in\fso(n)$ der Wert $\expM(tA)\in\SO(n)$ ist, folgt aus
@@ -1142,7 +1175,7 @@ Dass für $A\in\fso(n)$ der Wert $\expM(tA)\in\SO(n)$ ist, folgt aus
 \end{align*}
 und daraus, dass das Vorzeichen von $\det[\expM(tA)]$ aus Stetigkeitsgründen mit jenem von $\det[\expM(0)]=1$ übereinstimmt.
 
-Es ist $C(0)=I$ und $\dot{C}(t)=A\expM(tA)=AC(t)$, wobei der Ausdruck $AC(t)$ gleich dem Wert des durch $A$ definierten rechtsinvarianten Feld~$X_A$ an der Stelle $C(t)$ ist.
+Es ist $C(0)=I$ und $\dot{C}(t)=A\expM(tA)=AC(t)$, wobei der Ausdruck $AC(t)=\Psi_1(C(t), A)$ gleich dem Wert des durch $A$ definierten rechtsinvarianten Feld~$X_A$ an der Stelle $C(t)$ ist.
 
 Der Fluss zu $X_A$ mit $X_A|_I=A$ hat damit die für $\GL(n)$ und $\SO(n)$ Form
 \begin{align*}
@@ -1151,7 +1184,8 @@ Der Fluss zu $X_A$ mit $X_A|_I=A$ hat damit die für $\GL(n)$ und $\SO(n)$ Form
 für $Q\in\GL(n)$ und $A\in\fgl(n)$ bzw. $Q\in\SO(n)$ und $A\in\fso(n)$.
 \end{example}
 
-Mit Hilfe des Push-Forwards lassen sich rechts- und linksinvariante Vektorfelder auch wie folgt charakterisieren.
+Zur Vorbereitung eines Korollars zu Satz~\ref{th:FlowL} halten wir fest,
+wie sich mit Hilfe des Push-Forwards rechts- und linksinvariante Vektorfelder elegant charakterisieren lassen.
 \begin{lemma}
 \label{th:invPushForward}
 Ein Vektorfeld $X$ ist genau dann rechtsinvariant, wenn 
@@ -1194,9 +1228,9 @@ Mit Satz~\ref{th:FlowL} und Lemma~\ref{th:invPushForward} finden wir
 $[\Phi_{X^R}(t)]_* X^L$ ist also zeitunabhängig, womit $[X^R, X^L]=\{X^R, X^L\}$ verschwindet.
 \end{proof}
 
-\subsubsection{Lie-Klammer auf $\mathfrak{g}$}
+\subsubsection{Lie-Klammer auf $\fg$}
 
-Seien $\xi_1,\xi_2\in\mathfrak{g}=\Tt_eG$ zwei Tangentialvektoren am neutralen Element mit zugehörigen rechtsinvarianten Vektorfeldern~$X_{\xi_1}$ und $X_{\xi_2}$.
+Seien $\xi_1,\xi_2\in\fg=\Tt_eG$ zwei Tangentialvektoren am neutralen Element mit zugehörigen rechtsinvarianten Vektorfeldern~$X_{\xi_1}$ und $X_{\xi_2}$.
 
 \begin{proposition}
 Die Lie-Klammer $[X_{\xi_1}, X_{\xi_2}]$ ist ein rechtsinvariantes Vektorfeld.
@@ -1217,18 +1251,21 @@ Es ist damit gezeigt:
 Der Tangentialraum $\fg=\Tt_eG$ am neutralen Element einer Lie-Gruppe $G$ trägt die Struktur einer \mydef{Lie-Algebra}.
 Die Lie-Klammer auf $\fg$ ist gegeben durch
 \begin{align*}
-	[-,-]^\mathfrak{g}:
-	\mathfrak{g}\times\mathfrak{g}
-	&\rightarrow \mathfrak{g}
+	[-,-]^\fg:
+	\fg\times\fg
+	&\rightarrow \fg
 	\ ,\nonumber\\
 	(\xi_1,\xi_2) &\mapsto
-	[\xi_1,\xi_2]^\mathfrak{g}
+	[\xi_1,\xi_2]^\fg
 	\coloneq [X_{\xi_1}, X_{\xi_2}]|_e
 	\ .
 \end{align*}
 \end{theorem}
-$[-,-]^\fg$ ist eine bilineare Abbildung auf $\mathfrak{g}$ mit Werten in $\mathfrak{g}$.
+$[-,-]^\fg$ ist eine bilineare Abbildung auf $\fg$ mit Werten in $\fg$,
+die die Jacobi-Identität erfüllt.
 Der obere Index $\fg$ soll die algebraische Lie-Klammer auf $\fg$ von der differenziellen Lie-Klammer $[-,-]$ zwischen beliebigen Vektorfeldern unterscheiden.
+
+Im Kontext einer Lie-Gruppe~$G$ bezeichnen wir $\fg=\Tt_eG$ als \emph{die Lie-Algebra} schlechthin, sofern nichts anderes gesagt ist.
 
 \begin{example}
 Seien $A_1, A_2\in\fgl(n)$ mit zugehörigen rechtsinvarianten Feldern $X_{A_i}|_C=A_iC$ für $i=1,2$.
@@ -1258,14 +1295,14 @@ Die Lie-Klammer auf $\fgl(n)$ ist damit gleich dem Matrixkommutator.
 Dies gilt ebenso für die Lie-Unteralgebra~$\fso(n)$.
 \end{example}
 
-Sei speziell $\xi_1,\ldots,\xi_n$ eine Basis von $\mathfrak{g}$.
+Sei speziell $\xi_1,\ldots,\xi_n$ eine Basis von $\fg$.
 Dann gibt es eine Darstellung
 \begin{align*}
-	[\xi_i,\xi_j]^\mathfrak{g}
+	[\xi_i,\xi_j]^\fg
 	&= \sum_{k=1}^n f^k_{ij} \xi_k
 	\ .
 \end{align*}
-Die \mydef{Strukturkonstanten} $f^k_{ij}\in\mathbb{R}$ bezüglich einer gegebenen Basis bestimmen eindeutig die Lie-Algebrastruktur von $\mathfrak{g}$.
+Die \mydef{Strukturkonstanten} $f^k_{ij}\in\mathbb{R}$ bezüglich einer gegebenen Basis bestimmen eindeutig die Lie-Algebrastruktur von $\fg$.
 
 \begin{example}
 \label{ex:so3base}
@@ -1303,17 +1340,18 @@ so dass die Strukturkonstante $f^k_{ij}=\varepsilon_{ijk}$ bezüglich der gegebe
 Die Vektorraumisomorphie $[-]_\times:\mathbb{R}^3\rightarrow\fso(3)$ ordnet durch Umkehrung dem Basisvektor $A_i$ den $i$-ten Vektor $e_i$ der Standardbasis des $\mathbb{R}^3$ zu.
 Gleichzeitig erfüllt das Standardvektorprodukt die Relationen $e_i\times e_j=\sum_{k=1}^3 \varepsilon_{ijk}e_k$.
 
-Dies impliziert, dass die Isomorphie $a\mapsto[a]_\times$ überdies ein Lie-Algebraisomorphismus $(\mathbb{R}^3,\times)\rightarrow(\fso(3), [-,-]^{\fso(3)})$ ist.
+Dies impliziert, dass die Isomorphie $a\mapsto[a]_\times$ überdies ein Lie-Algebraisomorphismus $(\mathbb{R}^3,\times)\rightarrow(\fso(3), [-,-]^{\fso(3)})$ ist,
+in dem sich Vektorprodukt und Lie-Klammer entsprechen.
 \end{example}
 
 \subsubsection{Adjungierte Darstellung und Derivationen}
 
-Die adjungierte Darstellung $\Ad:G\rightarrow\mathrm{GL}(\mathfrak{g})$ nach Definition~\ref{def:Ad} ist ein Homomorphismus von Lie-Gruppen.
+Die adjungierte Darstellung $\Ad:G\rightarrow\mathrm{GL}(\fg)$ nach Definition~\ref{def:Ad} ist ein Homomorphismus von Lie-Gruppen.
 Er respektiert sogar die Lie-Algebrastruktur von $\fg$ im Sinne der folgenden Definition.
 \begin{definition}
 \label{def:Aut}
-Die die Lie-Algebrastruktur von $\fg$ respektierende Untergruppe von $\mathrm{GL}(\mathfrak{g})$ nennen wir die \mydef{Automorphismengruppe} $\Aut(\fg)$.
-Ein Element $f\in\mathrm{GL}(\mathfrak{g})$ ist also genau dann in $\Aut(\fg)$, wenn für alle $\xi$, $\upsilon\in\fg$ gilt:
+Die die Lie-Algebrastruktur von $\fg$ respektierende Untergruppe von $\mathrm{GL}(\fg)$ nennen wir die \mydef{Automorphismengruppe} $\Aut(\fg)$.
+Ein Element $f\in\mathrm{GL}(\fg)$ ist also genau dann in $\Aut(\fg)$, wenn für alle $\xi$, $\upsilon\in\fg$ gilt:
 \begin{align*}
 	f\big(
 		[\xi, \upsilon]^\fg
@@ -1335,8 +1373,7 @@ Aus
 \begin{align*}
 	\Ad(g)\cdot\xi 
 	&= \big(
-		(L_g)_*
-		(R_{g^{-1}})_*
+		(L_g\circ R_{g^{-1}})_*
 		X_\xi
 	\big)\big|_e
 \end{align*}
@@ -1404,20 +1441,20 @@ folgt durch analoge Auswertung und Subtraktion von $(\delta_2\circ\delta_1)\cdot
 \label{th:ad}
 Die am neutralen Element $e$ ausgewertete Ableitung der adjungierten Darstellung,
 \begin{align*}
-	\ad\coloneq\Dt\,\Ad|_e: \mathfrak{g}\rightarrow\der(\fg)
+	\ad\coloneq\Dt\,\Ad|_e: \fg\rightarrow\der(\fg)
 \end{align*}
 ist die durch
 \begin{align*}
 	\ad(\xi): \upsilon\mapsto[\xi,\upsilon]^\fg
 \end{align*}
-gegebene Derivation auf~$\mathfrak{g}$.
+gegebene Derivation auf~$\fg$.
 \end{theorem}
 \begin{proof}[Beweis]
-Nach Definition ist für $g\in G$ und $\upsilon\in\mathfrak{g}$ mit zugehörigem rechtsinvarianten Vektorfeld~$Y_\upsilon$
+Nach Definition ist für $g\in G$ und $\upsilon\in\fg$ mit zugehörigem rechtsinvarianten Vektorfeld~$Y_\upsilon$
 \begin{align*}
 	\Ad(g)\cdot\upsilon
 	&= 
-	\Tt(L_{g}R_{g^{-1}})|_e\cdot\upsilon
+	\Tt(L_{g}\circ R_{g^{-1}})|_e\cdot\upsilon
 	=
 	\Tt L_{g}|_{g^{-1}}
 	\cdot
@@ -1446,14 +1483,14 @@ Es folgt
 	\Big|_{t=0}
 	\ .
 \end{align*}
-Mit $L_{\gamma(t)}=\Phi_{X_\xi}(t;-)$ nach Lemma \ref{th:FlowL} folgt
+Mit $L_{\gamma(t)}=\Phi_{X_\xi}(t;-)$ nach Lemma~\ref{th:FlowL} folgt
 \begin{align*}
 	\Dt_{\xi}\Ad|_e\cdot\upsilon
 	&=
-	[X_\xi,Y_\upsilon]|_e = [\xi, \upsilon]^\mathfrak{g}
+	[X_\xi,Y_\upsilon]|_e = [\xi, \upsilon]^\fg
 	\ .
 \end{align*}
-Dass $\ad(\xi)$ eine Derivation ist, folgt mit der Jacobi-Identität auf $\mathfrak{g}$
+Dass $\ad(\xi)$ eine Derivation ist, folgt mit der Jacobi-Identität auf $\fg$
 \begin{align*}
 	\ad(\xi)\cdot[\upsilon_1,\upsilon_2]^\fg
 	&= 
@@ -1476,7 +1513,7 @@ Ein Vektorfeld $X^D$ heißt genau dann ein \mydef{infinitesimaler Automorphismus
 	\ .
 \end{align*}
 \end{definition}
-Wir bemerken, dass der Fluss $\Phi_{X^D}(t;-)$ für ein solches Vektorfeld aufgrund der Halb\-gruppen\-eigenschaft tatsächlich \emph{für alle Zeiten $t$ existiert}, vgl. Satz~\ref{th:PhiGlobal}.
+Wir bemerken ohne Beweis, dass der Fluss $\Phi_{X^D}(t;-)$ für ein solches Vektorfeld tatsächlich \emph{für alle Zeiten $t$ existiert}.
 Ferner gilt $\Phi_{X^D}(t;e)=e$ für alle Zeiten~$t$.
 
 Dass infinitesimale Automorphismen existieren, zeigt folgende Aussage.
@@ -1516,7 +1553,7 @@ und $\Phi^*(0; -)=\mathrm{id}$.
 Demnach ist $\Phi^*(t; -)=\Phi_{X}(t;-)$ gleich dem Fluss zu $X^R-X^L$.
 
 \emph{Es ist $\gamma^L(-t)\gamma^R(t)=e$.}
-Diese Hilfs\-aussage wird nach Einführung der Exponential\-abbildung, insbesondere mit \ref{th:oneParameterGroup} und \ref{th:flowLeftInv}, selbstverständlich sein.
+Diese Hilfs\-aussage wird nach Einführung der Exponential\-abbildung, insbesondere mit Satz~\ref{th:oneParameterGroup} und Korollar~\ref{th:flowLeftInv}, selbstverständlich sein.
 Für einen direkten Beweis berechnen wir
 \begin{align*}
 	\frac{\dt}{\dt t}\big[
@@ -1597,8 +1634,8 @@ Wir bezeichnen mit $\delta(X^D)$ die durch
 definierte $X^D$ zugehörige Derivation auf $\fg$.
 Darin bezeichnet $X_\xi$ das rechtsinvariante Vektorfeld mit $X_\xi|_e=\xi$.
 \end{definition}
-Dass $\delta(X^D)$ eine Derivation definiert, folgt unmittelbar aus der Jacobi-Regel für Vektorfelder.
-Ist $X^D$ von der Form $X^R-X^L$ wie in Satz~\ref{th:XRminusXL}, so nennen die zugehörige Derivation eine \mydef{äußere Derivation}, andernfalls sprechen wir von einer \mydef{inneren Derivation}.
+Dass $\delta(X^D)$ eine Derivation definiert, folgt unmittelbar aus der Jacobi-Identität für Vektorfelder.
+Ist $X^D$ von der Form $X^R-X^L$ wie in Satz~\ref{th:XRminusXL}, so nennen wir die zugehörige Derivation eine \mydef{äußere Derivation}, andernfalls sprechen wir von einer \mydef{inneren Derivation}.
 
 \begin{proposition}
 \label{th:derToXRminusXL}
@@ -1612,7 +1649,7 @@ Auswertung an $e$ liefert $[X^R,X_\xi]|_e=[\zeta,\xi]^\fg$ und damit die Aussage
 
 \subsection{Liesche Exponentialabbildung}
 
-Sei $\xi\in\mathfrak{g}=\Tt_eG$ ein Element der Lie-Algebra zur Lie-Gruppe~$G$ und $X_\xi$ das zugehörige rechtsinvariante Vektorfeld.
+Sei $\xi\in\fg=\Tt_eG$ ein Element der Lie-Algebra zur Lie-Gruppe~$G$ und $X_\xi$ das zugehörige rechtsinvariante Vektorfeld.
 Aus der Theorie der gewöhnlichen Differentialgleichungen folgt, dass der Fluss $\Phi_{X_\xi}(t;g)$ mindestens lokal für ein hinreichend kleines $t$ definiert ist.
 Diese Aussage lässt sich verstärken:
 \begin{theorem}
@@ -1638,8 +1675,8 @@ Offenbar ist $\tilde{\Phi}_{X_\xi}(0;g)=g$ und
 \end{align*}
 woraus folgt, dass $\tilde{\Phi}_{X_\xi}(t;g)=\Phi_{X_\xi}(t;g)$.
 Der Fluss mit Startpunkt $g$ wird also auf den am neutralen Element~$e$ startenden Fluss zurückgeführt.
-Die Existenz von $\Phi_{X_\xi}(\Delta t;e)$ impliziert über die Halbgruppeneigenschaft also jene von $\Phi_{X_\xi}(2\Delta t;e)=\Phi_{X_\xi}(\Delta t;g=\Phi_{X_\xi}(\Delta t;e))$.
-Es folgt, dass der Fluss $\Phi_{X_\xi}(t;g)$ zum rechtsinvarianten Vektorfeld~$X_\xi$ für alle $g\in G$ und alle$t\in\mathbb{R}$ existiert.
+Die Existenz von $\Phi_{X_\xi}(\Delta t;e)$ impliziert über die Halbgruppeneigenschaft also jene von $\Phi_{X_\xi}(2\Delta t;e)=\Phi_{X_\xi}(\Delta t;\Phi_{X_\xi}(\Delta t;e))$.
+Es folgt, dass der Fluss $\Phi_{X_\xi}(t;g)$ zum rechtsinvarianten Vektorfeld~$X_\xi$ für alle $g\in G$ und alle $t\in\mathbb{R}$ existiert.
 \end{proof}
 
 \subsubsection{Definition der Exponentialabbildung}
@@ -1650,7 +1687,7 @@ Dies garantiert die Existenz der im Folgenden definierten Abbildung.
 Die (liesche) \mydef{Exponentialabbildung} ist definiert als
 \begin{align*}
 	\exp: 
-	\mathfrak{g} &\rightarrow G
+	\fg &\rightarrow G
 	\ ,\nonumber\\
 	\xi &\mapsto \exp\xi \coloneq \Phi_{X_\xi}(1; e)
 	\ .
@@ -1659,18 +1696,18 @@ Darin bezeichnet $X_\xi$ das rechtsinvariante Vektorfeld zu $\xi$.
 \end{definition}
 
 \begin{example}
-Der Fluss eines rechtsinvarianten Vektorfelds $X_A$ zum Tangentialvektor $X_A|_I=A\in\fgl(n)$ ist in Beispiel \ref{ex:flowSOn} durch $\Phi_{X_A}:(t,Q)\mapsto\expM(tA)\,Q$ angegeben worden.
+Der Fluss eines rechtsinvarianten Vektorfelds $X_A$ zum Tangentialvektor $X_A|_I=A\in\fgl(n)$ ist in Beispiel~\ref{ex:flowSOn} durch $\Phi_{X_A}:(t,Q)\mapsto\expM(tA)\,Q$ angegeben worden.
 Wir finden somit für $\exp:\fgl(n)\rightarrow\GL(n)$, dass
 \begin{align*}
 	\exp A &= \Phi_{X_A}(1; I) = \expM(A)
 	\ .
 \end{align*}
-Die liesche Exponentialfunktion $\fgl(n)\rightarrow\GL(n)$ stimmt also mit der Matrixexponentialfunktion $\expM$ überein.
+Die liesche Exponentialabbildung $\fgl(n)\rightarrow\GL(n)$ stimmt also mit der Matrixexponentialfunktion $\expM$ überein.
 
 Dies gilt ebenso für die Lie-Untergruppen, insbesondere für $\SO(n)$.
 \end{example}
 
-Mit Hilfe der Exponentialabbildung kann man umgekehrt den Fluss eines \emph{rechtsinvarianten} Vektorfelds $X_\xi$ mit $\xi\in\mathfrak{g}$ übersichtlich darstellen.
+Mit Hilfe der Exponentialabbildung kann man umgekehrt den Fluss eines \emph{rechtsinvarianten} Vektorfelds $X_\xi$ mit $\xi\in\fg$ übersichtlich darstellen.
 
 \begin{lemma}
 Sei $\xi\in\fg$ mit zugehörigem rechtsinvarianten Vektorfeld $X_\xi$.
@@ -1754,11 +1791,11 @@ Wir notieren in diesem Abschnitt einige analytische und algebraische Eigenschaft
 
 \begin{proposition}
 \label{th:oneParameterGroup}
-Die Abbildung $t\mapsto\exp(t\xi)$ für festes $\xi\in\mathfrak{g}$ ist ein Gruppenhomomorphismus $(\mathbb{R},+)\rightarrow G$.
+Die Abbildung $t\mapsto\exp(t\xi)$ für festes $\xi\in\fg$ ist ein Gruppenhomomorphismus $(\mathbb{R},+)\rightarrow G$.
 Ihr Bild ist eine \mydef{Einparameteruntergruppe} von $G$.
 \end{proposition}
 \begin{proof}
-Es ist für $t,s\in\mathbb{R}$ und mit Hilfe von \ref{th:PhiFromExp}
+Es ist für $t,s\in\mathbb{R}$ und mit Hilfe von Satz~\ref{th:PhiFromExp}
 \begin{align*}
 	\exp((t+s)\xi)
 	&= \exp((t+s)\xi)e
@@ -1774,7 +1811,7 @@ worin $X_\xi$ wiederum das rechtsinvariante Vektorfeld mit $X_\xi|_e=\xi$ bezeic
 
 \begin{corollary}
 \label{th:flowLeftInv}
-Für $\xi\in\mathfrak{g}$ ist die Abbildung $t\mapsto\exp(t\xi)$ der Fluss zum linksinvarianten Feld $X^L$ mit $X^L|_e=\xi$.
+Für $\xi\in\fg$ ist die Abbildung $t\mapsto\exp(t\xi)$ der Fluss zum linksinvarianten Feld $X^L$ mit $X^L|_e=\xi$.
 \end{corollary}
 \begin{proof}
 Die Aussage folgt aus:
@@ -1838,7 +1875,7 @@ erhalten wir aus $\dt\gamma(t+s)/\dt s|_{s=0}$ die gewöhnliche Differenzialglei
 Die Abbildung $t\mapsto\exp(t\,\Tt F\big|_e\cdot\xi)$ erfüllt dieselbe Differenzialgleichung mit dem gleichen Anfangswert $e$.
 Für $t=1$ folgt mit $\exp(\Tt F\big|_e\cdot\xi)=\gamma(1)$ die Haupt\-aussage.
 
-Für den Spezialfall der Konjugation mit $g\in G$ folgt der Zusatz aus der Definition $\Ad(g)=\Tt(L_gR_{g^{-1}})|_e$.
+Für den Spezialfall der Konjugation mit $g\in G$ folgt der Zusatz aus der Definition $\Ad(g)=\Tt(L_g\circ R_{g^{-1}})|_e$.
 \end{proof}
 
 \begin{lemma}
@@ -1868,7 +1905,7 @@ Für die Exponentialabbildung erhalten wir im Ursprung und für $\xi\in\fg$ mit 
 \end{proof}
 
 Da die Ableitung von $\exp$ im Ursprung gleich der Identität ist,
-existiert ein Gebiet $U\subset\mathfrak{g}$, auf dem $\exp$ ein Diffeomorphismus auf das Bild $V=\exp U$ ist.
+existiert ein Gebiet $U\subset\fg$, auf dem $\exp$ ein Diffeomorphismus auf das Bild $V=\exp U$ ist.
 
 \begin{definition}
 In der gegebenen Situation bezeichnen wir die Umkehrabbildung $V\rightarrow U$ zu $\exp$ mit
@@ -1961,10 +1998,10 @@ $F(t,A)$ erfüllt damit dieselbe Differenzialgleichung wie $\expM(tA)$ und hat �
 
 \begin{definition}
 \label{def:normalcoords}
-Sei $\xi_1,\ldots,\xi_n$ eine Basis der Lie-Algebra $\mathfrak{g}$ zur Lie-Gruppe $G$.
-Die in der Koordinatendarstellung $\xi=\sum_{i=1}^n x^i\xi_i$ für $\xi\in\mathfrak{g}$ verwendeten Koordinaten $x^i\in\mathbb{R}$, $i=1,\ldots,n$ nennen wir \mydef{(liesche) Normalkoordinaten}.
+Sei $\xi_1,\ldots,\xi_n$ eine Basis der Lie-Algebra $\fg$ zur Lie-Gruppe $G$.
+Die in der Koordinatendarstellung $\xi=\sum_{i=1}^n x^i\xi_i$ für $\xi\in\fg$ verwendeten Koordinaten $x^i\in\mathbb{R}$, $i=1,\ldots,n$ nennen wir \mydef{(liesche) Normalkoordinaten}.
 \end{definition}
-Über $\exp$ liefern die lieschen Normalkoordinaten eine (lokale) Parametrisierung von $G$.
+Über $\exp$ liefern die lieschen Normalkoordinaten eine (lokale) Parametrisierung der Lie-Gruppe~$G$.
 
 
 \subsubsection{Exponentialabbildung und adjungierte Darstellung}
@@ -1972,14 +2009,14 @@ Die in der Koordinatendarstellung $\xi=\sum_{i=1}^n x^i\xi_i$ für $\xi\in\mathf
 Das Diagramm
 \begin{center}
 \begin{tikzcd}
-\mathfrak{g} \arrow{d}{\exp} \arrow{r}{\ad}
-&\der(\mathfrak{g}) \arrow{d}{\expO}\\
+\fg \arrow{d}{\exp} \arrow{r}{\ad}
+&\der(\fg) \arrow{d}{\expO}\\
 G \arrow{r}{\Ad}
-& \mathrm{GL}(\mathfrak{g})
+& \mathrm{GL}(\fg)
 \end{tikzcd}
 \end{center}
-illustriert zwei Kompositionen für eine Abbildung $\mathfrak{g}\rightarrow\mathrm{GL}(\fg)$.
-Dabei ist $\expO:\der(\mathfrak{g})\rightarrow\mathrm{GL}(\mathfrak{g})$ die ``gewöhnliche'' durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte Operator\-exponential\-funktion auf $\der(\fg)$.
+illustriert zwei Kompositionen für eine Abbildung $\fg\rightarrow\mathrm{GL}(\fg)$.
+Dabei ist $\expO:\der(\fg)\rightarrow\mathrm{GL}(\fg)$ die ``gewöhnliche'', durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte Operator\-exponential\-funktion auf $\der(\fg)$.
 
 \begin{theorem}
 \label{th:AdExp}
@@ -2024,14 +2061,12 @@ Andererseits ist
 	\big]_\times	
 	\ .
 \end{align*}
-Im Beispiel $\SO(3)$ ist die Identität $\Ad\circ\exp=\expO\circ\ad$ durch die Isomorphie $(\mathbb{R}^3,\times)\cong\fso(3)$ sehr einfach darstellbar.
+Im Beispiel $\SO(3)$ ist die Identität $\Ad\circ\exp=\expO\circ\ad$ durch die Isomorphie $(\mathbb{R}^3,\times)\cong\fso(3)$ sehr übersichtlich darstellbar.
 \end{example}
 
-
-
-\begin{proof}[Beweis von \ref{th:AdExp}]
-Sei $\xi\in\mathfrak{g}$.
-Wir betrachten zwei Kurven in $\mathrm{GL}(\mathfrak{g})$,
+\begin{proof}[Beweis von Satz~\ref{th:AdExp}]
+Sei $\xi\in\fg$.
+Wir betrachten zwei Kurven in $\mathrm{GL}(\fg)$,
 \begin{align*}
 	\Gamma_1: t&\mapsto \expO(t\,\ad(\xi))
 	\ ,\\
@@ -2302,7 +2337,7 @@ Zusammengefasst erhalten wir
 	= \ad(\xi)\cdot\dot{h}_{\xi, \upsilon}(0, s) + \upsilon
 	\ .
 \end{align*}
-Dies ist eine gewöhnliche Differenzialgleichung für $\dot{h}_{\xi, \upsilon}(0, s)$ auf dem endlichdimensionalen Vektorraum $\mathfrak{g}$.
+Dies ist eine gewöhnliche Differenzialgleichung für $\dot{h}_{\xi, \upsilon}(0, s)$ auf dem endlichdimensionalen Vektorraum $\fg$.
 Mit dem Anfangswert $\dot{h}_{\xi, \upsilon}(0, 0)=0$ finden wir
 \begin{align*}
 	\dot{h}_{\xi, \upsilon}(0, s)
@@ -2471,7 +2506,7 @@ Einsetzen von $\Tt\,\exp|_{\xi}$ nach Satz~\ref{th:DExp} liefert die zu zeigende
 Die Ableitung der Exponentialfunktion nach Satz~\ref{th:DExp} nutzen wir in diesem Abschnitt für ein in der Navigation (und auch in der Quantenmechanik) interessantes Ergebnis \cite{Magnus1954}.
 \begin{example}[Konusbewegungsfehler]
 \label{ex:coning1}
-Wir betrachten die bereits in Beispiel \ref{ex:attitude_error} behandelte Kinematik der Lage $C\in\SO(3)$.
+Wir betrachten die bereits in Beispiel~\ref{ex:attitude_error} behandelte Kinematik der Lage $C\in\SO(3)$.
 Sei $\omega\in\mathbb{R}^3$ bzw. $\Omega=[\omega]_\times\in\fso(3)$ die körperfest (fehlerfrei) gemessene Winkelgeschwindigkeit.
 Die Lage erfüllt in dieser Situation die Differenzialgleichung
 \begin{align*}
@@ -2519,7 +2554,7 @@ für die $\fso(n)$-wertige Abbildung $t\mapsto\Theta(t)$ lässt sich in der Form
 schreiben.
 (Die von $\ad(\Theta)$ abhängige Funktion ist dabei formal als Potenzreihe auszuwerten.)
 \end{lemma}
-Wir bemerken, dass das obige Lemma für alle (Matrix-)Lie-Gruppen und ihre Lie-Algebren gilt, nicht nur den uns in den Beispiel interessierenden Fall der $\SO(n)$.
+Wir bemerken, dass das obige Lemma allgemeiner für Lie-Untergruppen von $\GL(n)$ (oder sogar $\GL_{\mathbb{C}}(n)$) gilt, nicht nur für den uns in den Beispiel interessierenden Fall der $\SO(n)$.
 
 \begin{proof}
 Durchführen der Ableitung liefert mit Satz~\ref{th:DExp}
@@ -2531,7 +2566,7 @@ Durchführen der Ableitung liefert mit Satz~\ref{th:DExp}
 	\big)\,\expM(\Theta)
 	\ .
 \end{align*}
-Es folgt mit Satz \ref{th:AdExp}
+Es folgt mit Satz~\ref{th:AdExp}
 \begin{align*}
 	E(\ad(\Theta))\,\dot{\Theta}
 	&=
@@ -2658,7 +2693,7 @@ so lautet die Konusbewegungskorrektur
 \end{align*}
 \end{example}
 
-\newpage
+\cleardoublepage
 \section{Zusammenhänge auf Lie-Gruppen}
 
 Auf einer Mannigfaltigkeit~$M$ sind Ableitungen allein aus der differenziellen Struktur heraus wohldefiniert:
@@ -2678,13 +2713,13 @@ wobei der Fokus auf affinen Zusammenhängen, also den linearen Zusammenhängen a
 
 \subsection{Parallelisierung von $\Tt G$}
 
-Um Ableitungen von Vektorfeldern auf einer Lie-Gruppe zu untersuchen, werfen wir zunächst einen genaueren Blick in das Tangentialbündel $\Tt\Tt G$ des Tangentialbündels $\Tt G$.
+Um Ableitungen von Vektorfeldern auf einer Lie-Gruppe zu untersuchen, werfen wir zunächst einen genaueren Blick auf das Tangentialbündel $\Tt\Tt G$ des Tangentialbündels $\Tt G$.
 Auch dieses lässt sich übersichtlich parallelisieren.
 
 \subsubsection{$\Tt G$ als Lie-Gruppe}
 
 Sei $G$ eine Lie-Gruppe.
-Über die in \ref{th:Tmult} und \ref{th:DInv} berechneten Ableitungen von Multiplikation und Inversenbildung auf $G$ wird auch das Tangentialbündel $\Tt G$ zur Lie-Gruppe und ist --- genauso wie schon $G$ --- parallelisierbar.
+Über die in Lemma~\ref{th:Tmult} und Korollar~\ref{th:DInv} berechneten Ableitungen von Multiplikation und Inversenbildung auf $G$ wird auch das Tangentialbündel $\Tt G$ zur Lie-Gruppe und ist --- wie schon $G$ --- parallelisierbar.
 \begin{proposition}
 Das Tangentialbündel $\Tt G$ einer Lie-Gruppe~$G$ ist mit der durch
 \begin{align*}
@@ -2711,20 +2746,68 @@ für $\xi_g\in\Tt_gG$ und $\upsilon_h\in\Tt_hG$ definierten Multiplikation und d
 	\xi_g
 \end{align*}
 definierten Inversenbildung eine Lie-Gruppe.
-Sein neutrales Element ist der Nullvektor $0_e=0\in\Tt_eG=\mathfrak{g}$ am neutralen Element von $G$.
+Sein neutrales Element ist der Nullvektor $0_e=0\in\Tt_eG=\fg$ am neutralen Element von $G$.
 \end{proposition}
 \begin{proof}
-Dass $\Tt\,\mathrm{mult}$ und $\Tt\,\mathrm{inv}$ das Tangentialbündel $\Tt G$ zur Gruppe machen, prüft man unmittelbar nach.
-Da die beteiligten Abbildungen glatt sind, ist $\Tt G$ somit eine Lie-Gruppe.
+Die Multiplikation $\mathrm{mult}_{\Tt G}$ ist assoziativ:
+Für $\xi_g\in\Tt_gG$, $\upsilon_h\in\Tt_hG$ und $\zeta_k\in\Tt_kG$ finden wir mit $\Tt L_{g}|_{hk}\cdot\Tt L_{h}|_{k}=\Tt L_{gh}|_{k}$, dass
+\begin{align*}
+	\mathrm{mult}_{\Tt G}(\xi_g,\,
+		\mathrm{mult}_{\Tt G}(\upsilon_h,\,\zeta_k)
+	)
+	&=
+	\Tt R_{hk}|_g\cdot \xi_g
+	+ \Tt L_{g}|_{hk}\cdot \Tt R_{k}|_{h} \cdot \upsilon_h
+	+ \Tt L_{gh}|_{k} \cdot \zeta_k
+	\ .
+\end{align*}
+Den gleichen Ausdruck findet man analog für $\mathrm{mult}_{\Tt G}(\mathrm{mult}_{\Tt G}(\xi_g,\,\upsilon_h),\,\zeta_k)$,
+da $L_g$ und $R_k$ kommutieren.
+
+Wegen $\mathrm{mult}_{\Tt G}(\xi_g,\,0_e)=\Tt R_e|_g\cdot\xi_g+\Tt L_g|e\cdot 0_e=\xi_g$ und analog $\mathrm{mult}_{\Tt G}(0_e,\,\xi_g)=\xi_g$ ist $0_e$ das neutrale Element.
+Dass $\mathrm{inv}_{\Tt G}(\xi_g)$ rechtsinvers zu $\xi_g$ ist, folgt aus
+\begin{align*}
+	\mathrm{mult}_{\Tt G}(
+		\xi_g,\,
+		\mathrm{inv}_{\Tt G}(\xi_g)
+	)
+	&=
+	\mathrm{mult}_{\Tt G}(
+		\xi_g,\,
+		-\Tt R_{g^{-1}}|_{e}
+		\cdot
+		\Tt L_{g^{-1}}|_{g}
+		\cdot \xi_g
+	)
+	\nonumber\\
+	&= 
+	\Tt L_g|_{g^{-1}}
+	\cdot
+	\big(-
+	\Tt R_{g^{-1}}|_{e}
+	\cdot
+	\Tt L_{g^{-1}}|_{g}
+	\cdot \xi_g
+	\big)
+	+
+	\Tt R_{g^{-1}}|_g
+	\cdot \xi_g
+	= 0_e
+	\ ,
+\end{align*}
+da $R_{g^{-1}}$ und $L_{g^{-1}}$ vertauschen.
+Obwohl gruppen\-theoretisch nicht mehr nötig, rechnet man analog nach, dass $\mathrm{inv}_{\Tt G}(\xi_g)$ auch ein Linksinverses zu $\xi_g$ ist.
+
+Da die beteiligten Abbildungen allesamt glatt sind, ist $\Tt G$ somit eine Lie-Gruppe.
 \end{proof}
 
 Nach Konstruktion aller beteiligten Objekte ist folgende Aussage klar.
 \begin{proposition}
 Das triviale Bündel $G\times\fg$ ist mit der Multiplikation
 \begin{align*}
-	\mathrm{mult}_{G\ltimes_{\Ad}\mathfrak{g}}:
-	(G\times\mathfrak{g})\times(G\times\mathfrak{g})
-	&\rightarrow G\times\mathfrak{g}
+	\mathrm{mult}_{G\ltimes_{\Ad}\fg}:
+	(G\times\fg)\times(G\times\fg)
+	&\rightarrow G\times\fg
 	\ ,
 	\nonumber\\
 	((g,\xi), (h,\upsilon))
@@ -2737,9 +2820,9 @@ Das triviale Bündel $G\times\fg$ ist mit der Multiplikation
 \end{align*}
 und Inversion
 \begin{align*}
-	\mathrm{inv}_{G\ltimes_{\Ad}\mathfrak{g}}:
-	G\times\mathfrak{g}
-	&\rightarrow G\times\mathfrak{g}
+	\mathrm{inv}_{G\ltimes_{\Ad}\fg}:
+	G\times\fg
+	&\rightarrow G\times\fg
 	\ ,
 	\nonumber\\	
 	(g, \xi) &\mapsto
@@ -2750,7 +2833,7 @@ eine Lie-Gruppe.
 Ihr neutrales Element ist $(e,0)$.
 Die Abbildung $\Psi_1$ ist ein Lie-Gruppen\-isomorphismus zwischen der mit dieser Gruppenstruktur versehenen Trivialisierung $G\times\fg$ und $\Tt G$.
 \end{proposition}
-Bei der angegebenen Gruppenstruktur auf $G\times\fg$ handelt es sich um jene des semidirekten Produkts $G\ltimes_{\Ad}\mathfrak{g}$ mittels des Homomorphismus $\Ad:G\rightarrow\mathrm{GL}(\mathfrak{g})$.
+Bei der angegebenen Gruppenstruktur auf $G\times\fg$ handelt es sich um jene des semidirekten Produkts $G\ltimes_{\Ad}\fg$ mittels des Homomorphismus $\Ad:G\rightarrow\mathrm{GL}(\fg)$.
 
 Zur Definition der Lie-Algebra und zur Parallelisierung von $\Tt G$ verwenden wir wiederum rechtsinvariante Vektorfelder.
 Dazu benötigen wir die entsprechenden Abbildungen für die Rechts- und Linksmultiplikation.
@@ -2759,13 +2842,13 @@ Wir definieren diese Operationen in der Parallelisierung durch $\Psi_1^{-1}$.
 Sei $(g,\xi)\in G\times\fg$.
 Die durch
 \begin{align*}
-	R_{(g,\xi)}=\mathrm{mult}_{G\ltimes_{\Ad}\mathfrak{g}}
+	R_{(g,\xi)}=\mathrm{mult}_{G\ltimes_{\Ad}\fg}
 	(-, (g,\xi)):
 	G\times\fg\rightarrow G\times\fg
 \end{align*}
 und
 \begin{align*}
-	L_{(g,\xi)}=\mathrm{mult}_{G\ltimes_{\Ad}\mathfrak{g}}
+	L_{(g,\xi)}=\mathrm{mult}_{G\ltimes_{\Ad}\fg}
 	((g,\xi),-):
 	G\times\fg\rightarrow G\times\fg
 \end{align*}
@@ -2786,7 +2869,7 @@ Für den Tangentialvektor
 	\cdot
 	\Xi|_{(e,0)}
 	\in
-	\Tt_gG\times\mathfrak{g}
+	\Tt_gG\times\fg
 \end{align*}
 gilt die Formel
 \begin{align*}
@@ -2833,12 +2916,12 @@ Der Raum $\{\Xi_1\}\times\fg$ wird sich als der in Definition~\ref{def:verticalS
 
 Formal kann beispielsweise die Kurve 
 \begin{align*}
-	H=(H_1,H_2): \mathbb{R} &\rightarrow G\times\mathfrak{g}
+	H=(H_1,H_2): \mathbb{R} &\rightarrow G\times\fg
 	\ ,\nonumber\\
 	t&\mapsto(g, t\zeta)
 \end{align*}
 betrachtet werden,
-die $H(1)=(g,\zeta)\in G\times\mathfrak{g}$ und $\dot{H}(0)=(0,\zeta)\in\Tt_gG\times\mathfrak{g}$ miteinander identifiziert und ohne Weiteres deren additive Verrechnung untereinander ermöglicht.
+die $H(1)=(g,\zeta)\in G\times\fg$ und $\dot{H}(0)=(0,\zeta)\in\Tt_gG\times\fg$ miteinander identifiziert und ohne Weiteres deren additive Verrechnung untereinander ermöglicht.
 
 In einem weiteren Beispiel für diese Identifikation betrachten wir die Kurve $\Gamma:\mathbb{R}\rightarrow G\times\fg$, die $\Gamma(0)=(h, \upsilon)$ und $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$ erfüllt und durch
 \begin{align*}
@@ -2967,14 +3050,14 @@ Die Lie-Algebra der durch Tangentialvektoren in $\Tt_{(e,0)}(G\times\fg)=\fg\tim
 		\begin{pmatrix}
 			\Upsilon_1 \\ \Upsilon_2
 		\end{pmatrix}
-	\Big]^{\mathfrak{g}\times\mathfrak{g}}
+	\Big]^{\fg\times\fg}
 	&=
 	\begin{pmatrix}
-		[\Xi_1,\Upsilon_1]^\mathfrak{g}
+		[\Xi_1,\Upsilon_1]^\fg
 		 \\
-		 [\Xi_1,\Upsilon_2]^\mathfrak{g}
+		 [\Xi_1,\Upsilon_2]^\fg
 		 -
-		 [\Upsilon_1,\Xi_2]^\mathfrak{g}
+		 [\Upsilon_1,\Xi_2]^\fg
 	\end{pmatrix}	
 	\ .
 \end{align*}
@@ -2982,12 +3065,12 @@ Die Lie-Algebra der durch Tangentialvektoren in $\Tt_{(e,0)}(G\times\fg)=\fg\tim
 \begin{proof}
 Sei $\Gamma$ eine \emph{Integralkurve} zum rechtsinvarianten Vektorfeld $\Xi$, also $\dot{\Gamma}(t)=\Xi|_{\Gamma(t)}$, 
 mit $\Gamma(0)=(e,0)$
-Sei ferner $\Upsilon$ ein weiteres durch $\Upsilon|_{(e,0)}=(\Upsilon_1, \Upsilon_2)\in\mathfrak{g}\times\mathfrak{g}$ definiertes rechtsinvariantes Vektorfeld.
+Sei ferner $\Upsilon$ ein weiteres durch $\Upsilon|_{(e,0)}=(\Upsilon_1, \Upsilon_2)\in\fg\times\fg$ definiertes rechtsinvariantes Vektorfeld.
 Damit berechnen wir die Lie-Klammer gemäß
 \begin{align*}
 	\big[
 		\Xi|_{(e,0)},\Upsilon|_{(e,0)}
-	\big]^{\mathfrak{g}\times\mathfrak{g}}
+	\big]^{\fg\times\fg}
 	&= 
 	\frac{\dt}{\dt t}
 	\big(
@@ -3035,7 +3118,7 @@ finden wir schließlich
 		\begin{pmatrix}
 			\Upsilon_1 \\ \Upsilon_2
 		\end{pmatrix}
-	\Big]^{\mathfrak{g}\times\mathfrak{g}}
+	\Big]^{\fg\times\fg}
 	&=
 	\begin{pmatrix}
 		 \ad(\Xi_1)\cdot\Upsilon_1
@@ -3078,7 +3161,7 @@ hat für zeitabhängige $B$ und $Q$ die Ableitung
 	\big)
 	QC
 \end{align*}
-Zur Veranschaulichung des in diesem Abschnitt definierten Formalismus soll dieser Ausdruck alternativ nun mit Hilfe von \ref{th:TRTLonTG} und der Parallelisierung mittels $\Psi_1$ hergeleitet werden.
+Zur Veranschaulichung des in diesem Abschnitt definierten Formalismus soll dieser Ausdruck alternativ nun mit Hilfe von Satz~\ref{th:TRTLonTG} und der Parallelisierung mittels $\Psi_1$ hergeleitet werden.
 Ausgangspunkt ist
 \begin{align*}
 	\frac{\dt}{\dt t}\,
@@ -3097,7 +3180,7 @@ Ausgangspunkt ist
 	\end{pmatrix}
 	\ .
 \end{align*}
-Mit \ref{th:TRTLonTG} erhalten wir
+Mit Satz~\ref{th:TRTLonTG} erhalten wir
 \begin{align*}
 	\Tt R_{(C,A)}
 	|_{(Q, B)}
@@ -3141,9 +3224,9 @@ Es bleiben nur noch triviale Umformungen, um den obigen Ausdruck zu reproduziere
 
 \subsubsection{Trivialisierung von $\Tt\Tt G$}
 
-Sei $(h,\upsilon)\in G\times\mathfrak{g}$ und sei $(\Xi_1,\Xi_2)\in \Tt_{(e,0)}(G\times\fg)=\fg\times\fg$.
-Wir betrachten wiederum eine glatte Kurve $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\times\mathfrak{g}$ mit Anfangspunkt $\Gamma(0)=(h,\upsilon)$ und Anfangsgeschwindigkeit $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$.
-Die Komposition $\Psi_1\circ\Gamma$ mit der Parallelisierungs\-abbildung $\Psi_1:G\times\mathfrak{g}\rightarrow\Tt G$ hat die Ableitung
+Sei $(h,\upsilon)\in G\times\fg$ und sei $(\Xi_1,\Xi_2)\in \Tt_{(e,0)}(G\times\fg)=\fg\times\fg$.
+Wir betrachten wiederum eine glatte Kurve $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\times\fg$ mit Anfangspunkt $\Gamma(0)=(h,\upsilon)$ und Anfangsgeschwindigkeit $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$.
+Die Komposition $\Psi_1\circ\Gamma$ mit der Parallelisierungs\-abbildung $\Psi_1:G\times\fg\rightarrow\Tt G$ hat die Ableitung
 \begin{align*}
 	\frac{\dt}{\dt t}
 		\Psi_1(\Gamma(t))
@@ -3165,7 +3248,7 @@ Diese nutzen wir zur Parallelisierung von $\Tt G$.
 Wir definieren auf $(G\times\fg)\times\Tt_{(e,0)}(G\times\fg)=(G\times\fg)\times(\fg\times\fg)$ die Abbildung
 \begin{align*}
 	\Psi_2:
-	(G\times\mathfrak{g})\times(\mathfrak{g}\times\mathfrak{g})
+	(G\times\fg)\times(\fg\times\fg)
 	&\rightarrow \Tt\Tt G
 	\ ,\nonumber\\
 	(h,\upsilon\,;\,\Xi_1,\Xi_2)
@@ -3182,7 +3265,7 @@ Wir definieren auf $(G\times\fg)\times\Tt_{(e,0)}(G\times\fg)=(G\times\fg)\times
 Wir definieren ferner die Abbildung
 \begin{align*}
 	\psi_2=\Psi_2(e,0;-,-): 
-	\mathfrak{g}\times\mathfrak{g}
+	\fg\times\fg
 	&\rightarrow \Tt_{0_e}\Tt G
 	\ .
 \end{align*}
@@ -3197,7 +3280,7 @@ Offensichtlich ist
 	\big|_{(e,0)}
 	\ .
 \end{align*}
-Da $\Psi_1$ ein Lie-Gruppenhomomorphimus $G\ltimes_\Ad\fg\rightarrow\Tt G$ ist, ist die Abbildung $\psi_2$ ein Lie-Algebraisomorphismus $\fg\times\fg\rightarrow\Tt_{0_e}\Tt G$, wobei $\fg\times\fg$ die Lie-Klammer $[-,-]^{\fg\times\fg}$ aus \ref{th:gxgBracket} trägt und $\Tt_{0_e}\Tt G$ die von der Lie-Gruppe $\Tt G$ induzierte Lie-Klammer.
+Da $\Psi_1$ ein Lie-Gruppenhomomorphimus $G\ltimes_\Ad\fg\rightarrow\Tt G$ ist, ist die Abbildung $\psi_2$ ein Lie-Algebraisomorphismus $\fg\times\fg\rightarrow\Tt_{0_e}\Tt G$, wobei $\fg\times\fg$ die Lie-Klammer $[-,-]^{\fg\times\fg}$ aus Satz~\ref{th:gxgBracket} trägt und $\Tt_{0_e}\Tt G$ die von der Lie-Gruppe $\Tt G$ induzierte Lie-Klammer.
 
 \begin{example}
 \label{ex:Psi2}
@@ -3305,14 +3388,14 @@ In den durch $\Psi_1$ und $\Psi_2$ gegebenen Trivialisierungen hat die Ableitung
 \end{align*}
 \end{proposition}
 \begin{proof}
-Sei $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\times\mathfrak{g}$ eine Kurve mit mit Anfangspunkt $\Gamma(0)=(h,\upsilon)$ und Anfangsgeschwindigkeit $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$.
+Sei $\Gamma=(\Gamma_1,\Gamma_2):(-\varepsilon,\varepsilon)\rightarrow G\times\fg$ eine Kurve mit mit Anfangspunkt $\Gamma(0)=(h,\upsilon)$ und Anfangsgeschwindigkeit $\dot{\Gamma}(0)=(\Tt R_h|_e\cdot\Xi_1,\Xi_2)$.
 Wir betrachten die Komposition
 \begin{center}
 \begin{tikzcd}
 \Pi:\ 
 (-\varepsilon,\varepsilon)
 \arrow{r}{\Gamma}
-& G\times\mathfrak{g}
+& G\times\fg
 \arrow{r}{\Psi_1}
 & \Tt G
 \arrow{r}{\pi}
@@ -3354,7 +3437,7 @@ Für $(h,\upsilon)\in G\times\fg$ nennen wir den Kern von $\Psi_1^{-1}\circ\Tt\p
 \end{align*}
 an der Stelle $(h,\upsilon)$.
 \end{definition}
-Nach \ref{th:Tpi} ist folgende Aussage offensichtlich:
+Nach Satz~\ref{th:Tpi} ist folgende Aussage offensichtlich:
 \begin{proposition}
 Für $(h,\upsilon)$ ist der Vertikalraum der durch 
 \begin{align*}
@@ -3374,7 +3457,7 @@ Als (glatte) Abbildung zwischen den Mannigfaltigkeiten $G$ und $\Tt G$ besitzt e
 	\Tt Y: \Tt G\rightarrow \Tt\Tt G
 	\ .
 \end{align*}
-Aus der Struktur dieser Ableitung heraus können wir im Anschluss durch Vorgabe eines Zusammenhangs, d.~h. einer Projektion auf den Vertikalraum, eine kovariante Ableitung definieren, die wiederum Schnitte in $\Tt G$ liefert.
+Aus der Struktur dieser Ableitung heraus können wir im Anschluss durch Vorgabe eines Zusammenhangs, d.~h. einer Projektion auf den Vertikalraum, eine kovariante Ableitung definieren, die wiederum einen Schnitt in $\Tt G$ liefert.
 
 Die Ableitung $\Tt Y$ studieren wir wiederum in der Parallelisierung.
 Dazu definieren wir zu einem Vektorfeld $Y$ ein geeignet trivialisiertes Abbild.
@@ -3383,15 +3466,15 @@ Dazu definieren wir zu einem Vektorfeld $Y$ ein geeignet trivialisiertes Abbild.
 Sei $Y$ ein Vektorfeld auf der Lie-Gruppe $G$.
 Wir nennen die $Y$ zugeordnete Abbildung
 \begin{align*}
-	Y^\mathfrak{g}: 
-	G &\rightarrow \mathfrak{g}
+	Y^\fg: 
+	G &\rightarrow \fg
 	\ ,\nonumber\\
 	g &\mapsto 
 	\Tt R_{g^{-1}}|_g \cdot Y|_g
 	\ ,
 \end{align*}
 das zugehörige \mydef{trivialisierte Vektorfeld}.
-Seine Ableitung an der Stelle $g\in G$ bezeichnen wir mit $\Dt Y^\mathfrak{g}|_g: \Tt_gG\rightarrow\fg$.
+Seine Ableitung an der Stelle $g\in G$ bezeichnen wir mit $\Dt Y^\fg|_g: \Tt_gG\rightarrow\fg$.
 \end{definition}
 
 \begin{proposition}
@@ -3399,18 +3482,18 @@ Seine Ableitung an der Stelle $g\in G$ bezeichnen wir mit $\Dt Y^\mathfrak{g}|_g
 In den durch $\Psi_1$ und $\Psi_2$ gegebenen Trivialisierungen hat die Ableitung des Vektorfelds $Y$ an der Stelle $g\in G$ die Gestalt
 \begin{align*}
 	\Psi_2^{-1}\circ\Tt Y|_g\circ\Psi_1(g,-):
-	\mathfrak{g}
+	\fg
 	&\rightarrow
-	(\{g\}\times\{Y^\mathfrak{g}|_{g}\})
-	\times(\mathfrak{g}\times\mathfrak{g})
+	(\{g\}\times\{Y^\fg|_{g}\})
+	\times(\fg\times\fg)
 	\ ,\nonumber\\
 	\xi
 	&\mapsto
 	(
-	g, Y^\mathfrak{g}|_{g}
+	g, Y^\fg|_{g}
 	\,;\,
 	\xi,
-	\Dt Y^\mathfrak{g}|_{g}
+	\Dt Y^\fg|_{g}
 	\cdot
 	\Tt R_g|_e\cdot\xi
 	)
@@ -3418,16 +3501,16 @@ In den durch $\Psi_1$ und $\Psi_2$ gegebenen Trivialisierungen hat die Ableitung
 \end{align*}
 \end{proposition}
 \begin{proof}
-Es bezeichne $\mathrm{G}Y^\mathfrak{g}$ den Graphen zum trivialisierten Vektorfeld $Y^\mathfrak{g}$, also
+Es bezeichne $\mathrm{G}Y^\fg$ den Graphen zum trivialisierten Vektorfeld $Y^\fg$, also
 \begin{align*}
-	\mathrm{G}Y^\mathfrak{g}: 
-	G &\rightarrow G\times\mathfrak{g}
+	\mathrm{G}Y^\fg: 
+	G &\rightarrow G\times\fg
 	\ ,\nonumber\\
 	g &\mapsto 
-	(g, Y^\mathfrak{g}|_g)
+	(g, Y^\fg|_g)
 	\ .
 \end{align*}
-Sei $\gamma:(-\varepsilon,\varepsilon)\rightarrow G$ eine glatte Kurve in $G$ mit $\gamma(0)=g$ und $\dot{\gamma}(0)=\Psi_1(g,\xi)=\Tt R_g|_e\cdot\xi$ mit $g\in G$ und $\xi\in\mathfrak{g}$.
+Sei $\gamma:(-\varepsilon,\varepsilon)\rightarrow G$ eine glatte Kurve in $G$ mit $\gamma(0)=g$ und $\dot{\gamma}(0)=\Psi_1(g,\xi)=\Tt R_g|_e\cdot\xi$ mit $g\in G$ und $\xi\in\fg$.
 Wir betrachten die Komposition
 \begin{center}
 \begin{tikzcd}
@@ -3435,8 +3518,8 @@ Y\circ\gamma:\
 (-\varepsilon,\varepsilon)
 \arrow{r}{\gamma}
 & G
-\arrow{r}{\mathrm{G}Y^\mathfrak{g}}
-& G\times\mathfrak{g}
+\arrow{r}{\mathrm{G}Y^\fg}
+& G\times\fg
 \arrow{r}{\Psi_1}
 & \Tt G
 \end{tikzcd}
@@ -3448,50 +3531,37 @@ und berechnen
 	\Big|_{t=0}
 	&=
 	\Tt\Psi_1
-	|_{(g, Y^\mathfrak{g}|_{g})}
+	|_{(g, Y^\fg|_{g})}
 	\cdot
 	\frac{\dt}{\dt t}
-		(\mathrm{G}Y^\mathfrak{g}
+		(\mathrm{G}Y^\fg
 		\circ\gamma)(t)
 	\Big|_{t=0}
 	\nonumber\\
 	&=
 	\Tt\Psi_1
-	|_{(g, Y^\mathfrak{g}|_{g})}
+	|_{(g, Y^\fg|_{g})}
 	\cdot
 	\begin{pmatrix}
 		\Tt R_g|_e\cdot\xi\\
-		\Dt Y^\mathfrak{g}|_{g}
+		\Dt Y^\fg|_{g}
 		\cdot
 		\Tt R_g|_e\cdot\xi
 	\end{pmatrix}
 	\ .
 \end{align*}
-Durch Vergleich mit
-\begin{align*}
-	\Psi_2(h,\upsilon\,;\,\Xi_1,\Xi_2)
-	&=
-	\Tt\Psi_1
-	\big|_{(h,\upsilon)}
-	\cdot
-	\begin{pmatrix}
-		\Tt R_{h}|_e\cdot\Xi_1 \\
-		\Xi_2
-	\end{pmatrix}		
-\end{align*}
-finden wir die behauptete Gestalt für $\Psi_2^{-1}\circ\Tt Y|_g\circ\Psi_1(g,-)$ an der Stelle $\xi$.
+Durch Vergleich mit der Definition~\ref{def:Psi2} von $\Psi_2$ finden wir die behauptete Gestalt für $\Psi_2^{-1}\circ\Tt Y|_g\circ\Psi_1(g,-)$ an der Stelle $\xi$.
 \end{proof}
 
 \begin{example}
 \label{ex:ConnectionRn}
-Statt wie in den üblichen Beispielen die speziellorthogonale Gruppe zur Veranschaulichung heranzuziehen,
-betrachten wir in diesem Beispiel die Lie-Gruppe $(\mathbb{R}^n,+)$,
+Wir betrachten in diesem Beispiel die Lie-Gruppe $(\mathbb{R}^n,+)$,
 d.~h. den Vektorraum $\mathbb{R}^n$, dessen multiplikative Verknüpfung im Sinne einer Lie-Gruppe durch die Vektorraumaddition gegeben ist.
 
 Sei $x\in\mathbb{R}^n$. 
 Die Rechts-``Multiplikation'' $R_x$ ist die Abbildung $y\mapsto y+x$, deren Differenzial an allen Stellen $y\in\mathbb{R}^n$ folglich $\Tt R_x|_y=\mathrm{id}$ ist.
 
-In dieser Situation reduziert sich der Wert der Komponente im vertikalen Raum auf die aus der Diffenzialrechnung auf dem $\mathbb{R}^n$ bekannte Richtungsableitung $\Dt Y|_x\cdot\xi$ eines Vektorfeldes $Y$.
+In dieser Situation reduziert sich der Wert der Komponente im vertikalen Raum auf die aus der Differenzialrechnung auf dem $\mathbb{R}^n$ bekannte Richtungsableitung $\Dt Y|_x\cdot\xi$ eines Vektorfeldes $Y$.
 Der Operator $\Dt$ ist für jedes $x$ ($\mathbb{R}$-)linear sowohl in $\xi$ wie auch im Vektorfeld $Y$ und erfüllt die \mydef{Leibnizregel}
 \begin{align*}
 	\Dt (fY)|_x\cdot\xi
@@ -3536,7 +3606,7 @@ die zuvor für $\Dt$ genannten Linearitäten sowie die Leibnizregel.
 
 \subsubsection{Affine Zusammenhänge}
 
-Beispiel \ref{ex:ConnectionRn} illustriert für den $\mathbb{R}^n$, wie eine Projektion in $\Tt(G\times\fg)$ es gestattet, aus der Ableitung $\Tt Y$ eines Vektorfelds eine vektorfeld\-wertige Projektion zu gewinnen.
+Beispiel~\ref{ex:ConnectionRn} illustriert für den $\mathbb{R}^n$, wie eine Projektion in $\Tt(G\times\fg)$ es gestattet, aus der Ableitung $\Tt Y$ eines Vektorfelds eine vektorfeld\-wertige Projektion zu gewinnen.
 Diese Projektion erfüllt das eingangs formulierte Ziel, Änderungen eines Vektorfelds längs vorgegebener Richtungen in der Form von Vektorfeldern auszudrücken.
 
 \begin{definition}
@@ -3570,8 +3640,9 @@ für alle $g$ linear von $\upsilon$ abhängt,
 genauer, wenn $\kappa|_g$ ein glatter $(1,2)$-Tensor auf $\Tt G$ ist.
 Im gegebenen Kontext des Tangentialbündels spricht man speziell von einem \mydef{affinen Zusammenhang}.
 \end{definition}
-Mit Hilfe des Konnektors $K$ können wir aus der in Satz~\ref{th:TY} berechneten Ableitung wiederum ein Vektorfeld gewinnen.
-Im Falle eines linearen Zusammenhangs führt dies zum Begriff der kovarianten Ableitung.
+Dass der Konnektor $\kappa$ eines affinen Zusammenhangs ein Tensor ist, ist der Parallelisierung der Lie-Gruppe geschuldet.
+Mit Hilfe von $\kappa$ können wir aus der in Satz~\ref{th:TY} berechneten Ableitung wiederum ein Vektorfeld gewinnen.
+Dies führt zum Begriff der kovarianten Ableitung.
 \begin{definition}
 \label{def:covariantDerivative}
 Seien $X$ und $Y$ (mit Trivialisierung $Y^\fg$) zwei Vektorfelder auf $G$.
@@ -3581,7 +3652,7 @@ Für den durch den $(1,2)$-Tensor $\kappa|_g$ auf $G$ gegebenen affinen Zusammen
 	&=
 	\Psi_1\big(
 		g\,,\  
-		\Dt Y^\mathfrak{g}|_{g}\cdot X|_g
+		\Dt Y^\fg|_{g}\cdot X|_g
 		+ \kappa|_g(
 			X^\fg|_g,
 			Y^\fg|_{g}
@@ -3592,11 +3663,11 @@ definierte Vektorfeld die \mydef{kovariante Ableitung} von $Y$ in Richtung $X$.
 (Im Folgenden bezeichnen wir mit $\nabla$ gelegentlich auch den Zusammenhang mit kovarianter Ableitung~$\nabla$ selbst.)
 \end{definition}
 
-Die kovariante Ableitung zu einem linearen Zusammenhang kann äquivalent durch aus der ``gewöhnlichen'' Differenzialrechnung bekannte Linearitäts\-eigen\-schaften und die Leibnizregel \emph{definiert} werden.
+Die kovariante Ableitung zu einem linearen oder affinen Zusammenhang kann äquivalent durch aus der ``gewöhnlichen'' Differenzialrechnung bekannte Linearitäts\-eigen\-schaften und die Leibnizregel \emph{definiert} werden.
 Nach unserer Definition folgen diese nun unmittelbar aus selbiger.
 \begin{proposition}
 \label{th:nablaLeibniz}
-Die kovariante Ableitung $\nabla$ zu einem linearen Zusammenhang ist eine $\mathbb{R}$-bilineare Abbildung $(Y,X)\mapsto\nabla_X Y$, die für eine glatte Funktion $f:G\rightarrow\mathbb{R}$ den folgenden Rechenregeln genügt:
+Die kovariante Ableitung $\nabla$ zu einem affinen Zusammenhang ist eine $\mathbb{R}$-bilineare Abbildung $(Y,X)\mapsto\nabla_X Y$, die für eine glatte Funktion $f:G\rightarrow\mathbb{R}$ den folgenden Rechenregeln genügt:
 \begin{align*}
 	\nabla_{fX} Y|_g &= f(g)\,\nabla_{X}Y|_g
 	\ ,\nonumber\\
@@ -3610,7 +3681,7 @@ Die erste dieser Eigenschaften ist als $C^\infty$-Linearität bezüglich des Ric
 \end{proposition}
 \begin{proof}
 Die $C^\infty$-Linearität ist offensichtlich.
-Die Leibnizregel der kovarianten Ableitung folgt aus der gewöhnlichen Produkt- oder Leibnizregel $\Dt (fY^\mathfrak{g})|_{g}\cdot X|_g=(\dt f|_g\cdot X|_g)\,Y|_g + f(g)\,\Dt Y^\mathfrak{g}|_{g}\cdot X|_g$.
+Die Leibnizregel der kovarianten Ableitung folgt aus der gewöhnlichen Produkt- oder Leibnizregel $\Dt (fY^\fg)|_{g}\cdot X|_g=(\dt f|_g\cdot X|_g)\,Y|_g + f(g)\,\Dt Y^\fg|_{g}\cdot X|_g$.
 Einsetzen in die Definition der kovarianten Ableitung liefert die Leibnizregel für $\nabla$.
 \end{proof}
 
@@ -3647,14 +3718,14 @@ Für festes $g\in U$ betrachten wir den durch
 gegebenen linearen Isomorphismus $\mathbb{R}^n\rightarrow\fg$.
 Mit diesem stellen wir das trivialisierte Feld in der Form
 \begin{align*}
-	Y^\mathfrak{g}|_{g}
+	Y^\fg|_{g}
 	&= 
 	\rho^F|_g \cdot Y^F|_{F(g)}
 \end{align*}
 als eine (auf $\mathrm{Hom}(\mathbb{R}^n, \fg)\times\mathbb{R}^n$) bilineare Abbildung von $\rho^F|_g$ und $Y^F|_{F(g)}$ dar.
 Für die Ableitung folgt nach der Produktregel auf endlich\-dimensionalen Vektorräumen, dass
 \begin{align*}
-	\Dt Y^\mathfrak{g}|_{g}
+	\Dt Y^\fg|_{g}
 	\cdot X|_g
 	&= 
 	(\Dt_{X^F|_{F(g)}}\Rho^F)|_{F(g)} \cdot Y^F|_{F(g)}
@@ -3769,7 +3840,7 @@ Für die Ableitung eines Vektorfelds entlang $\gamma$ finden wir
 	)
 	\ .
 \end{align*}
-Man beachte die mit \ref{th:TY} gemeinsame Struktur der $\Tt\Tt G$-wertigen Ableitung.
+Man beachte die mit Satz~\ref{th:TY} gemeinsame Struktur der $\Tt\Tt G$-wertigen Ableitung.
 Mit Hilfe eines auf $\Tt\Tt G$ definierten Konnektors können wir diese auf ein Vektorfeld längs $\gamma$ projizieren.
 \begin{definition}
 \label{def:nablaTime}
@@ -3788,11 +3859,11 @@ Das durch
 	+
 	\kappa|_{\gamma(t)}(
 			\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t),
-			\tilde{Y}^\mathfrak{g}(t)
+			\tilde{Y}^\fg(t)
 	)
 	)
 \end{align*}
-gegebene Vektorfeld längs $\gamma$ ist die \mydef{kovariante Zeitableitung} von $\tilde{Y}$.
+gegebene Vektorfeld längs $\gamma$ ist die \mydef{kovariante Zeitableitung} von $\tilde{Y}$ bezüglich des Zusammenhangs~$\nabla$.
 \end{definition}
 
 Kovariante Richtungsableitung $\nabla_XY$ und kovariante Zeitableitung $(\nabla/\dt t)\,\tilde{Y}$ sind beide durch denselben Konnektor definiert.
@@ -3848,7 +3919,7 @@ Wir kommen darauf in Abschnitt~\ref{ssec:nablaCurve} zurück.
 
 \begin{example}
 \label{ex:christoffel_dt}
-Wir betrachten ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma:J\rightarrow U\subset G$ in der in Beispiel \ref{ex:christoffel} betrachteten Karte.
+Wir betrachten ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma:J\rightarrow U\subset G$ in der in Beispiel~\ref{ex:christoffel} betrachteten Karte.
 Wir setzen $\gamma^F=F\circ\gamma$ sowie $\tilde{Y}^F=F_*\tilde{Y}$ und finden für die kovariante Zeitableitung die Formel
 \begin{align*}
 	\frac{\nabla^F}{\dt t'}
@@ -4005,7 +4076,7 @@ definierte $(1,2)$-Tensor heißt die \mydef{Torsion} zu $\nabla$.\footnotemark
 
 Die Torsion $T|_g$ ist somit kartenunabhängig definiert worden.
 In einer Karte erhielte man sofort die im vorangehenden Beispiel hergeleitete Formel für $T$.
-Dass die Torsion ein Tensor ist, folgt nun daraus, dass sie in beiden Argumenten $C^{\infty}$-linear ist, wie man mit Hilfe der Produktregeln \ref{th:liebracketLeibniz} und \ref{th:nablaLeibniz} unmittelbar nachrechnet.
+Dass die Torsion ein Tensor ist, folgt nun daraus, dass sie in beiden Argumenten $C^{\infty}$-linear ist, wie man mit Hilfe der Produktregeln~\ref{th:liebracketLeibniz} und \ref{th:nablaLeibniz} unmittelbar nachrechnet.
 \emph{Die Torsion ist offenbar schiefsymmetrisch, $T|_g(X|_g, Y|_g)=-T|_g(Y|_g, X|_g)$}.
 Verschwindet die Torsion, nennen wir den Zusammenhang \mydef{torsionsfrei}.
 
@@ -4029,7 +4100,7 @@ Da rechtsinvariante Vektorfelder in jedem Tangentialraum eine Basis induzieren, 
 Wir nehmen auf Grund der Bilinearität der Lie-Klammer daher für die Vektorfelder ohne Einschränkung die Form $X|_g = f_X(g)\,X_R|_g$ und $Y|_g = f_Y(g)\,Y_R|_g$ an,
 wobei $f_X$, $f_Y:G\rightarrow\mathbb{R}$ zwei (glatte) Funktionen und $X_R$ und $Y_R$ zwei rechtsinvariante Vektorfelder mit (konstanten) Trivialisierungen $X_R^\fg$ und $Y_R^\fg$ sind.
 
-Die Produktregel \ref{th:liebracketLeibniz} besagt nun, dass
+Die Produktregel~\ref{th:liebracketLeibniz} besagt nun, dass
 \begin{align*}
 	[f_X\,X_R, f_Y\,Y_R]\big|_g
 	&=
@@ -4103,7 +4174,7 @@ Für den Zusammenhang $\nabla^\alpha$ mit Konnektor $\kappa^\alpha=\kappa+\alpha
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-Die erste Aussage folgt aus Satz \ref{th:lieTorsion} nach Einsetzen von $\kappa^\alpha$.
+Die erste Aussage folgt aus Satz~\ref{th:lieTorsion} nach Einsetzen von $\kappa^\alpha$.
 Für die zweite Aussage betrachten wir die Geodätischen\-gleichung
 \begin{align*}
 	\ddot{\gamma}^\fg(t)
@@ -4125,7 +4196,7 @@ Es gilt zu diesem Korollar in gewissem Sinne eine hier ohne Beweis genannte Umke
 
 \subsubsection{Krümmung}
 
-Zur Motivation des Krümmungsbegriffs betrachten wir in folgendem Beispiel noch einmal die Situation aus Beispiel \ref{ex:liebracketflow},
+Zur Motivation des Krümmungsbegriffs betrachten wir in folgendem Beispiel noch einmal die Situation aus Beispiel~\ref{ex:liebracketflow},
 in dem wir die Nichtkommutativität des abwechselnden Fortschreitens längs der Flusslinien zweier Vektorfelder mittels der Lie-Klammer angegeben haben.
 Krümmung gibt an, inwiefern der Paralleltransport von Vektoren längs dieser Flusslinien weg\-abhängig ist.
 
@@ -4308,7 +4379,7 @@ Da für rechtsinvariante Felder ferner $[X,Y]|_g=\Psi_1(g,\,[X^\fg|_g,Y^\fg|_g]^
 
 \subsection{$\nabla^+$-Zusammenhang}
 
-Als nach den Definitionen \ref{def:linearConnection} und \ref{def:covariantDerivative} naheliegendsten Zusammenhang auf einer Lie-Gruppe $G$ mag man jenen betrachten, für den der Konnektor $\kappa$ verschwindet.
+Als nach den Definitionen~\ref{def:linearConnection} und \ref{def:covariantDerivative} naheliegendsten Zusammenhang auf einer Lie-Gruppe $G$ mag man jenen betrachten, für den der Konnektor $\kappa$ verschwindet.
 
 \begin{definition}
 Den Zusammenhang mit Konnektor $\kappa=0$ nennen wir den \mydef{Cartan-Schouten-Zusammenhang}~$\nabla^+$.
@@ -4321,7 +4392,7 @@ Explizit lautet für zwei Vektorfelder $X$ und $Y$ auf $G$ die kovariante Ableit
 	&=
 	\Psi_1\big(
 		g\,,\  
-		\Dt Y^\mathfrak{g}|_{g}\cdot X|_g
+		\Dt Y^\fg|_{g}\cdot X|_g
 	\big)
 	\ ,
 \end{align*}
@@ -4376,11 +4447,11 @@ Da das Geschwindigkeitsfeld längs einer Geodätischen parallel ist, entspricht 
 Dies zeigt den Kern der zweiten Aussage.
 Die geodätische Vollständigkeit folgt somit aus Satz~\ref{th:PhiGlobal}.
 
-Die verbleibenden Aussagen zu Torsion und Krümmung ergeben sich unmittelbar aus den Sätzen \ref{th:lieTorsion} und \ref{th:lieCurvature} durch Einsetzen von $\kappa=0$.
+Die verbleibenden Aussagen zu Torsion und Krümmung ergeben sich unmittelbar aus den Sätzen~\ref{th:lieTorsion} und \ref{th:lieCurvature} durch Einsetzen von $\kappa=0$.
 \end{proof}
 
 \begin{example}[Propagation des Lagefehlers mit $\nabla^+$]
-Wir kehren in diesem und den folgenden Beispielen zurück zur Geometrie der Lageschätzung in der Navigation und erweitern die Betrachtungen aus Beispiel \ref{ex:attitude_error} im Lichte des $\nabla^+$-Zusammenhangs.
+Wir kehren in diesem und den folgenden Beispielen zurück zur Geometrie der Lageschätzung in der Navigation und erweitern die Betrachtungen aus Beispiel~\ref{ex:attitude_error} im Lichte des $\nabla^+$-Zusammenhangs.
 Wir nehmen wieder an, dass das raumfeste System nicht rotiert und die körperfest gemessene Winkelgeschwindigkeit somit unmittelbar auf die Änderung der Lage schließen lässt.
 
 Es liege zu einem Zeitpunkt $t$ die Lageschätzung $\hat{C}(t)\in\SO(3)$ vor, die von der wahren Lage $C(t)$ durch einen Schätzfehler abweicht.
@@ -4464,7 +4535,7 @@ Diese sei durch eine erwartungs\-wert\-freie Zufallsvariable $B$ mit Werten in $
 In diesem Beispiel betrachten wir $B$ als neben $A$ weiteren Vektor im Fehlerraum, der jedoch nicht in den Schätzwert übertragen werden kann (da sein Wert eben einer Wahrschein\-lichkeits\-verteilung unterliegt).
 
 Die wahre Lage ist mit dem Schätzwert durch $C=\expM(A+B)\,\hat{C}$ verknüpft.
-Nach Satz \ref{th:CBH} gilt
+Nach Satz~\ref{th:CBH} gilt
 \begin{align*}
 	C=\expM\big(
 		B 
@@ -4509,7 +4580,7 @@ Das \mydef{Faserprodukt} $J \times_\gamma\Tt G$ ist (mengentheoretisch) definier
 	\big\}
 	\ ,
 \end{align*}
-worin $\xi_g\in\Tt_g G$ mit einem am Gruppenelement $g$ angehefteten Tangential\-vektor bezeichnet, den die Bündelprojektion $\pi$ auf den Basispunkt $g$ abbildet.
+worin $\xi_g\in\Tt_g G$ einen am Gruppenelement $g$ angehefteten Tangential\-vektor bezeichnet, den die Bündelprojektion $\pi$ auf den Basispunkt $g$ abbildet.
 
 Mit $\pi_J$ bezeichnen wir die in $J\times \Tt G$ durch $(t,\xi_g)\mapsto t$ definierte (Bündel-)Projektion,
 mit $\pi_{\Tt G}$ durch $(t,\xi_g)\mapsto\xi_g$ definierte Projektion auf $\Tt G$.
@@ -4528,7 +4599,7 @@ Dies führt zum Faserprodukt
 \end{align*}
 mit der Bündelprojektion $\pi_J^\fg$, die auf $J\times G\times\fg$ durch $(t,g,\xi)\mapsto t$ erklärt ist.
 
-Die (zu $J$ diffeomorphe) Basismannigfaltigkeit des trivialen Vektorbündels $J \times_\gamma(G\times\fg)$ fassen wir als Untermannigfaltigkeit von $J\times G$ als das Bild des Graphen $t\mapsto(t,\gamma(t))$ der Kurve $\gamma$ auf.
+Die (zu $J$ diffeomorphe) Basismannigfaltigkeit des trivialen Vektorbündels $J \times_\gamma(G\times\fg)$ nennen wir $J \times_\gamma G$ und fassen sie als Untermannigfaltigkeit von $J\times G$ als das Bild des Graphen $t\mapsto(t,\gamma(t))$ der Kurve $\gamma$ auf.
 Sei $(t,\gamma(t))\in J \times_\gamma G$.
 Den Tangentialraum $\Tt_{(t,\gamma(t))}(J \times_\gamma G)$ können wir in der Form 
 \begin{align*}
@@ -4545,7 +4616,7 @@ als Unterraum von $\Tt_tJ\times\Tt_{\gamma(t)}G=\mathbb{R}\times\Tt_{\gamma(t)}G
 Sei $\tilde{Y}$ ein Vektorfeld längs $\gamma$ mit zugeordneter Trivialisierung $\tilde{Y}^\fg$.
 Das folgende, nach Konstruktion kommutative Diagramm zeigt, wie 
 aus $\tilde{Y}$ ein Schnitt im Vektorbündel $J\times_\gamma\Tt G$ über der Basis $J$ gewonnen wird.\footnote{
-	Ein \mydef{Schnitt} bezeichnet in einem Vektorbündel eine Abbildung, die Basispunkte auf an ihnen angeheftete Vektoren abbildet.
+	Ein \mydef{Schnitt} bezeichnet in einem Vektorbündel --- wie in einem Tangentialbündel --- eine Abbildung, die Basispunkte auf an ihnen angeheftete Vektoren abbildet.
 	Die Komposition eines Schnitts und der folgenden Bündelprojektion ist demnach die Identität auf der Basismannigfaltigkeit.
 }
 \begin{center}
@@ -4691,7 +4762,7 @@ Im weiteren Verlauf interessieren wir uns nur für jene Zusammenhänge, deren Ko
 \end{align*}
 mit dem linearen Operator $\alpha|_t$ auf $\fg$ und der $\fg$-wertigen Bilinearform $\kappa|_t$ auf $\fg$.
 \begin{proposition}
-Sei $\tilde{Y}$ ein Vektorfeld längs der Kurve $\gamma:J\rightarrow G$ mit Trivialisierung.
+Sei $\tilde{Y}$ ein Vektorfeld längs der Kurve $\gamma:J\rightarrow G$ mit Trivialisierung $\tilde{Y}^\fg$.
 Durch
 \begin{align*}
 	\Psi_1\big(
@@ -4780,7 +4851,7 @@ d.~h. wenn $\tilde{Y}(t)$ bezüglich $\nabla^+_{-\ad(\nu)-\delta(X^D)}$ parallel
 Darin bezeichnet $\delta(X^D)$ die zu $X^D$ nach Definition~\ref{def:derivationXD} zugehörige Derivation.
 \end{theorem}
 Der Paralleltransport bezüglich $\nabla^+_{-\ad(\nu)-\delta(X^D)}$ ist im Kontext von Schätzfehlern auf Lie-Gruppen als \mydef{log-lineare Fehlerpropagation} \cite{BarrauBonnabel2014} bekannt.
-Dieser Transport von Tangentialvektoren ist unabhängig von der Kurve $\gamma(t)$ und ausschließlich durch den Vektor $\nu\in\fg$ und die Derivation~$\delta(X^D)$ bestimmt.
+Dieser Transport von Tangentialvektoren ist unabhängig von der Kurve $\gamma(t)$, ausschließlich durch den Vektor $\nu\in\fg$ und die Derivation~$\delta(X^D)$ bestimmt und erfüllt \emph{exakt} eine lineare Differenzialgleichung.
 Wir notieren, dass \emph{obiger Satz genauso für zeitabhängige Vektorfelder $X$ gilt.}
 Der folgende Beweis nutzt nämlich nur die Momentan\-werte von $X$.
 
@@ -4928,19 +4999,25 @@ wobei wir wie zuvor Fehlervektoren vermöge der Isomorphie $[-]_\times:(\mathbb{
 Für die zeitliche Propagation des Lagefehlers fassen wir diesen als Vektorfeld $\tilde{y}(t)$ längs der Kurve $t\mapsto\hat{C}(t)$ auf.
 Nach Satz~\ref{th:logLinearError} erfüllt $\tilde{y}(t)$ die Differenzialgleichung
 \begin{align*}
+	\frac{\dt}{\dt t}[\tilde{y}]_\times
+	- \ad(-\Omega_{\inert\nav})\cdot[\tilde{y}]_\times
+	&= 0
+\end{align*}
+bzw.
+\begin{align*}
 	\dot{\tilde{y}}
 	&=
-	\omega_{\inert\nav}\times\tilde{y}
+	-\omega_{\inert\nav}\times\tilde{y}
 	\ ,
 \end{align*}
 wobei $\omega_{\inert\nav}\in\mathbb{R}^3$ durch $[\omega_{\inert\nav}]_\times=\Omega_{\inert\nav}$ definiert ist.
 
 \emph{Die Fehlerpropagation für Lageschätzungen bezüglich mit Winkelgeschwindigkeit $\Omega_{\inert\nav}$ rotierender raumfester Systeme wird exakt durch den Zusammenhang $\nabla^+_{\ad(\Omega_{\inert\nav})}$ beschrieben.
-Insbesondere erfüllt die Fehlerpropagation damit eine lineare Diffenzialgleichung.}
+Insbesondere ist die Fehlerpropagation durch eine lineare Differenzialgleichung bestimmt, deren Dynamik vollständig durch $\Omega_{\inert\nav}$ bestimmt und unabhängig von $C(t)$ oder $\hat{C}(t)$ ist.}
 
 \end{example}
 
-\newpage
+\cleardoublepage
 \section{Lie-Gruppen als riemannsche Mannigfaltigkeiten}
 \label{sec:lieRiemann}
 
@@ -4951,12 +5028,12 @@ Insbesondere erfüllt die Fehlerpropagation damit eine lineare Diffenzialgleichu
 \subsection{Cartan-Schouten-Zusammenhänge}
 
 
-\newpage
+\cleardoublepage
 \section{Anwendung in der Navigation}
 
 
 
-\newpage
+\cleardoublepage
 \begin{thebibliography}{9}
 
 %\bibitem{Gallot2005}
