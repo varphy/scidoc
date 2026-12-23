@@ -362,6 +362,7 @@ um $\Psi_1$ als Diffeomorphismus erkennbar zu halten.
 \end{example}
 
 \begin{example}
+\label{ex:Psi1OnGL}
 Als offene Untermannigfaltigkeit des $\mathbb{R}^{n\times n}$ besitzt $\GL(n)$ die gleichen Tangentialräume wie $\mathbb{R}^{n\times n}$, d.~h. $\Tt_C\GL(n)=\Tt_C(\mathbb{R}^{n\times n})=\mathbb{R}^{n\times n}$ für $C\in\GL(n)$.
 Für den Tangentialraum an der Einheitsmatrix setzen wir insbesondere 
 \begin{align*}
@@ -1159,7 +1160,7 @@ Wir bezeichnen für eine (quadratische) Matrix $A$ mit
 \begin{align*}
 	\expM
 \end{align*}
-die durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte Matrixexponentialfunktion.
+die durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte \mydef{Matrix\-exponentialfunktion}.
 Mittels dieser sei auf $\GL(n)$ bzw. $\SO(n)$ die Kurve
 \begin{align*}
 	C(t)=\expM(tA)
@@ -1208,7 +1209,7 @@ Die Aussage zur Linksinvarianz wird analog gezeigt.
 
 \begin{corollary}
 \label{th:XRXL}
-Die Lie-Klammer aus einem rechts\-invarianten~$X^R$ und einem links\-invarianten Vektorfeld~$X^L$ verschwindet,
+Die Lie-Klammer aus einem rechts\-invarianten Vektorfeld~$X^R$ und einem links\-invarianten Vektorfeld~$X^L$ verschwindet,
 \begin{align*}
 	[X^R, X^L] &= 0
 	\ .
@@ -1268,6 +1269,7 @@ Der obere Index $\fg$ soll die algebraische Lie-Klammer auf $\fg$ von der differ
 Im Kontext einer Lie-Gruppe~$G$ bezeichnen wir $\fg=\Tt_eG$ als \emph{die Lie-Algebra} schlechthin, sofern nichts anderes gesagt ist.
 
 \begin{example}
+\label{ex:liebracketGL}
 Seien $A_1, A_2\in\fgl(n)$ mit zugehörigen rechtsinvarianten Feldern $X_{A_i}|_C=A_iC$ für $i=1,2$.
 Ihre Lie-Klammer berechnen wir nach
 \begin{align*}
@@ -1380,7 +1382,19 @@ Aus
 folgt die Aussage mit Lemma~\ref{th:pushForwardLie}.
 \end{proof}
 
-Auf dem Niveau der Lie-Algebra $\mathfrak{gl}(\fg)$ zu $\mathrm{GL}(\fg)$ spielen ebenso jene Endomorphismen eine besondere Rolle, die mit der Lie-Algebrastruktur kompatibel sind.
+Sei $\Gamma:(-\varepsilon,\varepsilon)\rightarrow\Aut(\fg)$ ein Kurvenkeim mit $\Gamma(0)=I_\fg$, wobei $I_\fg$, die Identität auf $\fg$, das neutrale Element von $\Aut(\fg)\subset\GL(\fg)$ ist.
+Ableiten der im Vektorraum~$\fg$ formulierten Definitions\-gleichung 
+$\Gamma([\xi, \upsilon]^\fg)=[\Gamma(\xi)\,,\,\Gamma(\upsilon)]^\fg$ für $\Aut(\fg)$ an der Stelle $t=0$ gibt
+\begin{align*}
+	\dot{\Gamma}(0)\cdot
+	[\xi, \upsilon]^\fg
+	&=
+	[\dot{\Gamma}(0)\cdot\xi\,,\,\upsilon]^\fg
+	+
+	[\xi\,,\,\dot{\Gamma}(0)\cdot\upsilon]^\fg
+	\ .
+\end{align*}
+$\dot{\Gamma}(0)\in\fgl(\fg)$ ist also eine Derivation im Sinne der folgenden Definition.
 \begin{definition}
 \label{def:der}
 Ein Endomorphismus $\delta\in\mathfrak{gl}(\fg)$ heißt genau dann eine \mydef{Derivation} auf $\fg$, wenn für alle $\xi$, $\upsilon\in\fg$ gilt:
@@ -1401,9 +1415,9 @@ Den Vektorraum der Derivationen auf $\fg$ nennen wir $\der(\fg)$.
 Bezüglich der Lie-Klammer
 \begin{align*}
 	[\delta_1, \delta_2]^{\fgl(\fg)}
-	&= \delta_1\circ\delta_2 - \delta_2\circ\delta_1
+	&= \delta_1\cdot\delta_2 - \delta_2\cdot\delta_1
 \end{align*}
-ist $\der(\fg)$ eine Lie-Algebra, genauer eine Lie-Unteralgebra von $\fgl(\fg)$.
+ist $\der(\fg)$ eine Lie-Unteralgebra von $\fgl(\fg)$, vgl. Beispiel~\ref{ex:liebracketGL}.
 \end{proposition}
 \begin{proof}
 Der Kommutator $[\delta_1, \delta_2]^{\fgl(\fg)}$ erfüllt wie Matrixkommutatoren die Jacobi-Identität.
@@ -1436,7 +1450,75 @@ Die zu zeigende Gleichheit
 \end{align*}
 folgt durch analoge Auswertung und Subtraktion von $(\delta_2\circ\delta_1)\cdot[\xi, \upsilon]^\fg$.
 \end{proof}
+Sei $\delta\in\der(\fg)\subset\fgl(\fg)$ eine Derivation auf $\fg$.
+Nach Beispiel~\ref{ex:flowSOn} können wir den (lokalen) Fluss ihres zugehörigen rechtsinvarianten Vektorfeldes $D_\delta:\Gamma\rightarrow \delta\cdot\Gamma$ auf $\GL(\fg)$, vgl. Beispiel~\ref{ex:Psi1OnGL}, durch
+\begin{align*}
+	\Phi_{D_\delta}(t; \Gamma)
+	&=
+	\expO(t\,\delta)\cdot\Gamma
+\end{align*}
+angeben.
+Dabei ist $\expO:\fgl(\fg)\rightarrow\GL(\fg)$ die ``gewöhnliche'', durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte \mydef{Operator\-exponential\-funktion} auf $\fgl(\fg)$.
+Nach Auszeichnen einer Basis auf $\fg$ kann $\expO$ über die Matrix\-exponential\-funktion $\expM$ ausgewertet werden.
 
+\begin{proposition}
+Sei $\Gamma\in\Aut(\fg)$.
+Der Fluss $\Phi_{D_\delta}(t; \Gamma)=\expO(t\,\delta)\cdot\Gamma$ liegt vollständig in $\Aut(\fg)$.
+\end{proposition}
+\begin{proof}
+Seien $\xi$, $\upsilon\in\fg$.
+Wir betrachten die Abbildung
+\begin{align*}
+	\Psi(t)
+	&= 
+	\Gamma^{-1}\cdot\expO(-t\,\delta)
+	\cdot\big[
+		\expO(t\,\delta)\cdot\Gamma\cdot\xi
+		\,,\,
+		\expO(t\,\delta)\cdot\Gamma\cdot\upsilon
+	\big]^\fg
+\end{align*}
+und haben $\Psi(t)=[\xi,\upsilon]^\fg$ zu zeigen.
+
+Da nach Voraussetzung $\Gamma\in\Aut(\fg)$ ist, finden wir $\Psi(0)=[\xi,\upsilon]^\fg$.
+Dass $\Psi$ überdies konstant ist, folgt aus
+\begin{align*}
+	\expO(t\,\delta)\cdot\Gamma\cdot\dot{\Psi}(t)
+	&=
+	-\delta
+	\cdot\big[
+		\expO(t\,\delta)\cdot\Gamma\cdot\xi
+		\,,\,
+		\expO(t\,\delta)\cdot\Gamma\cdot\upsilon
+	\big]^\fg
+	\nonumber\\
+	&\quad+
+	\big[
+		\delta\cdot\expO(t\,\delta)\cdot\Gamma\cdot\xi
+		\,,\,
+		\expO(t\,\delta)\cdot\Gamma\cdot\upsilon
+	\big]^\fg
+	\nonumber\\
+	&\quad+	
+	\big[
+		\expO(t\,\delta)\cdot\Gamma\cdot\xi
+		\,,\,
+		\delta\cdot\expO(t\,\delta)\cdot\Gamma\cdot\upsilon
+	\big]^\fg
+	\ .
+\end{align*}
+Die rechte Seite verschwindet, weil $\delta$ nach Voraussetzung eine Derivation ist.
+\end{proof}
+Ohne darauf näher einzugehen oder dies im Folgenden zu verwenden,
+notieren wir, dass $\Aut(\fg)$ als eine (topologisch) abgeschlossene Untergruppe von $\GL(\fg)$ eine Lie-Untergruppe von $\GL(\fg)$ ist.\footnote{
+	Siehe zum Beispiel \cite{StorchWiebe2005}.
+}
+In der Tat impliziert die Definitions\-gleichung von $\Aut(\fg)$, 
+dass $\Aut(\fg)$ Urbild von $\{0\}\subset\fgl(\fg)$ einer Polynomfunktion ist.
+Die Lie-Algebra zu $\Aut(\fg)$ ist nach den gezeigten Sätzen gleich der Algebra $\der(\fg)$ der Derivationen auf $\fg$.
+
+Kehren wir zurück zu den durch $\Ad$ definierten Automorphismen auf $\fg$.
+Auf der Ebene der Lie-Algebra induziert $\Ad$ Derivationen, die wir mit $\ad$ bezeichnen.
 \begin{theorem}
 \label{th:ad}
 Die am neutralen Element $e$ ausgewertete Ableitung der adjungierten Darstellung,
@@ -2012,22 +2094,19 @@ Das Diagramm
 \fg \arrow{d}{\exp} \arrow{r}{\ad}
 &\der(\fg) \arrow{d}{\expO}\\
 G \arrow{r}{\Ad}
-& \mathrm{GL}(\fg)
+& \mathrm{Aut}(\fg)
 \end{tikzcd}
 \end{center}
-illustriert zwei Kompositionen für eine Abbildung $\fg\rightarrow\mathrm{GL}(\fg)$.
-Dabei ist $\expO:\der(\fg)\rightarrow\mathrm{GL}(\fg)$ die ``gewöhnliche'', durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte Operator\-exponential\-funktion auf $\der(\fg)$.
+illustriert zwei Kompositionen für eine Abbildung $\fg\rightarrow\mathrm{Aut}(\fg)\subset\GL(\fg)$.
 
 \begin{theorem}
 \label{th:AdExp}
 Bezugnehmend auf das vorstehende Diagramm gilt
 \begin{align*}
-	\Ad\circ\exp &= \expO\circ\ad
+	\Ad\circ\exp &= \expO\circ\,\ad
 	\ ,
 \end{align*}
 so dass das Diagramm kommutativ ist.
-
-Insbesondere bildet $\expO$ den Derivationen\-raum~$\der(\fg)$ auf $\Aut(\fg)$ ab.
 \end{theorem}
 
 \begin{example}
