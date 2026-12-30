@@ -106,11 +106,14 @@
 
 \newcommand{\GL}{\mathrm{GL}}
 \newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SE}{\mathrm{SE}}
 \newcommand{\fso}{\mathfrak{so}}
+\newcommand{\fse}{\mathfrak{se}}
 \newcommand{\fgl}{\mathfrak{gl}}
 \newcommand{\fg}{\mathfrak{g}}
 \newcommand{\Aut}{\mathrm{Aut}}
 \newcommand{\der}{\mathfrak{der}}
+\newcommand{\g}{\mathrm{g}}
 
 \newcommand{\Tr}{\mathrm{Sp}}
 \newcommand{\expM}{\exp_\mathsf{M}}
@@ -935,7 +938,12 @@ Im Folgenden verwenden wir für beide die gemeinsame Bezeichnung~$[-,-]$.
 Mit der Lie-Klammer bzw. dem Lie-Produkt wird der Vektorraum der Vektorfelder auf $M$ zu einer (unendlichdimensionalen) Lie-Algebra.
 \begin{definition}
 \label{def:lieAlgebra}
-Eine \mydef{Lie-Algebra} ist ein Vektorraum $V$, auf dem eine bilineare Abbildung $\ell:V\times V\rightarrow V$ erklärt ist, die der \mydef{Jacobi-Identität}
+Eine \mydef{Lie-Algebra} ist ein Vektorraum $V$, auf dem eine bilineare Abbildung $\ell:V\times V\rightarrow V$ erklärt ist, die alternierend ist,
+\begin{align*}
+	\ell(u,\,u)
+	&= 0
+\end{align*}
+für alle $u\in V$ , und die der \mydef{Jacobi-Identität}
 \begin{align*}
 	\ell(u,\,\ell(v,w))
 	+ \ell(v,\,\ell(w,u))
@@ -1397,15 +1405,15 @@ $\Gamma([\xi, \upsilon]^\fg)=[\Gamma(\xi)\,,\,\Gamma(\upsilon)]^\fg$ für $\Aut(
 $\dot{\Gamma}(0)\in\fgl(\fg)$ ist also eine Derivation im Sinne der folgenden Definition.
 \begin{definition}
 \label{def:der}
-Ein Endomorphismus $\delta\in\mathfrak{gl}(\fg)$ heißt genau dann eine \mydef{Derivation} auf $\fg$, wenn für alle $\xi$, $\upsilon\in\fg$ gilt:
+Ein Endomorphismus $\partial\in\mathfrak{gl}(\fg)$ heißt genau dann eine \mydef{Derivation} auf $\fg$, wenn für alle $\xi$, $\upsilon\in\fg$ gilt:
 \begin{align*}
-	\delta
+	\partial
 	\cdot
 	[\xi, \upsilon]^\fg
 	&=
-	[\delta\cdot\xi, \upsilon]^\fg
+	[\partial\cdot\xi, \upsilon]^\fg
 	+
-	[\xi, \delta\cdot\upsilon]^\fg
+	[\xi, \partial\cdot\upsilon]^\fg
 	\ .
 \end{align*}
 Den Vektorraum der Derivationen auf $\fg$ nennen wir $\der(\fg)$.
@@ -1414,48 +1422,48 @@ Den Vektorraum der Derivationen auf $\fg$ nennen wir $\der(\fg)$.
 \begin{proposition}
 Bezüglich der Lie-Klammer
 \begin{align*}
-	[\delta_1, \delta_2]^{\fgl(\fg)}
-	&= \delta_1\cdot\delta_2 - \delta_2\cdot\delta_1
+	[\partial_1, \partial_2]^{\fgl(\fg)}
+	&= \partial_1\cdot\partial_2 - \partial_2\cdot\partial_1
 \end{align*}
 ist $\der(\fg)$ eine Lie-Unteralgebra von $\fgl(\fg)$, vgl. Beispiel~\ref{ex:liebracketGL}.
 \end{proposition}
 \begin{proof}
-Der Kommutator $[\delta_1, \delta_2]^{\fgl(\fg)}$ erfüllt wie Matrixkommutatoren die Jacobi-Identität.
-Es genügt also zu zeigen, dass auch $[\delta_1, \delta_2]^{\fgl(\fg)}$ eine Derivation ist.
+Der Kommutator $[\partial_1, \partial_2]^{\fgl(\fg)}$ erfüllt wie Matrixkommutatoren die Jacobi-Identität.
+Es genügt also zu zeigen, dass auch $[\partial_1, \partial_2]^{\fgl(\fg)}$ eine Derivation ist.
 Durch Einsetzen finden wir
 \begin{align*}
-	(\delta_1\circ\delta_2)
+	(\partial_1\cdot\partial_2)
 	\cdot
 	[\xi, \upsilon]^\fg
 	&=
-	[(\delta_1\circ\delta_2)\cdot\xi, \upsilon]^\fg
+	[(\partial_1\cdot\partial_2)\cdot\xi, \upsilon]^\fg
 	+
-	[\delta_2\cdot\xi, \delta_1\cdot\upsilon]^\fg
+	[\partial_2\cdot\xi, \partial_1\cdot\upsilon]^\fg
 	+
-	[\delta_1\cdot\xi, \delta_2\cdot\upsilon]^\fg
+	[\partial_1\cdot\xi, \partial_2\cdot\upsilon]^\fg
 	+
-	[\xi, (\delta_1\circ\delta_2)\cdot\upsilon]^\fg
+	[\xi, (\partial_1\cdot\partial_2)\cdot\upsilon]^\fg
 	\ .
 \end{align*}
 Die zu zeigende Gleichheit
 \begin{align*}
-	[\delta_1, \delta_2]^{\fgl(\fg)}
+	[\partial_1, \partial_2]^{\fgl(\fg)}
 	\cdot
 	[\xi, \upsilon]^\fg
 	&=
-	[[\delta_1, \delta_2]^{\fgl(\fg)}\cdot\xi, \upsilon]^\fg
+	[[\partial_1, \partial_2]^{\fgl(\fg)}\cdot\xi, \upsilon]^\fg
 	+
-	[\xi, [\delta_1, \delta_2]^{\fgl(\fg)}\cdot\upsilon]^\fg
+	[\xi, [\partial_1, \partial_2]^{\fgl(\fg)}\cdot\upsilon]^\fg
 	\ .
 \end{align*}
-folgt durch analoge Auswertung und Subtraktion von $(\delta_2\circ\delta_1)\cdot[\xi, \upsilon]^\fg$.
+folgt durch analoge Auswertung und Subtraktion von $(\partial_2\cdot\partial_1)\cdot[\xi, \upsilon]^\fg$.
 \end{proof}
 Sei $\delta\in\der(\fg)\subset\fgl(\fg)$ eine Derivation auf $\fg$.
-Nach Beispiel~\ref{ex:flowSOn} können wir den (lokalen) Fluss ihres zugehörigen rechtsinvarianten Vektorfeldes $D_\delta:\Gamma\rightarrow \delta\cdot\Gamma$ auf $\GL(\fg)$, vgl. Beispiel~\ref{ex:Psi1OnGL}, durch
+Nach Beispiel~\ref{ex:flowSOn} können wir den (lokalen) Fluss ihres zugehörigen rechtsinvarianten Vektorfeldes $X^\partial:\Gamma\mapsto \partial\cdot\Gamma$ auf $\GL(\fg)$, vgl. Beispiel~\ref{ex:Psi1OnGL}, durch
 \begin{align*}
-	\Phi_{D_\delta}(t; \Gamma)
+	\Phi_{X^\partial}(t; \Gamma)
 	&=
-	\expO(t\,\delta)\cdot\Gamma
+	\expO(t\,\partial)\cdot\Gamma
 \end{align*}
 angeben.
 Dabei ist $\expO:\fgl(\fg)\rightarrow\GL(\fg)$ die ``gewöhnliche'', durch die Potenzreihe von $x\mapsto\mathrm{e}^x$ definierte \mydef{Operator\-exponential\-funktion} auf $\fgl(\fg)$.
@@ -1463,7 +1471,7 @@ Nach Auszeichnen einer Basis auf $\fg$ kann $\expO$ über die Matrix\-exponentia
 
 \begin{proposition}
 Sei $\Gamma\in\Aut(\fg)$.
-Der Fluss $\Phi_{D_\delta}(t; \Gamma)=\expO(t\,\delta)\cdot\Gamma$ liegt vollständig in $\Aut(\fg)$.
+Der Fluss $\Phi_{X^\partial}(t; \Gamma)=\expO(t\,\partial)\cdot\Gamma$ liegt vollständig in $\Aut(\fg)$.
 \end{proposition}
 \begin{proof}
 Seien $\xi$, $\upsilon\in\fg$.
@@ -1471,11 +1479,11 @@ Wir betrachten die Abbildung
 \begin{align*}
 	\Psi(t)
 	&= 
-	\Gamma^{-1}\cdot\expO(-t\,\delta)
+	\Gamma^{-1}\cdot\expO(-t\,\partial)
 	\cdot\big[
-		\expO(t\,\delta)\cdot\Gamma\cdot\xi
+		\expO(t\,\partial)\cdot\Gamma\cdot\xi
 		\,,\,
-		\expO(t\,\delta)\cdot\Gamma\cdot\upsilon
+		\expO(t\,\partial)\cdot\Gamma\cdot\upsilon
 	\big]^\fg
 \end{align*}
 und haben $\Psi(t)=[\xi,\upsilon]^\fg$ zu zeigen.
@@ -1483,38 +1491,38 @@ und haben $\Psi(t)=[\xi,\upsilon]^\fg$ zu zeigen.
 Da nach Voraussetzung $\Gamma\in\Aut(\fg)$ ist, finden wir $\Psi(0)=[\xi,\upsilon]^\fg$.
 Dass $\Psi$ überdies konstant ist, folgt aus
 \begin{align*}
-	\expO(t\,\delta)\cdot\Gamma\cdot\dot{\Psi}(t)
+	\expO(t\,\partial)\cdot\Gamma\cdot\dot{\Psi}(t)
 	&=
-	-\delta
+	-\partial
 	\cdot\big[
-		\expO(t\,\delta)\cdot\Gamma\cdot\xi
+		\expO(t\,\partial)\cdot\Gamma\cdot\xi
 		\,,\,
-		\expO(t\,\delta)\cdot\Gamma\cdot\upsilon
+		\expO(t\,\partial)\cdot\Gamma\cdot\upsilon
 	\big]^\fg
 	\nonumber\\
 	&\quad+
 	\big[
-		\delta\cdot\expO(t\,\delta)\cdot\Gamma\cdot\xi
+		\partial\cdot\expO(t\,\partial)\cdot\Gamma\cdot\xi
 		\,,\,
-		\expO(t\,\delta)\cdot\Gamma\cdot\upsilon
+		\expO(t\,\partial)\cdot\Gamma\cdot\upsilon
 	\big]^\fg
 	\nonumber\\
 	&\quad+	
 	\big[
-		\expO(t\,\delta)\cdot\Gamma\cdot\xi
+		\expO(t\,\partial)\cdot\Gamma\cdot\xi
 		\,,\,
-		\delta\cdot\expO(t\,\delta)\cdot\Gamma\cdot\upsilon
+		\partial\cdot\expO(t\,\partial)\cdot\Gamma\cdot\upsilon
 	\big]^\fg
 	\ .
 \end{align*}
-Die rechte Seite verschwindet, weil $\delta$ nach Voraussetzung eine Derivation ist.
+Die rechte Seite verschwindet, weil $\partial$ nach Voraussetzung eine Derivation ist.
 \end{proof}
 Ohne darauf näher einzugehen oder dies im Folgenden zu verwenden,
 notieren wir, dass $\Aut(\fg)$ als eine (topologisch) abgeschlossene Untergruppe von $\GL(\fg)$ eine Lie-Untergruppe von $\GL(\fg)$ ist.\footnote{
-	Siehe zum Beispiel \cite{StorchWiebe2005}.
+	Für einen Beweis siehe zum Beispiel \cite{StorchWiebe2005}.
 }
-In der Tat impliziert die Definitions\-gleichung von $\Aut(\fg)$, 
-dass $\Aut(\fg)$ Urbild von $\{0\}\subset\fgl(\fg)$ einer Polynomfunktion ist.
+In der Tat impliziert die polynomielle Definitions\-gleichung für $\Aut(\fg)$, deren linke und rechte Seite Werte in $\mathrm{Hom}(\fg\wedge\fg,\fg)$ annehmen, 
+dass $\Aut(\fg)$ als stetiges Urbild von $\{0\}\subset\mathrm{Hom}(\fg\wedge\fg,\fg)$ abgeschlossen ist.
 Die Lie-Algebra zu $\Aut(\fg)$ ist nach den gezeigten Sätzen gleich der Algebra $\der(\fg)$ der Derivationen auf $\fg$.
 
 Kehren wir zurück zu den durch $\Ad$ definierten Automorphismen auf $\fg$.
@@ -1585,8 +1593,10 @@ Dass $\ad(\xi)$ eine Derivation ist, folgt mit der Jacobi-Identität auf $\fg$
 wobei $\upsilon_1,\upsilon_2\in\fg$.
 \end{proof}
 
+\subsubsection{Infinitesimale Automorphismen}
+
 Im Allgemeinen ist nicht jede Derivation auf $\fg$ in der Form $\ad(\xi)$ für ein $\xi\in\fg$ darstellbar.
-Wir betrachten dazu folgende ``infinitesimale Verallgemeinerung'' der Konjugation.
+Für eine Verallgemeinerung betrachten wir dazu folgende ``infinitesimale Verallgemeinerung'' der Konjugation.
 \begin{definition}
 \label{def:infAut}
 Ein Vektorfeld $X^D$ heißt genau dann ein \mydef{infinitesimaler Automorphismus} auf $G$, wenn sein (lokaler) Fluss $\Phi_{X^D}(t;-):G\rightarrow G$ für jeden Zeitpunkt $t$ ein Lie-Gruppen\-automorphismus ist, wenn also für alle $g$, $h\in G$ gilt:
@@ -1705,9 +1715,9 @@ Den Zusatz $X^D|_e=0$ erhält man aus der ``Produktregel'' (zum Beispiel) für $
 \begin{definition}
 \label{def:derivationXD}
 Sei $X^D$ ein infinitesimaler Automorphismus auf $G$.
-Wir bezeichnen mit $\delta(X^D)$ die durch
+Wir bezeichnen mit $\partial(X^D)$ die durch
 \begin{align*}
-	\delta(X^D): 
+	\partial(X^D): 
 	\fg &\rightarrow\fg	
 	\nonumber\\
 	\xi &\mapsto [X^D, X_\xi]
@@ -1716,13 +1726,13 @@ Wir bezeichnen mit $\delta(X^D)$ die durch
 definierte $X^D$ zugehörige Derivation auf $\fg$.
 Darin bezeichnet $X_\xi$ das rechtsinvariante Vektorfeld mit $X_\xi|_e=\xi$.
 \end{definition}
-Dass $\delta(X^D)$ eine Derivation definiert, folgt unmittelbar aus der Jacobi-Identität für Vektorfelder.
-Ist $X^D$ von der Form $X^R-X^L$ wie in Satz~\ref{th:XRminusXL}, so nennen wir die zugehörige Derivation eine \mydef{äußere Derivation}, andernfalls sprechen wir von einer \mydef{inneren Derivation}.
+Dass $\partial(X^D)$ eine Derivation definiert, folgt unmittelbar aus der Jacobi-Identität für Vektorfelder.
+Ist $X^D$ von der Form $X^R-X^L$ wie in Satz~\ref{th:XRminusXL}, so nennen wir die zugehörige Derivation eine \mydef{innere Derivation}, andernfalls sprechen wir von einer \mydef{äußeren Derivation}.
 
 \begin{proposition}
 \label{th:derToXRminusXL}
 Seien $X^R$ ein rechtsinvariantes und $X^L$ ein linksinvariantes Vektorfeld mit $X^R|_e=X^L|_e=\zeta\in\fg$.
-Die durch $X^D=X^R-X^L$ definierte äußere Derivation ist $\delta(X^D)=\ad(\zeta)$.
+Die durch $X^D=X^R-X^L$ definierte innere Derivation ist $\partial(X^D)=\ad(\zeta)$.
 \end{proposition}
 \begin{proof}
 Mit Korollar~\ref{th:XRXL} ist $[X^D,X_\xi]=[X^R,X_\xi]$.
@@ -2126,7 +2136,7 @@ für $B=[b]_\times\in\fso(3)$ mit $b\in\mathbb{R}^3$.
 
 Andererseits ist
 \begin{align*}
-	(\exp\circ\ad)(A):
+	(\expO\circ\,\ad)(A):
 	B \mapsto
 	\expO(\ad(A))\cdot B
 	&= \expO([A,-]^{\fso(3)})(B)
@@ -2226,8 +2236,7 @@ Wir betrachten die Ableitung für um den Faktor $s$ skalierte Tangentialvektoren
 	\frac{\dt}{\dt t}
 		\exp(s\xi + st\upsilon)
 	\Big|_{t=0}
-	\nonumber\\
-	&=
+	=
 	\frac{\dt}{\dt t}
 		\exp(s\xi + st\upsilon)
 		\exp(-s\xi)
@@ -2268,7 +2277,7 @@ sowie für die $\fg$-wertige Abbildung $\dot{h}_{\xi, \upsilon}(0, s)$, dass
 \end{align*}
 Die explizite Berechnung von $\dot{h}_{\xi, \upsilon}(0, s)$ erfolgt über die Ableitung nach $s$, beginnend mit der Produktregel (für $\Tt\,\mathrm{mult}$),
 \begin{align*}
-	\frac{\partial}{\partial s}
+	\frac{\dt}{\dt s}
 	\dot{h}_{\xi, \upsilon}(0, s)	
 	&=
 	\frac{\dt}{\dt t}	
@@ -2276,13 +2285,13 @@ Die explizite Berechnung von $\dot{h}_{\xi, \upsilon}(0, s)$ erfolgt über die A
 		\Tt R_{\exp(-s\xi)}
 		|_{\exp(s\xi + st\upsilon)}
 		\cdot	
-		\frac{\partial}{\partial s}\exp(s\xi + st\upsilon)
+		\frac{\dt}{\dt s}\exp(s\xi + st\upsilon)
 	\nonumber\\
 	&\qquad\qquad+
 		\Tt L_{\exp(s\xi + st\upsilon)}
 		|_{\exp(-s\xi)}		
 		\cdot			
-		\frac{\partial}{\partial s}
+		\frac{\dt}{\dt s}
 		\exp(-s\xi)
 	\Big)	
 	\Big|_{t=0}
@@ -2316,8 +2325,7 @@ Die explizite Berechnung von $\dot{h}_{\xi, \upsilon}(0, s)$ erfolgt über die A
 		|_e
 		\cdot
 		(\xi + t\upsilon)
-	\nonumber\\
-	&\qquad\qquad-
+	-
 		\Tt L_{h_{\xi, \upsilon}(t, s)}
 		|_{e}	
 		\cdot
@@ -2353,7 +2361,7 @@ und
 \end{align*}
 (siehe Satz~\ref{th:AdExp}) erhalten wir 
 \begin{align*}
-	\frac{\partial}{\partial s}
+	\frac{\dt}{\dt s}
 	\dot{h}_{\xi, \upsilon}(0, s)	
 	&=
 	\upsilon +
@@ -2409,7 +2417,7 @@ sowie $\Tt L_{h_{\xi, \upsilon}(0, s)^{-1}}|_{h_{\xi, \upsilon}(0, s)}=\mathrm{i
 \end{align*}
 Zusammengefasst erhalten wir
 \begin{align*}
-	\frac{\partial}{\partial s}
+	\frac{\dt}{\dt s}
 	\dot{h}_{\xi, \upsilon}(0, s)
 	&=
 	\ad(-\dot{h}_{\xi, \upsilon}(0, s))\cdot\xi + \upsilon
@@ -2422,7 +2430,7 @@ Mit dem Anfangswert $\dot{h}_{\xi, \upsilon}(0, 0)=0$ finden wir
 	\dot{h}_{\xi, \upsilon}(0, s)
 	&=
 	\int_0^s
-	\exp((s-s')\,\ad(\xi))\cdot{\upsilon}
+	\expO((s-s')\,\ad(\xi))\cdot{\upsilon}
 	\ \dt s'
 \end{align*}
 und mit $\dot{h}_{\xi, \upsilon}(0, 1)=\Dt\exp|_{\xi}\cdot\upsilon$ schließlich die zu zeigende Formel für $\Dt\exp$.
@@ -2493,9 +2501,9 @@ für die rechte Seite erhalten wir mit Satz~\ref{th:DExp}
 	E(\ad(\zeta))\cdot\dot{\zeta}
 	\ .
 \end{align*}
-Mit $\Ad\circ\exp=\exp\circ\ad$ erhalten wir die Gleichung
+Mit $\Ad\circ\exp=\expO\circ\ad$ erhalten wir die Gleichung
 \begin{align*}
-	\xi + \exp(t\,\ad(\xi))\cdot\upsilon
+	\xi + \expO(t\,\ad(\xi))\cdot\upsilon
 	&= E(\ad(\zeta))\cdot\dot{\zeta}
 	\ ,
 \end{align*}
@@ -2520,7 +2528,7 @@ Durch Koeffizientenvergleich erhalten wir die zu zeigenden Ausdrücke nacheinand
 Als weitere Anwendung von Satz~\ref{th:DExp} notieren wir folgendes Lemma für den Umgang mit infinitesimalen Automorphismen nach Definition~\ref{def:infAut} und ihren zugehörigen Derivationen nach Definition~\ref{def:derivationXD}.
 \begin{lemma}
 \label{th:deltaXDviaRexp}
-Sei $X^D$ ein infinitesimaler Automorphismus mit zugehöriger Derivation~$\delta(X^D)$.
+Sei $X^D$ ein infinitesimaler Automorphismus mit zugehöriger Derivation~$\partial(X^D)$.
 Sei ferner $\xi\in\fg$.
 Dann gilt
 \begin{align*}
@@ -2530,7 +2538,7 @@ Dann gilt
 	&=
 	E(\ad(\xi))
 	\cdot
-	\delta(X^D)
+	\partial(X^D)
 	\cdot\xi
 	\ .
 \end{align*}
@@ -2573,7 +2581,7 @@ womit mit $\Phi_{X^D}(t;e)=e$ folgt, dass
 	&=
 	\Tt\,\exp|_{\xi}
 	\cdot
-	\delta(X^D)\cdot\xi
+	\partial(X^D)\cdot\xi
 	\ .
 \end{align*}
 Einsetzen von $\Tt\,\exp|_{\xi}$ nach Satz~\ref{th:DExp} liefert die zu zeigende Aussage.
@@ -4270,7 +4278,7 @@ Hat auf einer Lie-Gruppe $G$ der Zusammenhang $\nabla$ mit Konnektor $\kappa$ di
 \end{corollary}
 
 Den mittels $\kappa-T^\fg/2$ gewonnenen Zusammenhang nennen wir die \mydef{Symmetrisierung} des Zusammenhangs $\nabla$.
-Es gilt zu diesem Korollar in gewissem Sinne eine hier ohne Beweis genannte Umkehrung:
+Es gilt zu diesem Korollar in gewissem Sinne eine hier ohne Beweis\footnote{Siehe dazu zum Beispiel \cite{StorchWiebe2005}.} genannte Umkehrung:
 \emph{Besitzen zwei Zusammenhänge die gleichen Geodätischen, so stimmen ihre Symmetrisierungen überein}.
 
 \subsubsection{Krümmung}
@@ -4634,7 +4642,9 @@ Durch den Übertrag von $A$ auf den Schätzwert erfährt also der verbleibende (
 \end{example}
 
 \emph{Zusammengefasst stellt der Cartan-Schouten-Zusammenhang $\nabla^+$ hinsichtlich Paralleltransport, Geodätischer, Torsion und Krümmung(sfreiheit) eine geeignete Geometrie für die Lageschätzung in der Navigation relativ zu einem nichtrotierenden raumfesten System bereit.}
+
 In Abschnitt~\ref{sec:lieRiemann} betrachten wir die Kompatibilität von $\nabla^+$ mit der natürlichen Riemannschen Metrik auf der Lagemannigfaltigkeit $\SO(3)$.
+Für die Definition des Lagefehlers (über die liesche Exponentialabbildung $\exp$) und dessen Propagation ist eine solche Metrik hingegen nicht nötig.
 
 \subsection{Lineare Zusammenhänge längs einer Kurve}
 \label{ssec:nablaCurve}
@@ -4870,11 +4880,11 @@ Wie im Folgenden gezeigt, gibt es unter diesen solche mit sinnvollem physikalisc
 
 Unter den möglichen linearen Zusammenhängen auf dem Vektorbündel $J\times_\gamma\Tt G$ interessieren uns im weiteren Verlauf nur noch solche, deren geschwindigkeits\-unabhängiger Konnektor $\alpha$ eine Derivation auf $\fg$ definiert.
 \begin{definition}
-Sei $\nabla$ ein affiner Zusammenhang auf $G$ und sei $\delta\in\der(\fg)$ eine Derivation auf $\fg$.
-Wir bezeichnen mit $\nabla_\delta$ den linearen Zusammenhang auf dem Faserprodukt $J\times_\gamma\Tt G$,
+Sei $\nabla$ ein affiner Zusammenhang auf $G$ und sei $\partial\in\der(\fg)$ eine Derivation auf $\fg$.
+Wir bezeichnen mit $\nabla_\partial$ den linearen Zusammenhang auf dem Faserprodukt $J\times_\gamma\Tt G$,
 dessen kovariante Zeitableitung durch
 \begin{align*}
-	\frac{\nabla_{\delta}}{\dt t}
+	\frac{\nabla_{\partial}}{\dt t}
 	\tilde{Y}(t)
 	&=
 	\frac{\nabla}{\dt t}
@@ -4882,7 +4892,7 @@ dessen kovariante Zeitableitung durch
 	+
 	\Psi_1\big(	
 	\gamma(t),\,
-		\delta\cdot
+		\partial\cdot
 		\tilde{Y}^\fg(t)
 	\big)
 \end{align*}
@@ -4891,14 +4901,14 @@ gegeben ist.
 
 Für den Zusammenhang $\nabla^+$ gilt insbesondere
 \begin{align*}
-	\frac{\nabla^+_{\delta}}{\dt t}
+	\frac{\nabla^+_{\partial}}{\dt t}
 	\tilde{Y}(t)
 	&=
 	\Psi_1\big(	
 	\gamma(t),\,
 		\dot{\tilde{Y}}^\fg(t)
 		+
-		\delta\cdot
+		\partial\cdot
 		\tilde{Y}^\fg(t)
 	\big)
 	\ .
@@ -4906,8 +4916,8 @@ Für den Zusammenhang $\nabla^+$ gilt insbesondere
 Mit einem Zusammenhang der Form $\nabla^+_{\nu}$ auf dem Faserprodukt $J\times_\gamma\Tt G$ gewinnen wir für bestimmte Vektorfelder eine \emph{exakte} Darstellung von Integralkurven, die gegenüber einer gegebenen Integralkurve um \emph{beliebig große} virtuelle Verrückungen verschoben sind.
 \begin{theorem}
 \label{th:logLinearError}
-Sei $X^R_\nu$ ein rechtsinvariantes, $X^L$ ein linksinvariantes Vektorfeld und $X^D$ ein infinitesimaler Automorphismus auf $G$ mit $X^R_\nu|_g=\Tt R_g|_e\cdot\nu$,
-wobei $\nu\in\fg$.
+Sei $X^R_\nu$ ein rechtsinvariantes, $X^L$ ein linksinvariantes Vektorfeld und $X^D$ ein infinitesimaler Automorphismus auf $G$,
+wobei $X^R_\nu|_g=\Tt R_g|_e\cdot\nu$ für $\nu\in\fg$.
 Sei $J\subset\mathbb{R}$ ein Intervall und $\gamma:J\rightarrow G$ eine Integralkurve zum Vektorfeld
 \begin{align*}
 	X &= X^R_\nu + X^L + X^D
@@ -4920,17 +4930,17 @@ Die Kurve
 \end{align*}
 ist genau dann eine Integralkurve zu $X$, wenn
 \begin{align*}
-	\frac{\nabla^+_{-\ad(\nu)-\delta(X^D)}}{\dt t}
+	\frac{\nabla^+_{-\ad(\nu)-\partial(X^D)}}{\dt t}
 	\tilde{Y}(t)
 	&=
 	0
 	\ ,
 \end{align*}
-d.~h. wenn $\tilde{Y}(t)$ bezüglich $\nabla^+_{-\ad(\nu)-\delta(X^D)}$ parallel ist.
-Darin bezeichnet $\delta(X^D)$ die zu $X^D$ nach Definition~\ref{def:derivationXD} zugehörige Derivation.
+d.~h. wenn $\tilde{Y}(t)$ bezüglich $\nabla^+_{-\ad(\nu)-\partial(X^D)}$ parallel ist.
+Darin bezeichnet $\partial(X^D)$ die zu $X^D$ nach Definition~\ref{def:derivationXD} zugehörige Derivation.
 \end{theorem}
-Der Paralleltransport bezüglich $\nabla^+_{-\ad(\nu)-\delta(X^D)}$ ist im Kontext von Schätzfehlern auf Lie-Gruppen als \mydef{log-lineare Fehlerpropagation} \cite{BarrauBonnabel2014} bekannt.
-Dieser Transport von Tangentialvektoren ist unabhängig von der Kurve $\gamma(t)$, ausschließlich durch den Vektor $\nu\in\fg$ und die Derivation~$\delta(X^D)$ bestimmt und erfüllt \emph{exakt} eine lineare Differenzialgleichung.
+Der Paralleltransport bezüglich $\nabla^+_{-\ad(\nu)-\partial(X^D)}$ ist im Kontext von Schätzfehlern auf Lie-Gruppen als \mydef{log-lineare Fehlerpropagation} \cite{BarrauBonnabel2014} bekannt.
+Dieser Transport von Tangentialvektoren ist unabhängig von der Kurve $\gamma(t)$, ausschließlich durch den Vektor $\nu\in\fg$ und die Derivation~$\partial(X^D)$ bestimmt und erfüllt \emph{exakt} eine lineare Differenzialgleichung.
 Wir notieren, dass \emph{obiger Satz genauso für zeitabhängige Vektorfelder $X$ gilt.}
 Der folgende Beweis nutzt nämlich nur die Momentan\-werte von $X$.
 
@@ -5007,10 +5017,10 @@ Mit Satz~\ref{th:AdExp} und der Funktion $E$ aus Satz~\ref{th:DExp} sowie mit Le
 \begin{align*}
 	0 &= \dot{\tilde{Y}}^\fg(t) 
 	+ \ad(\tilde{Y}^\fg(t))\cdot\nu
-	- \delta(X^D)\cdot\tilde{Y}^\fg(t)
+	- \partial(X^D)\cdot\tilde{Y}^\fg(t)
 	\ .
 \end{align*}
-Dies entspricht gerade der Parallelität bezüglich $\nabla^+_{-\ad(\nu)-\delta(X^D)}$.
+Dies entspricht gerade der Parallelität bezüglich $\nabla^+_{-\ad(\nu)-\partial(X^D)}$.
 \end{proof}
 
 Dass $X^L$ keinen Einfluss auf die Paralleltransport in Satz~\ref{th:logLinearError} hat,
@@ -5100,16 +5110,31 @@ Insbesondere ist die Fehlerpropagation durch eine lineare Differenzialgleichung 
 \section{Lie-Gruppen als riemannsche Mannigfaltigkeiten}
 \label{sec:lieRiemann}
 
-\subsection{Lie-Gruppen mit biinvarianter Metrik}
+\subsection{Lie-Gruppen mit Metrik}
 
-\subsection{Riemannsche Exponentialabbildungen}
+\begin{definition}
+\begin{align*}
+\g|_g(\xi_g, \upsilon_g)
+\end{align*}
+\end{definition}
 
-\subsection{Cartan-Schouten-Zusammenhänge}
-
+\subsection{Metrische Zusammenhänge}
 
 \cleardoublepage
 \section{Anwendung in der Navigation}
 
+\subsection{Fehlerpropagation}
+
+\subsubsection{Beispiel $\SO(3)$}
+
+\subsubsection{Beispiel $\SE(2)$}
+
+\subsubsection{Beispiel $\SE_2(3)$}
+
+
+\subsection{Korrelationen}
+
+\subsection{Navigationsfilter}
 
 
 \cleardoublepage
