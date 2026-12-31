@@ -1593,6 +1593,46 @@ Dass $\ad(\xi)$ eine Derivation ist, folgt mit der Jacobi-Identität auf $\fg$
 wobei $\upsilon_1,\upsilon_2\in\fg$.
 \end{proof}
 
+\begin{corollary}
+\label{th:DAdG}
+An der Stelle $g\in G$ ist die Ableitung der Abbildung $g\mapsto\Ad(g)$ gegeben durch
+\begin{align*}
+	\Dt\,\Ad|_g:
+	\Tt_gG &\rightarrow \fgl(\fg)
+	\nonumber\\
+	\xi_g
+	&\mapsto 
+	\ad(\Tt R_{g^{-1}}|_g\cdot\xi_g)
+	\cdot
+	\Ad(g)
+	=
+	\Ad(g)
+	\cdot
+	\ad(\Tt L_{g^{-1}}|_g\cdot\xi_g)
+	\ .
+\end{align*}
+\end{corollary}
+\begin{proof}
+Sei $\gamma:(-\varepsilon,\varepsilon)\rightarrow G$ eine Kurve mit $\gamma(0)=g$ und $\dot{\gamma}(0)=\xi_g$.
+Wir betrachten die Kurve
+\begin{align*}
+	\Gamma:
+	t \mapsto \Ad(\gamma(t)\,g^{-1})\cdot\Ad(g)
+\end{align*}
+in $\GL(\fg)$, die gleich $\Ad(\gamma)$ ist, und leiten diese im Vektorraum der Endomorphismen auf $\fg$ ab,
+\begin{align*}
+	\frac{\dt}{\dt t}
+		\Gamma(t)	
+	\Big|_{t=0}
+	&=
+	\Dt_{\Tt R_{g^{-1}}|_g\cdot\dot{\gamma}(0)}\,\Ad|_e
+	\cdot\Ad(g)
+	= \ad(\Tt R_{g^{-1}}|_g\cdot\xi_g)\cdot\Ad(g)
+	\ .
+\end{align*}
+Durch Ableitung von $\Gamma=\Ad(g)\cdot\Ad(g^{-1}\gamma)$ folgt analog die zweite Form.
+\end{proof}
+
 \subsubsection{Infinitesimale Automorphismen}
 
 Im Allgemeinen ist nicht jede Derivation auf $\fg$ in der Form $\ad(\xi)$ für ein $\xi\in\fg$ darstellbar.
@@ -1972,7 +2012,7 @@ Für den Spezialfall der Konjugation mit $g\in G$ folgt der Zusatz aus der Defin
 
 \begin{lemma}
 \label{th:DExp0}
-Im Ursprung $0\in\fg$ hat die Exponentialabbildung den Wert
+Im Ursprung $0\in\fg$ hat die Exponentialabbildung den Ableitung
 \begin{align*}
 	\Dt\exp|_0
 	&=
@@ -2183,7 +2223,7 @@ und
 	&= \Dt\,\Ad|_e\cdot \xi = \ad(\xi) = \dot{\Gamma}_1(0)
 	\ .
 \end{align*}
-Aufgrund der Einparametergruppeneigenschaft gilt für $i=1,2$
+Auf Grund der Einparametergruppeneigenschaft gilt für $i=1,2$
 \begin{align*}
 	\dot{\Gamma}_i(t)
 	&=
@@ -4252,6 +4292,7 @@ Torsion $T$ und Konnektor $\kappa$ sind beides $(1,2)$-Tensoren.\footnote{
 }
 Durch Addition von Vielfachen von $T^\fg$ zu $\kappa$ gewinnt man eine Familie von Zusammenhängen mit gleichen Geodätischen.
 \begin{proposition}
+\label{th:Talpha}
 Es sei auf einer Lie-Gruppe $G$ der Zusammenhang $\nabla$ mit Konnektor $\kappa$ und mit Torsion $T$ gegeben.
 Sei $\alpha\in\mathbb{R}$.
 Für den Zusammenhang $\nabla^\alpha$ mit Konnektor $\kappa^\alpha=\kappa+\alpha\,T^\fg$ gelten folgende Aussagen:
@@ -4274,6 +4315,7 @@ Addition des schiefsymmetrischen Tensors $\alpha\,T^\fg$ zum Tensor $\kappa$ lä
 \end{proof}
 
 \begin{corollary}
+\label{th:symmetrization}
 Hat auf einer Lie-Gruppe $G$ der Zusammenhang $\nabla$ mit Konnektor $\kappa$ die Torsion $T$, so ist der Zusammenhang zum Konnektor $\kappa-T^\fg/2$ torsionsfrei und besitzt die gleichen Geodätischen wie $\nabla$.
 \end{corollary}
 
@@ -4464,12 +4506,21 @@ was mit analoger Rechnung für $-\nabla_Y(\nabla_XZ)|_g$ die ersten vier Summand
 Da für rechtsinvariante Felder ferner $[X,Y]|_g=\Psi_1(g,\,[X^\fg|_g,Y^\fg|_g]^\fg)$ ist, folgt der letzte Term gemäß der Definition des Krümmungstensors.
 \end{proof}
 
-\subsection{$\nabla^+$-Zusammenhang}
+\subsection{Cartan-Schouten-Zusammenhänge}
+
+Die \mydef{Cartan-Schouten-Zusammenhänge} \cite{CartanSchouten1926} zeichnen sich durch eine mit der Lie-Gruppen\-struktur verträgliche Geometrie aus. 
+Insbesondere entsprechen ihre Geodätischen genau den (verschobenen) Einparametergruppen der (lieschen) Exponentialabbildung. 
+Auf der Lie-Algebra lassen sich diese Zusammenhänge --- ebenso wie ihre Torsion und Krümmung --- direkt über die Lie-Klammer ausdrücken.
+
+Aus Sicht der Navigation ist vor allem der \(\nabla ^{+}\)-Zusammenhang von besonderem Interesse, 
+da er auf natürliche Weise zu rechtsinvarianten Fehlermodellen passt.
+
+\subsubsection{$\nabla^+$-Zusammenhang}
 
 Als nach den Definitionen~\ref{def:linearConnection} und \ref{def:covariantDerivative} naheliegendsten Zusammenhang auf einer Lie-Gruppe $G$ mag man jenen betrachten, für den der Konnektor $\kappa$ verschwindet.
 
 \begin{definition}
-Den Zusammenhang mit Konnektor $\kappa=0$ nennen wir den \mydef{Cartan-Schouten-Zusammenhang}~$\nabla^+$.
+Den Zusammenhang mit Konnektor $\kappa^+=0$ nennen wir den \mydef{Cartan-Schouten-Zusammenhang}~$\nabla^+$.
 \end{definition}
 Dass wir den Zusammenhang $\nabla^+$ und nicht etwa den Zusammenhang $\nabla^-$ als ersten konkreten Zusammenhang \cite{CartanSchouten1926} auf einer Lie-Gruppe $G$ betrachten, ist der Tatsache geschuldet, dass wir in diesem Aufsatz $G$ über rechtsinvariante Vektorfelder parallelisieren.
 
@@ -4488,7 +4539,7 @@ und für ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ hat die kovarian
 	\frac{\nabla^+}{\dt t'}
 	\tilde{Y}(t')
 	\Big|_{t'=t}
-	&\coloneq
+	&=
 	\Psi_1(
 		\gamma(t)
 	,
@@ -4498,6 +4549,7 @@ und für ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ hat die kovarian
 \end{align*}
 
 \begin{proposition}
+\label{th:nablaPlusProperties}
 Für den Cartan-Schouten-Zusammenhang $\nabla^+$ gelten folgende Aussagen:
 \begin{enumerate}
 \item Ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ ist genau dann parallel, wenn es sich zu einem rechtsinvarianten Vektorfeld auf $G$ fortsetzen lässt, wenn es also in der Form
@@ -4507,9 +4559,9 @@ Für den Cartan-Schouten-Zusammenhang $\nabla^+$ gelten folgende Aussagen:
 für ein festes $\upsilon\in\fg$ darstellbar ist.
 
 \item Die Geodätischen entsprechen den Integralkurven der rechtsinvarianten Vektorfelder.
-Eine Geodätische $\gamma:\mathbb{R}\rightarrow G$, die zum Zeitpunkt $t=0$ den Punkt $\gamma(0)=g$ mit Geschwindigkeit $\dot{\gamma}(0)=\Psi_1(g,\xi)$ passiert, hat die Form
+Eine Geodätische $\gamma:\mathbb{R}\rightarrow G$, die zum Zeitpunkt $t=0$ den Punkt $\gamma(0)=g$ mit Geschwindigkeit $\dot{\gamma}(0)=\xi_g$ passiert, hat die Form
 \begin{align*}
-	\gamma(t) &= \exp(t\xi)\,g
+	\gamma(t) &= \exp(t\,\Tt R_{g^{-1}}|_g\cdot\xi_g)\,g
 	\ .
 \end{align*}
 Insbesondere ist $G$ bezüglich $\nabla^+$ geodätisch vollständig.
@@ -4531,10 +4583,11 @@ wenn sich jede Geodätische auf ganz $\mathbb{R}$ fortsetzen lässt.
 Die erste Aussage folgt daraus, dass ein Vektorfeld $\tilde{Y}$ längs einer Kurve genau dann parallel ist, wenn $\dot{\tilde{Y}}^\fg=0$, also $\tilde{Y}^\fg$ konstant gleich einem $\upsilon\in\fg$ ist.
 
 Da das Geschwindigkeitsfeld längs einer Geodätischen parallel ist, entspricht es nach der ersten Aussage einem rechtsinvarianten Vektorfeld.
-Dies zeigt den Kern der zweiten Aussage.
+Geodätische sind demnach Integralkurven rechtsinvarianter Vektorfelder,
+was den Kern der zweiten Aussage zeigt.
 Die geodätische Vollständigkeit folgt somit aus Satz~\ref{th:PhiGlobal}.
 
-Die verbleibenden Aussagen zu Torsion und Krümmung ergeben sich unmittelbar aus den Sätzen~\ref{th:lieTorsion} und \ref{th:lieCurvature} durch Einsetzen von $\kappa=0$.
+Die verbleibenden Aussagen zu Torsion und Krümmung ergeben sich unmittelbar aus den Sätzen~\ref{th:lieTorsion} und \ref{th:lieCurvature} durch Einsetzen von $\kappa^+=0$.
 \end{proof}
 
 \begin{example}[Propagation des Lagefehlers mit $\nabla^+$]
@@ -4643,8 +4696,374 @@ Durch den Übertrag von $A$ auf den Schätzwert erfährt also der verbleibende (
 
 \emph{Zusammengefasst stellt der Cartan-Schouten-Zusammenhang $\nabla^+$ hinsichtlich Paralleltransport, Geodätischer, Torsion und Krümmung(sfreiheit) eine geeignete Geometrie für die Lageschätzung in der Navigation relativ zu einem nichtrotierenden raumfesten System bereit.}
 
-In Abschnitt~\ref{sec:lieRiemann} betrachten wir die Kompatibilität von $\nabla^+$ mit der natürlichen Riemannschen Metrik auf der Lagemannigfaltigkeit $\SO(3)$.
-Für die Definition des Lagefehlers (über die liesche Exponentialabbildung $\exp$) und dessen Propagation ist eine solche Metrik hingegen nicht nötig.
+In Abschnitt~\ref{sec:lieRiemann} betrachten wir die Verträglichkeit von $\nabla^+$ mit der natürlichen Riemannschen Metrik auf der Lagemannigfaltigkeit $\SO(3)$.
+Für die Definition des Lagefehlers (über die liesche Exponentialabbildung $\exp$) und dessen Propagation ist eine solche Metrik zwar nicht nötig, kann hingegen für die Initialisierung eines Fehlers und seine fortlaufende Interpretation von Nutzen sein.
+
+\subsubsection{$\nabla^-$-Zusammenhang}
+
+Die Wahl, Lie-Gruppen über die Rechtsmultiplikation zu parallelisieren, ist motiviert durch die in Beispiel~\ref{ex:attitude_error} gegebene Interpretation des Lagefehlers.
+Eine Parallelisierung über die Linksmultiplikation ist jedoch genauso möglich.
+In Analogie zu Definition~\ref{def:trivializedFields} definieren wir entsprechende Linkstrivialisierungen.
+\begin{definition}
+Sei $Y$ ein Vektorfeld auf der Lie-Gruppe $G$. Die Abbildung
+\begin{align*}
+	Y^{\fg L}: G &\rightarrow \fg
+	\nonumber\\
+	g &\mapsto
+	\Tt L_{g^{-1}}|_g\cdot Y|_g
+\end{align*}
+bezeichnen wir als das zugehörige \mydef{linkstrivialisierte Vektorfeld}.
+\end{definition}
+
+\begin{lemma}
+Sei $Y$ ein Vektorfeld auf $G$.
+Zwischen zugehörigem (rechts-)trivialisierten Vektorfeld $Y^\fg$ und zugehörigem linkstrivialisierten Vektorfeld $Y^{\fg L}$ besteht für alle $g\in G$ die Beziehung
+\begin{align*}
+	Y^\fg|_g
+	&= 
+	\Ad(g)\cdot Y^{\fg L}|_g
+	\ .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Es ist 
+$Y^\fg|_g
+=\Tt R_{g^{-1}}|_g\cdot Y|_g
+=\Tt R_{g^{-1}}|_g\cdot \Tt L_{g}|_e\cdot Y^{\fg L}|_g
+= \Ad(g)\cdot Y^{\fg L}|_g$.
+\end{proof}
+
+Sei $\nabla$ ein affiner Zusammenhang auf $G$ mit Konnektor $\kappa$, vgl. Definition~\ref{def:covariantDerivative}.
+Bezüglich linkstrivialisierter Vektorfelder können wir eine analoge Darstellung
+\begin{align*}
+	\nabla_{X} Y|_g
+	&=
+	\Tt L_g|_e
+	\cdot
+	\big(
+		\Dt Y^{\fg L}|_{g}\cdot X|_g
+		+ \lambda|_g(
+			X^{\fg L}|_g,
+			Y^{\fg L}|_{g}
+		)
+	\big)
+	\ .
+\end{align*}
+mit einem $(1,2)$-Tensor~$\lambda$ angeben.
+\begin{proposition}
+$\kappa$ und $\lambda$ definieren genau dann denselben Zusammenhang auf $G$,
+wenn für alle $g\in G$ und $\xi$, $\upsilon\in\fg$ gilt
+\begin{align*}
+	\lambda|_g(\xi, \upsilon)
+	&=
+	[\xi\,,\,\upsilon]^\fg
+	+
+	\Ad(g^{-1})\cdot
+	\kappa|_g\big(
+		\Ad(g)\cdot\xi, \Ad(g)\cdot\upsilon
+	\big)
+	\ .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Umformung von Definition~\ref{def:covariantDerivative} liefert mit dem vorangegangenen Lemma
+\begin{align*}
+	\nabla_{X} Y|_g
+	&=
+	\Tt L_g|_e
+	\cdot
+	\Ad(g^{-1})
+	\cdot	
+	\big(
+		\Dt (\Ad(g)\cdot Y^{\fg L}|_{g})\cdot X|_g
+		+ \kappa|_g(
+			\Ad(g)\cdot X^{\fg L}|_g,
+			\Ad(g)\cdot Y^{\fg L}|_{g}
+		)
+	\big)
+	\ .
+\end{align*}
+Aus Korollar~\ref{th:DAdG} folgt
+\begin{align*}
+	\Dt (\Ad(g)\cdot Y^{\fg L}|_{g})\cdot X|_g
+	&=
+	\Ad(g)\cdot\ad(X^{\fg L}|_g)\cdot Y^{\fg L}|_g +
+	\Ad(g)\cdot\Dt Y^{\fg L}|_{g}\cdot X|_g
+	\ .
+\end{align*}
+Einsetzen dieses Ausdrucks liefert die Aussage für $X^{\fg L}|_g=\xi$ und $Y^{\fg L}|_g=\upsilon$.
+\end{proof}
+
+Der naheliegendste Zusammenhang im Falle einer Parallelisierung über die Linksmultiplikation ist derjenige, für den $\lambda=0$.
+Dies führt zum Zusammenhang $\nabla^-$.
+\begin{definition}
+Den Zusammenhang mit (rechtsinvariantem) Konnektor $\kappa^-|_g(\xi,\upsilon)=-[\xi\,,\,\upsilon]^\fg$ nennen wir den \mydef{Cartan-Schouten-Zusammenhang}~$\nabla^-$.
+\end{definition}
+Explizit lautet für zwei Vektorfelder $X$ und $Y$ die kovariante Ableitung
+\begin{align*}
+	\nabla^-_{X} Y|_g
+	&=
+	\Psi_1\big(
+		g\,,\  
+		\Dt Y^\fg|_{g}\cdot X|_g
+		-[X^\fg|_{g}\,,\,Y^\fg|_{g}]^\fg
+	\big)
+	\nonumber\\
+	&=\Tt L_g|_e
+	\cdot
+	\Dt Y^{\fg L}|_{g}\cdot X|_g
+	\ ,
+\end{align*}
+und für ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ hat die kovariante Zeitableitung die Form
+\begin{align*}
+	\frac{\nabla^-}{\dt t'}
+	\tilde{Y}(t')
+	\Big|_{t'=t}
+	&=
+	\Psi_1\big(
+		\gamma(t)
+	,
+	\dot{\tilde{Y}}^\fg(t)
+	- [\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t)
+	\,,\,
+	\tilde{Y}^\fg(t)
+	]^\fg
+	\big)
+	\nonumber\\
+	&=
+	\Tt L_{\gamma(t)}|_e
+	\cdot
+	\dot{\tilde{Y}}^{\fg L}(t)
+	\ ,
+\end{align*}
+wobei $\tilde{Y}^{\fg L}(t)$ das linkstrivialisierte Vektorfeld längs $\gamma$ bezeichnet.
+
+Da $\nabla^-$ und $\nabla^+$ von der im Grunde willkürlichen Auszeichnung links- bzw. rechtsinvarianter Felder abgesehen völlig analog konstruiert worden sind,
+sind sie auch hinsichtlich ihrer Eigenschaften Pendants.
+\begin{proposition}
+\label{th:nablaMinus}
+Für den Cartan-Schouten-Zusammenhang $\nabla^-$ gelten folgende Aussagen:
+\begin{enumerate}
+\item Ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ ist genau dann parallel, wenn es sich zu einem linksinvarianten Vektorfeld auf $G$ fortsetzen lässt, wenn es also in der Form
+\begin{align*}
+	\tilde{Y}(t) &= \Tt L_{\gamma(t)}|_e\cdot \upsilon
+\end{align*}
+für ein festes $\upsilon\in\fg$ darstellbar ist.
+
+\item Die Geodätischen entsprechen den Integralkurven der linksinvarianten Vektorfelder.
+Eine Geodätische $\gamma:\mathbb{R}\rightarrow G$, die zum Zeitpunkt $t=0$ den Punkt $\gamma(0)=g$ mit Geschwindigkeit $\dot{\gamma}(0)=\xi_g$ passiert, hat die Form
+\begin{align*}
+	\gamma(t) &= g\,\exp(t\,\Tt L_{g^{-1}}|_g\cdot\xi_g)
+	\ .
+\end{align*}
+Insbesondere ist $G$ bezüglich $\nabla^-$ geodätisch vollständig.
+
+\item Die Torsion ist in der Trivialisierung gleich der \emph{negativen} Lie-Klammer der trivialisierten Vektorfelder,
+\begin{align*}
+	T^-|_g(X|_g, Y|_g)
+	&= \Psi_1(g,\,
+	-[X^\fg|_g, Y^\fg|_g]^\fg)
+	\ .
+\end{align*}
+
+\item $\nabla^-$ ist krümmungsfrei, d.~h. der Krümmungstensor verschwindet identisch, $R^-=0$.
+\end{enumerate}
+\end{proposition}
+Der Konnektor zum Zusammenhang $\nabla^-$ wird aus jenem zu $\nabla^+$ durch Subtraktion der Torsion gewonnen.
+Nach Satz~\ref{th:Talpha} folgt damit bereits die Formel für die Torsion und die Aussage, dass \emph{$\nabla^-$ und $\nabla^+$ Zusammenhänge dieselben Geodätischen besitzen}.
+Wir verifizieren in der Tat unmittelbar, dass
+\begin{align*}
+	g\,\exp(t\,\Tt L_{g^{-1}}|_g\cdot\xi_g)
+	&=
+	\exp(t\,\Ad(g)\cdot\Tt L_{g^{-1}}|_g\cdot\xi_g)\,g
+	=\exp(t\,\Tt R_{g^{-1}}|_g\cdot\xi_g)\,g
+	\ ,
+\end{align*}
+wobei im ersten Schritt Lemma~\ref{th:conjugationExp} verwendet worden ist.
+\begin{proof}[Beweis von Satz~\ref{th:nablaMinus}]
+Die zweite und dritte Aussage sind soeben bereits auf Satz~\ref{th:Talpha} zurückgeführt worden.
+Die erste Aussage folgt in Analogie zu Satz~\ref{th:nablaPlusProperties} aus der Parallitätsbedingung $\dot{\tilde{Y}}^{\fg L}=0$.
+Die vierte Aussage zeigt man mit der Formel aus Satz~\ref{th:lieCurvature}: Die Ableitungen des konstanten $\kappa^-$-Tensors verschwinden und die übrigen Terme annullieren sich gemäß der Jacobi-Identität.
+\end{proof}
+
+\subsubsection{$\nabla^0$-Zusammenhang}
+
+Symmetrisierung der krümmungsfreien Zusammenhänge $\nabla^+$ oder $\nabla^-$ gemäß Korollar~\ref{th:symmetrization} führt zum dritten Cartan-Schouten-Zusammenhang.
+\begin{definition}
+Den Zusammenhang mit Konnektor $\kappa^0|_g(\xi,\upsilon)=-\frac{1}{2}[\xi\,,\,\upsilon]^\fg$ nennen wir den \mydef{Cartan-Schouten-Zusammenhang}~$\nabla^0$ oder den \mydef{Standardzusammenhang} auf $G$.
+\end{definition}
+Der Konnektor~$\kappa^0$ entspricht dabei genau der negativen halben (trivialisierten) Torsion von $\nabla^+$.
+In expliziter Darstellung lautet für zwei Vektorfelder $X$ und $Y$ die kovariante Ableitung
+\begin{align*}
+	\nabla^0_{X} Y|_g
+	&=
+	\Psi_1\big(
+		g\,,\  
+		\Dt Y^\fg|_{g}\cdot X|_g
+		-\frac{1}{2}[X^\fg|_{g}\,,\,Y^\fg|_{g}]^\fg
+	\big)
+	\ ,
+\end{align*}
+und für ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ die kovariante Zeitableitung
+\begin{align*}
+	\frac{\nabla^0}{\dt t'}
+	\tilde{Y}(t')
+	\Big|_{t'=t}
+	&=
+	\Psi_1\big(
+		\gamma(t)
+	,
+	\dot{\tilde{Y}}^\fg(t)
+	- \frac{1}{2}[
+	\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t)
+	\,,\,
+	\tilde{Y}^\fg(t)]^\fg
+	\big)
+	\ .
+\end{align*}
+Den Zusammenhang~$\nabla^0$ können wir offenbar als ``Mittelwert''
+\begin{align*}
+	\nabla^0 &= \frac{1}{2}
+	\big(
+		\nabla^+ + \nabla^-
+	\big)
+\end{align*}
+schreiben.
+Wir notieren die folgenden Eigenschaften für ihn.
+\begin{proposition}
+\label{th:nabla0}
+Für den Cartan-Schouten-Zusammenhang $\nabla^0$ gelten folgende Aussagen:
+\begin{enumerate}
+\item Ein Vektorfeld $\tilde{Y}$ längs einer Kurve $\gamma$ ist parallel, wenn es sich zu einem \mydef{biinvarianten}, d.~h. sowohl rechts- als auch links\-invarianten Vektorfeld auf $G$ fortsetzen lässt, wenn es also in der Form
+\begin{align*}
+	\tilde{Y}(t) &= 
+	\Tt L_{\gamma(t)}|_e\cdot \upsilon
+	=
+	\Tt R_{\gamma(t)}|_e\cdot \upsilon
+\end{align*}
+für ein festes $\upsilon\in\fg$ darstellbar ist.
+
+\item Die Geodätischen entsprechen den Integralkurven der rechts- oder äquivalent linksinvarianten Vektorfelder.
+Eine Geodätische $\gamma:\mathbb{R}\rightarrow G$, die zum Zeitpunkt $t=0$ den Punkt $\gamma(0)=g$ mit Geschwindigkeit $\dot{\gamma}(0)=\xi_g$ passiert, hat die Form
+\begin{align*}
+	\gamma(t) &= 
+	\exp(t\,\Tt R_{g^{-1}}|_g\cdot\xi_g)\,g
+	=
+	g\,\exp(t\,\Tt L_{g^{-1}}|_g\cdot\xi_g)
+	\ .
+\end{align*}
+Insbesondere ist $G$ bezüglich $\nabla^-$ geodätisch vollständig.
+
+\item $\nabla^0$ ist torsionsfrei, d.~h. $T^0=0$.
+
+\item Der Krümmungstensor $R^0$ zu $\nabla^0$ hat in der Trivialisierung die Form
+\begin{align*}
+	R^{0\fg}|_g(X^\fg|_g, Y^\fg|_g)\cdot Z^\fg|_g
+	&= -\frac{1}{4}
+	\big[		
+		\big[
+		X^\fg|_g
+		\,,\,
+		Y^\fg|_g
+		\big]^\fg
+	\,,\,
+	Z^\fg|_g
+	\big]^\fg
+	\ .
+\end{align*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Biinvariante Vektorfelder sind rechtsinvariante Vektorfelder parallel bezüglich $\nabla^+$ und als linksinvariante Vektorfelder parallel bezüglich $\nabla^-$, was die erste Aussage zeigt.
+Die zweite Aussage folgt aus Satz~\ref{th:Talpha},
+die dritte ist nach Konstruktion gemäß Korollar~\ref{th:symmetrization} erfüllt.
+Aus Satz~\ref{th:lieCurvature} folgt die vierte Aussage, wobei Ableitungen des $\kappa^0$-Tensors verschwinden und die Jacobi-Identität genau die zu zeigende rechte Seite übrig lässt.
+\end{proof}
+
+\begin{example}
+\emph{Die Umkehrung der ersten Aussage in Satz~\ref{th:nabla0} gilt im Allgemeinen nicht.}
+Ein Gegenbeispiel konstruieren wir auf der durch
+\begin{align*}
+	\mathrm{H}
+	&=
+	\Big\{
+		h = \begin{pmatrix}
+			r & s \\
+			0 & 1
+		\end{pmatrix}
+		\,\Big|\,
+		r > 0
+	\Big\}
+	\subset\GL(2)
+	\quad,\qquad
+	\mathfrak{h}
+	= \begin{pmatrix}
+		\mathbb{R} & \mathbb{R} \\ 0 & 0
+	\end{pmatrix}
+\end{align*}
+definierten Lie-Gruppe~$\mathrm{H}$ mit zugehöriger Lie-Algebra $\mathfrak{h}$.
+Das Inverse zu $h$ hat die Form
+\begin{align*}
+	h^{-1} 
+	&= \begin{pmatrix}
+			1/r & -s/r \\
+			0 & 1
+	\end{pmatrix}
+	\ .
+\end{align*}
+Auf $\mathfrak{h}$ ist die Lie-Klammer wie bei $\fgl(2)$ gleich dem Matrixkommutator.
+
+Wir betrachten das Vektorfeld $Y$ auf $\mathrm{H}$ mit
+\begin{align*}
+	Y|_h
+	&=\begin{pmatrix}
+		0 & \sqrt{r} \\ 0 & 0
+	\end{pmatrix}
+	\in\Tt_h\mathrm{H}
+	\ ,
+\end{align*}
+das in dieser Form mit seiner (Rechts-)Trivialisierung $Y^\mathfrak{h}|_h=Y|_h\cdot h^{-1}$ übereinstimmt.
+$Y$ ist offenbar weder rechts- noch linksinvariant, aber längs aller Kurven
+\begin{align*}
+	t &\mapsto
+	\eta(t)=
+	\begin{pmatrix}
+		\rho(t) & \sigma(t) \\ 0 & 1
+	\end{pmatrix}
+\end{align*}
+in $\mathrm{H}$ parallel.
+Die Berechnung von $\nabla_{\dot{\eta}}Y|_{\eta}$ zeigt nämlich, dass
+\begin{align*}
+	-\frac{1}{2}
+	\big[
+	\dot{\eta}\cdot\eta^{-1}
+	\,,\,
+	Y^\mathfrak{h}|_{\eta}
+	\big]^\mathfrak{h}
+	&=
+	-\frac{1}{2}
+	\Big[
+	\begin{pmatrix}
+		\dot{\rho} & \dot{\sigma} \\ 0 & 0
+	\end{pmatrix}
+	\cdot
+	\eta^{-1}
+	\,,\,
+	\begin{pmatrix}
+		0 & \sqrt{\rho} \\ 0 & 0
+	\end{pmatrix}
+	\Big]^\mathfrak{h}
+	=
+	-\frac{1}{2}
+	\begin{pmatrix}
+		0 & \dot{\rho}/\sqrt{\rho} \\ 0 & 0
+	\end{pmatrix}
+\end{align*}
+den Term $\dt(Y^\mathfrak{h}|_{\eta})/\dt t$ genau kompensiert.
+\end{example}
+
+Der als Symmetrisierung von $\nabla^+$ oder $\nabla^-$ gewonnene Standard\-zusammenhang $\nabla^0$ kann als kanonischer Zusammenhang auf einer Lie-Gruppe~$G$ betrachtet werden.
+Da auf Grund der Krümmung der Paralleltransport von Tangentialvektoren vom Weg abhängt, ist er für die Propagation von rechts- oder linksinvariant modellierten Fehlern in der Navigation jedoch ungeeignet.
 
 \subsection{Lineare Zusammenhänge längs einer Kurve}
 \label{ssec:nablaCurve}
@@ -4843,11 +5262,16 @@ Die $\gamma(t)$-Abhängigkeit der Konnektoren $\alpha$ und $\kappa$ sei dabei, s
 Im weiteren Verlauf interessieren wir uns nur für jene Zusammenhänge, deren Konnektoren $\alpha$ und $\kappa$ \emph{linear} von $\tilde{Y}^\fg$ abhängen und definieren
 \begin{align*}
 	\alpha(t,\tilde{Y}^\fg(t)) &= \alpha|_t\cdot\tilde{Y}^\fg(t)
+	\ ,
 	\nonumber\\
 	\kappa(t,\tilde{Y}^\fg(t)) \cdot 
 	\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t)
 	&=
-	\kappa|_t(\Tt R_{\gamma(t)}|_e^{-1}\cdot\dot{\gamma}(t), \tilde{Y}^\fg(t))
+	\kappa|_t(
+	\Tt R_{\gamma(t)}|_e^{-1}
+	\cdot\dot{\gamma}(t), 
+	\tilde{Y}^\fg(t)
+	)
 \end{align*}
 mit dem linearen Operator $\alpha|_t$ auf $\fg$ und der $\fg$-wertigen Bilinearform $\kappa|_t$ auf $\fg$.
 \begin{proposition}
